@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HORUS WEAR — Editorial Fashion Storefront</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0C',
+            charcoal: '#151518',
+            offwhite: '#F8F7F4',
+            paper: '#FFFFFF',
+            gold: '#C8A24A',
+            goldLight: '#DFC078',
+            goldDark: '#9A772B',
+            ink: '#111111',
+            muted: '#66666A',
+            hairline: '#E4E2DC',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '0.18em',
+            wideLabel: '0.12em',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #F8F7F4;
+      color: #111111;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body {
+      font-family: "IBM Plex Sans Arabic", "Inter", sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    .editorial-img {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .product-card:hover .editorial-img-primary {
+      transform: scale(1.035);
+    }
+
+    .product-card:hover .editorial-img-hover {
+      opacity: 1;
+      transform: scale(1.035);
+    }
+
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-panel-ltr,
+    .drawer-panel-rtl {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Waybill table styling (screen preview) */
+    .waybill-table {
+      width: 100%;
+      border-collapse: collapse;
+      direction: rtl;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #151E27;
+    }
+    .waybill-table th.waybill-header {
+      background-color: #151E27 !important;
+      color: #FFFFFF !important;
+      text-align: center;
+      font-weight: 700;
+      padding: 6px 8px;
+      font-size: 13px;
+      border: 1px solid #151E27;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .waybill-table td {
+      border: 1px solid #BFC5CC;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      vertical-align: middle;
+    }
+    .waybill-table td.wb-label {
+      width: 34%;
+      background-color: #F4F6F8 !important;
+      color: #1F2937;
+      font-weight: 600;
+      text-align: right;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .waybill-table td.wb-value {
+      width: 66%;
+      color: #000000;
+      text-align: left;
+      font-weight: 500;
+    }
+    .waybill-table td.wb-footer {
+      text-align: center;
+      font-size: 10px;
+      color: #374151;
+      background-color: #F9FAFB !important;
+      border-top: 1.5px solid #151E27;
+      padding: 4px 6px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Thermal Printer 80mm x 60mm Print Rules */
+    #thermalPrintArea {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: 80mm 60mm;
+        margin: 0;
+      }
+      html, body {
+        width: 80mm !important;
+        height: 60mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: hidden !important;
+      }
+      body > *:not(#thermalPrintArea) {
+        display: none !important;
+      }
+      #thermalPrintArea {
+        display: block !important;
+        width: 80mm !important;
+        height: 60mm !important;
+        padding: 1.5mm 2mm !important;
+        box-sizing: border-box !important;
+        background: #FFFFFF !important;
+      }
+      #thermalPrintArea .waybill-table {
+        width: 100% !important;
+        height: 57mm !important;
+        border: 1px solid #000000 !important;
+      }
+      #thermalPrintArea .waybill-table th.waybill-header {
+        padding: 1.2mm 2mm !important;
+        font-size: 8.5pt !important;
+        background-color: #151E27 !important;
+        color: #FFFFFF !important;
+      }
+      #thermalPrintArea .waybill-table td {
+        padding: 0.7mm 1.5mm !important;
+        font-size: 6.8pt !important;
+        line-height: 1.15 !important;
+        border: 0.6pt solid #4B5563 !important;
+      }
+      #thermalPrintArea .waybill-table td.wb-label {
+        width: 33% !important;
+        font-weight: 700 !important;
+      }
+      #thermalPrintArea .waybill-table td.wb-value {
+        width: 67% !important;
+      }
+      #thermalPrintArea .waybill-table td.wb-footer {
+        padding: 0.8mm 1mm !important;
+        font-size: 5.8pt !important;
+        border-top: 1pt solid #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
+
+  <!-- Hidden Dedicated Thermal Waybill Print Container (80mm x 60mm) -->
+  <div id="thermalPrintArea" aria-hidden="true"></div>
+
+  <!-- Top Announcement / Editorial Bar -->
+  <div class="bg-obsidian text-offwhite text-[11px] tracking-wideLabel uppercase py-2 px-4 text-center border-b border-gold/25">
+    <span id="announcementText">AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO &amp; ALEXANDRIA DELIVERY OVER 3,500 EGP</span>
+  </div>
+
+  <!-- Sticky Minimalist Editorial Header -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline transition-colors">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
+
+      <!-- Left: Brand Emblem + Wordmark -->
+      <a href="#top" id="brandHomeLink" class="flex items-center gap-3 shrink-0 group focus:outline-none select-none">
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-obsidian border border-gold/60 shadow-sm flex items-center justify-center shrink-0">
+          <img
+            id="headerLogoImg"
+            alt="HORUS WEAR Emblem"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-editorial text-obsidian">HORUS</span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.28em] text-goldDark font-medium mt-0.5">WEAR</span>
+        </div>
+      </a>
+
+      <!-- Center: Category Navigation Tabs (Desktop & Tablet) -->
+      <nav aria-label="Primary Categories" class="hidden md:flex items-center gap-5 lg:gap-7">
+        <button data-nav-cat="all" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-obsidian text-obsidian font-medium transition-colors cursor-pointer" id="nav-all">All</button>
+        <button data-nav-cat="new" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-new">New</button>
+        <button data-nav-cat="menswear" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-menswear">Menswear</button>
+        <button data-nav-cat="womenswear" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-womenswear">Womenswear</button>
+        <button data-nav-cat="essentials" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-essentials">Essentials</button>
+        <button data-nav-cat="editorial" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-editorial">Editorial</button>
+      </nav>
+
+      <!-- Right: Admin Controls + Language Toggle + Shopping Bag Trigger -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap justify-end">
+        <button
+          id="adminToggleBtn"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-full border border-hairline hover:border-gold text-[11px] font-medium tracking-wideLabel uppercase text-obsidian bg-offwhite hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
+        >
+          <span id="adminBtnLabel">Admin</span>
+        </button>
+
+        <button
+          id="addProductBtn"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-full bg-gold text-obsidian hover:bg-goldLight text-[11px] font-semibold tracking-wideLabel uppercase transition-all cursor-pointer"
+        >
+          <span id="addProductBtnLabel">+ Add</span>
+        </button>
+
+        <button
+          id="openOrdersBtn"
+          type="button"
+          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full border border-obsidian text-[11px] font-medium tracking-wideLabel uppercase text-obsidian hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
+        >
+          <span id="ordersBtnLabel">Orders</span>
+          <span id="ordersCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-obsidian text-goldLight text-[10px] font-semibold">0</span>
+        </button>
+
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full border border-hairline hover:border-gold text-[11px] font-medium tracking-wideLabel uppercase text-obsidian bg-offwhite hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
+          aria-label="Toggle Arabic and English"
+        >
+          <span id="langToggleLabel">العربية</span>
+        </button>
+
+        <button
+          id="openBagBtn"
+          type="button"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidian text-offwhite hover:bg-charcoal border border-obsidian hover:border-gold/50 text-xs tracking-wideLabel uppercase transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="bagBtnLabel">Bag</span>
+          <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-[11px] font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Category Tabs -->
+    <div class="md:hidden border-t border-hairline/70 bg-paper px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button data-nav-cat="all" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-obsidian text-offwhite font-medium" id="mnav-all">All</button>
+      <button data-nav-cat="new" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-offwhite text-muted border border-hairline" id="mnav-new">New</button>
+      <button data-nav-cat="menswear" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-offwhite text-muted border border-hairline" id="mnav-menswear">Menswear</button>
+      <button data-nav-cat="womenswear" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-offwhite text-muted border border-hairline" id="mnav-womenswear">Womenswear</button>
+      <button data-nav-cat="essentials" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-offwhite text-muted border border-hairline" id="mnav-essentials">Essentials</button>
+      <button data-nav-cat="editorial" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-offwhite text-muted border border-hairline" id="mnav-editorial">Editorial</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1">
+
+    <!-- TOP BANNER FEATURING HORUS WEAR LOGO -->
+    <section aria-label="Campaign Hero" class="relative w-full h-[72vh] sm:h-[80vh] min-h-[500px] max-h-[880px] overflow-hidden bg-obsidian flex items-center justify-center">
+      <div class="relative z-10 max-w-[1600px] mx-auto w-full h-full px-5 sm:px-10 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
+        <div class="flex-1 flex flex-col items-center justify-center text-center">
+          <div class="w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden border-2 border-gold shadow-2xl bg-obsidian flex items-center justify-center">
+            <img
+              id="heroImage"
+              alt="HORUS WEAR Emblem Banner"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 mb-3">
+              <span class="w-6 h-[1px] bg-gold"></span>
+              <span id="heroEyebrow" class="text-[11px] sm:text-xs uppercase tracking-editorial text-goldLight font-medium">
+                Campaign 01 • Solar Geometry
+              </span>
+            </div>
+            <h1 id="heroTitle" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-paper leading-[1.03] tracking-tight">
+              Obsidian &amp; Gilded Tailoring
+            </h1>
+            <p id="heroSubtitle" class="mt-3 sm:mt-4 text-sm sm:text-base text-offwhite/85 max-w-xl leading-relaxed font-light">
+              Sculpted silhouettes, brushed Egyptian cotton, and subtle metallic gold hardware inspired by timeless Nile architecture.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
+            <button
+              id="heroShopBtn"
+              type="button"
+              class="px-6 py-3.5 bg-paper text-obsidian hover:bg-gold hover:text-obsidian text-xs uppercase tracking-editorial font-medium transition-colors cursor-pointer"
+            >
+              Explore Collection
+            </button>
+            <button
+              id="heroEditorialBtn"
+              type="button"
+              class="px-6 py-3.5 bg-obsidian/70 hover:bg-obsidian text-goldLight border border-gold/60 text-xs uppercase tracking-editorial font-medium transition-colors cursor-pointer"
+            >
+              Editorial Notes
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND EMBLEM INTERLUDE / HERITAGE STRIP -->
+    <section class="bg-paper border-y border-hairline py-8 sm:py-10 px-4 sm:px-8">
+      <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-obsidian border-2 border-gold shadow-md flex items-center justify-center shrink-0">
+            <img
+              id="bannerLogoImg"
+              alt="HORUS WEAR Official Emblem"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <div>
+            <p id="heritageLabel" class="text-[11px] uppercase tracking-editorial text-goldDark font-semibold">
+              HORUS — WEAR — ATELIER
+            </p>
+            <h2 id="heritageTitle" class="font-serif text-2xl sm:text-3xl text-obsidian mt-0.5">
+              Modern Minimalism Rooted in Ancient Proportion
+            </h2>
+          </div>
+        </div>
+
+        <p id="heritageCopy" class="text-xs sm:text-sm text-muted max-w-xl leading-relaxed">
+          Each garment is cut with architectural restraint—pairing matte obsidian weaves, raw linen, and warm metallic gold accents across seasonal drops and everyday essentials.
+        </p>
+      </div>
+    </section>
+
+    <!-- CATALOG & EDITORIAL GRID SECTION -->
+    <section id="catalogSection" class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline">
+        <div>
+          <span id="catalogEyebrow" class="text-[11px] uppercase tracking-editorial text-goldDark font-medium">
+            Selected Pieces
+          </span>
+          <h2 id="catalogHeading" class="font-serif text-3xl sm:text-4xl text-obsidian mt-1">
+            All Releases
+          </h2>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-4 flex-wrap">
+          <span id="syncBadge" class="text-[10px] uppercase tracking-wideLabel text-goldDark font-medium">Firebase Cloud Active</span>
+          <span id="catalogCount" class="text-xs uppercase tracking-wideLabel text-muted">
+            8 Pieces
+          </span>
+          <button
+            id="resetFilterBtn"
+            type="button"
+            class="hidden text-xs uppercase tracking-wideLabel underline underline-offset-4 text-obsidian hover:text-goldDark cursor-pointer"
+          >
+            Show All
+          </button>
+        </div>
+      </div>
+
+      <!-- Editorial Feature Callout -->
+      <div id="editorialNoteBanner" class="hidden mt-8 bg-obsidian text-offwhite p-6 sm:p-10 border border-gold/40">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <span class="text-[11px] uppercase tracking-editorial text-goldLight">Issue 04 • Cairo &amp; Mediterranean Light</span>
+            <h3 id="editorialBannerTitle" class="font-serif text-2xl sm:text-4xl text-paper mt-2">
+              The Discipline of Shadow &amp; Gold Thread
+            </h3>
+            <p id="editorialBannerText" class="text-sm text-offwhite/80 mt-3 max-w-2xl leading-relaxed">
+              Photographed in high-contrast daylight and deep interior shade, this editorial study explores how structured outerwear and fluid jersey move without excess ornament—punctuated only by quiet metallic gold details.
+            </p>
+          </div>
+          <div class="lg:col-span-4 lg:text-end">
+            <button
+              id="editorialShopLooksBtn"
+              type="button"
+              class="px-6 py-3 bg-gold text-obsidian hover:bg-goldLight text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
+            >
+              Shop Featured Looks
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12"></div>
+    </section>
+
+    <!-- BOTTOM BANNER: CLOSE-UP MAN FACE IN HOODIE HOLDING HOOD -->
+    <section aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
+      <img
+        id="secondaryBannerImg"
+        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=85"
+        alt="Man face wearing hoodie holding hood"
+        class="w-full h-full object-cover object-top opacity-80"
+        onerror="this.onerror=null; this.src=createHoodiePortraitDataUrl();"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/50 to-transparent"></div>
+      <div class="relative z-10 max-w-[1600px] mx-auto h-full px-5 sm:px-10 lg:px-14 flex flex-col justify-center">
+        <div class="max-w-xl">
+          <span id="secondaryEyebrow" class="text-[11px] uppercase tracking-editorial text-goldLight">
+            Core Wardrobe
+          </span>
+          <h2 id="secondaryTitle" class="font-serif text-3xl sm:text-5xl text-paper mt-2 leading-tight">
+            Everyday Essentials in Obsidian &amp; Sand
+          </h2>
+          <p id="secondaryCopy" class="text-sm text-offwhite/85 mt-3 leading-relaxed">
+            Heavyweight tees, relaxed pleated trousers, and structured overshirts crafted for daily rotation.
+          </p>
+          <button
+            id="secondaryCtaBtn"
+            type="button"
+            class="mt-6 px-6 py-3 border border-gold text-goldLight hover:bg-gold hover:text-obsidian text-xs uppercase tracking-editorial font-medium transition-colors cursor-pointer"
+          >
+            View Essentials
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="bg-obsidian text-offwhite border-t border-gold/25">
+    <div class="max-w-[1600px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full overflow-hidden border border-gold/60 bg-charcoal shrink-0">
+            <img
+              id="footerLogoImg"
+              alt="HORUS WEAR Emblem"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <span class="font-serif text-xl tracking-editorial text-paper block leading-none">HORUS WEAR</span>
+            <span class="text-[10px] tracking-[0.25em] text-goldLight uppercase">Cairo • Alexandria • Worldwide</span>
+          </div>
+        </div>
+        <p id="footerDesc" class="mt-4 text-xs sm:text-sm text-offwhite/70 max-w-md leading-relaxed">
+          An independent contemporary fashion house uniting clean architectural tailoring with symbolic golden precision.
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 id="footerCol1Title" class="text-[11px] uppercase tracking-editorial text-goldLight mb-4">Departments</h3>
+        <ul class="space-y-2.5 text-xs text-offwhite/75">
+          <li><button data-nav-cat="new" class="footer-cat-link hover:text-goldLight transition-colors cursor-pointer" id="fcat-new">New Arrivals</button></li>
+          <li><button data-nav-cat="menswear" class="footer-cat-link hover:text-goldLight transition-colors cursor-pointer" id="fcat-menswear">Menswear</button></li>
+          <li><button data-nav-cat="womenswear" class="footer-cat-link hover:text-goldLight transition-colors cursor-pointer" id="fcat-womenswear">Womenswear</button></li>
+          <li><button data-nav-cat="essentials" class="footer-cat-link hover:text-goldLight transition-colors cursor-pointer" id="fcat-essentials">Essentials</button></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h3 id="footerCol2Title" class="text-[11px] uppercase tracking-editorial text-goldLight mb-4">Client Concierge</h3>
+        <p id="footerConciergeText" class="text-xs text-offwhite/70 leading-relaxed">
+          All prices displayed in Egyptian Pounds (EGP). Orders ship within 24–48 hours with signature packaging.
+        </p>
+        <p class="mt-4 text-[11px] text-gold/80 tracking-wideLabel uppercase">
+          © <span id="yearSpan">2026</span> HORUS WEAR. ALL RIGHTS RESERVED.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE PRODUCT QUICK-VIEW MODAL WITH MULTI-ANGLE GALLERY PER COLOR -->
+  <div
+    id="quickViewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qvTitle"
+  >
+    <div id="quickViewCard" class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-paper text-ink border border-gold/40 shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <button
+        id="closeQuickViewBtn"
+        type="button"
+        aria-label="Close Quick View"
+        class="absolute top-3 right-3 rtl:right-auto rtl:left-3 z-20 w-9 h-9 rounded-full bg-obsidian text-goldLight hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Left Column: Multi-Angle Main Image + Angle Arrows + Thumbnails Strip -->
+      <div class="md:col-span-6 bg-offwhite flex flex-col justify-between border-b md:border-b-0 md:border-e border-hairline">
+        <div class="relative flex-1 min-h-[310px] sm:min-h-[410px] overflow-hidden bg-offwhite group">
+          <img
+            id="qvImage"
+            src=""
+            alt=""
+            class="w-full h-full object-cover transition-all duration-300"
+          />
+          <span id="qvTag" class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial"></span>
+
+          <!-- Angle Badge (e.g. Front 1/3) -->
+          <span id="qvAngleBadge" class="absolute bottom-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/85 text-offwhite text-[10px] tracking-wideLabel">
+            Front • 1/1
+          </span>
+
+          <!-- Prev / Next Angle Buttons -->
+          <button
+            id="qvPrevAngleBtn"
+            type="button"
+            aria-label="Previous Angle"
+            class="hidden absolute top-1/2 -translate-y-1/2 left-2.5 w-8 h-8 rounded-full bg-obsidian/80 hover:bg-gold text-paper hover:text-obsidian items-center justify-center transition-colors cursor-pointer shadow"
+          >
+            ‹
+          </button>
+          <button
+            id="qvNextAngleBtn"
+            type="button"
+            aria-label="Next Angle"
+            class="hidden absolute top-1/2 -translate-y-1/2 right-2.5 w-8 h-8 rounded-full bg-obsidian/80 hover:bg-gold text-paper hover:text-obsidian items-center justify-center transition-colors cursor-pointer shadow"
+          >
+            ›
+          </button>
+        </div>
+
+        <!-- Angle Thumbnails Row -->
+        <div id="qvThumbnailsRow" class="p-2.5 bg-paper border-t border-hairline flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <!-- Right Column: Details, Color Switcher & Sizes -->
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p id="qvCategory" class="text-[11px] uppercase tracking-editorial text-goldDark font-medium"></p>
+          <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl text-obsidian mt-1"></h3>
+          <p id="qvPrice" class="text-base font-medium text-obsidian mt-2 tabular-nums"></p>
+
+          <p id="qvDescription" class="text-xs sm:text-sm text-muted mt-4 leading-relaxed"></p>
+
+          <div class="mt-4 p-3 bg-offwhite border-l-2 rtl:border-l-0 rtl:border-r-2 border-gold">
+            <span id="qvStylingLabel" class="text-[10px] uppercase tracking-editorial text-goldDark font-semibold block">Styling Note</span>
+            <p id="qvStyling" class="text-xs text-ink/85 mt-1 leading-relaxed"></p>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between text-xs uppercase tracking-wideLabel mb-2">
+              <span id="qvColorLabel" class="text-muted">Color / Finish</span>
+              <span id="qvSelectedColorName" class="text-obsidian font-medium"></span>
+            </div>
+            <div id="qvColorOptions" class="flex flex-wrap items-center gap-2.5"></div>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between text-xs uppercase tracking-wideLabel mb-2">
+              <span id="qvSizeLabel" class="text-muted">Select Size</span>
+              <span id="qvFitNote" class="text-[11px] text-goldDark">Relaxed editorial fit</span>
+            </div>
+            <div id="qvSizeOptions" class="grid grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-4 border-t border-hairline flex flex-col gap-2.5">
+          <button
+            id="qvAddToBagBtn"
+            type="button"
+            class="w-full py-3.5 px-5 bg-obsidian hover:bg-charcoal text-offwhite hover:text-goldLight border border-obsidian hover:border-gold text-xs uppercase tracking-editorial font-semibold transition-all cursor-pointer"
+          >
+            Add to Shopping Bag
+          </button>
+          <button
+            id="qvEditProductBtn"
+            type="button"
+            class="hidden w-full py-2.5 px-4 border border-obsidian text-obsidian hover:bg-offwhite text-[11px] uppercase tracking-editorial font-semibold transition-all cursor-pointer"
+          >
+            Edit Product (Admin)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CHECKOUT DRAWER -->
+  <div
+    id="bagBackdrop"
+    class="fixed inset-0 z-50 hidden bg-obsidian/65 backdrop-blur-xs drawer-backdrop opacity-0"
+  ></div>
+
+  <aside
+    id="bagDrawer"
+    aria-label="Checkout"
+    class="fixed top-0 bottom-0 right-0 rtl:right-auto rtl:left-0 z-50 w-full max-w-md bg-paper text-ink border-l rtl:border-l-0 rtl:border-r border-gold/40 shadow-2xl flex flex-col translate-x-full rtl:-translate-x-full drawer-panel-ltr"
+  >
+    <!-- Top Brand Header Bar -->
+    <div class="px-5 py-2.5 border-b border-hairline/80 flex items-center justify-between bg-paper shrink-0">
+      <button
+        id="closeBagBtn"
+        type="button"
+        aria-label="Close"
+        class="w-8 h-8 rounded-full bg-offwhite hover:bg-hairline text-ink flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="w-9 h-9 rounded-full overflow-hidden border border-gold/60 bg-obsidian flex items-center justify-center">
+        <img id="drawerBrandLogoImg" alt="HORUS WEAR" class="w-full h-full object-cover" />
+      </div>
+
+      <span class="w-8 h-8 inline-flex items-center justify-center text-ink">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- Collapsible Order Summary Bar -->
+    <div class="border-b border-hairline bg-paper shrink-0">
+      <button
+        id="toggleOrderSummaryBtn"
+        type="button"
+        class="w-full px-5 py-3 flex items-center justify-between text-xs hover:bg-offwhite/60 transition-colors cursor-pointer"
+      >
+        <div class="flex items-center gap-3">
+          <img id="summaryThumbImg" alt="" class="w-10 h-10 rounded border border-hairline object-cover hidden" />
+          <span id="orderSummaryToggleLabel" class="font-medium text-ink">Order summary</span>
+          <span id="orderSummaryCountParen" class="text-muted">(0)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="orderSummaryTopPrice" class="font-semibold text-ink tabular-nums">0.00 EGP</span>
+          <span id="orderSummaryChevron" class="text-muted text-[10px]">⌄</span>
+        </div>
+      </button>
+      <div id="bagItemsContainer" class="hidden max-h-56 overflow-y-auto px-5 py-3 divide-y divide-hairline bg-offwhite/50 border-t border-hairline/70"></div>
+    </div>
+
+    <!-- Scrollable Checkout Stack -->
+    <div id="checkoutScrollArea" class="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 bg-offwhite/50">
+
+      <!-- STEP 1: Contact information -->
+      <div id="step1Card" class="bg-paper border border-hairline rounded-lg p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span id="step1Badge" class="w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center">1</span>
+            <h3 id="step1Title" class="text-sm font-semibold text-ink">Contact information</h3>
+          </div>
+          <button id="editStep1Btn" type="button" class="hidden text-[11px] underline text-goldDark cursor-pointer">Edit</button>
+        </div>
+
+        <div id="step1Body" class="space-y-3.5">
+          <div>
+            <label id="phoneFieldLabel" for="custPhone" class="block text-xs text-ink mb-1.5">
+              Phone (for delivery contact)<span class="text-red-600">*</span>
+            </label>
+            <div class="flex items-stretch border border-hairline rounded bg-paper focus-within:border-ink">
+              <div class="px-3 py-2.5 border-e border-hairline text-xs font-medium text-ink flex items-center gap-1.5 shrink-0 select-none">
+                <span>+20</span>
+                <span class="text-[10px] text-muted">⌄</span>
+              </div>
+              <input
+                id="custPhone"
+                type="tel"
+                placeholder="5XXXXXXXXX"
+                class="flex-1 px-3 py-2.5 text-xs bg-paper focus:outline-none tabular-nums"
+              />
+            </div>
+          </div>
+
+          <button
+            id="step1ContinueBtn"
+            type="button"
+            class="w-full py-2.5 px-4 bg-offwhite hover:bg-hairline/70 text-muted border border-hairline/80 rounded text-xs font-medium transition-colors cursor-pointer"
+          >
+            Continue
+          </button>
+        </div>
+
+        <div id="step1Summary" class="hidden text-xs text-muted flex items-center justify-between pt-0.5">
+          <span id="step1SummaryPhone" class="font-medium text-ink tabular-nums"></span>
+        </div>
+      </div>
+
+      <!-- COMBINED STEP 2 & STEP 3 CARD -->
+      <div class="bg-paper border border-hairline rounded-lg divide-y divide-hairline">
+
+        <!-- STEP 2: Delivery -->
+        <div id="step2Card" class="p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span id="step2Badge" class="w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center">2</span>
+              <h3 id="step2Title" class="text-sm font-medium text-muted">Delivery</h3>
+            </div>
+            <button id="editStep2Btn" type="button" class="hidden text-[11px] underline text-goldDark cursor-pointer">Edit</button>
+          </div>
+
+          <div id="step2Body" class="hidden space-y-3 pt-1">
+            <div>
+              <label id="fullNameLabel" for="custName" class="block text-xs text-ink mb-1">Full name<span class="text-red-600">*</span></label>
+              <input id="custName" type="text" placeholder="First and last name" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="emailLabel" for="custEmail" class="block text-xs text-ink mb-1">Email (for tracking order)</label>
+              <input id="custEmail" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="countryLabel" for="custCountry" class="block text-xs text-ink mb-1">Country<span class="text-red-600">*</span></label>
+              <select id="custCountry" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink">
+                <option value="Egypt">Egypt</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="govLabel" for="custGovernorate" class="block text-xs text-ink mb-1">Governorate<span class="text-red-600">*</span></label>
+              <select id="custGovernorate" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink">
+                <option value="" id="govDefaultOpt">Select governorate</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="areaLabel" for="custArea" class="block text-xs text-ink mb-1">Area<span class="text-red-600">*</span></label>
+              <select id="custArea" disabled class="w-full px-3 py-2 text-xs border border-hairline rounded bg-offwhite/80 text-muted focus:outline-none focus:border-ink disabled:cursor-not-allowed">
+                <option value="" id="areaDefaultOpt">Select area</option>
+              </select>
+              <p id="areaHelperText" class="text-[11px] text-muted mt-1">Select a governorate to change area</p>
+            </div>
+
+            <div>
+              <label id="streetLabel" for="custStreet" class="block text-xs text-ink mb-1">Street<span class="text-red-600">*</span></label>
+              <input id="custStreet" type="text" placeholder="Enter your street address" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="districtLabel" for="custDistrict" class="block text-xs text-ink mb-1">District<span class="text-red-600">*</span></label>
+              <input id="custDistrict" type="text" placeholder="Enter your district" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="buildingLabel" for="custBuilding" class="block text-xs text-ink mb-1">Building number<span class="text-red-600">*</span></label>
+              <input id="custBuilding" type="text" placeholder="1234" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <button
+              id="step2ContinueBtn"
+              type="button"
+              class="w-full py-2.5 px-4 bg-obsidian text-goldLight hover:bg-charcoal rounded text-xs font-medium transition-colors cursor-pointer"
+            >
+              Continue
+            </button>
+          </div>
+
+          <div id="step2Summary" class="hidden text-xs text-muted space-y-0.5 pt-0.5">
+            <p id="step2SummaryName" class="font-medium text-ink"></p>
+            <p id="step2SummaryAddress"></p>
+          </div>
+        </div>
+
+        <!-- STEP 3: Payment -->
+        <div id="step3Card" class="p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <span id="step3Badge" class="w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center">3</span>
+            <h3 id="step3Title" class="text-sm font-medium text-muted">Payment</h3>
+          </div>
+
+          <div id="step3Body" class="hidden space-y-3 pt-1">
+            <select id="custPayment" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink">
+              <option value="COD">Cash on Delivery (COD)</option>
+              <option value="InstaPay">InstaPay</option>
+              <option value="Vodafone Cash">Vodafone Cash</option>
+              <option value="Card">VISA / MasterCard</option>
+            </select>
+
+            <button
+              id="confirmOrderBtn"
+              type="button"
+              class="w-full py-3 bg-gold text-obsidian hover:bg-goldLight rounded text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
+            >
+              Confirm Order
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISCOUNTS CARD -->
+      <div class="bg-paper border border-hairline rounded-lg p-4 space-y-2.5">
+        <h3 id="discountsTitle" class="text-sm font-semibold text-ink">Discounts</h3>
+        <label id="couponLabel" for="promoCodeInput" class="block text-xs text-muted">Gift card or coupon code</label>
+        <div class="flex items-center gap-2">
+          <input
+            id="promoCodeInput"
+            type="text"
+            placeholder="Redeem here"
+            class="flex-1 px-3 py-2 text-xs uppercase border border-hairline rounded bg-paper focus:outline-none focus:border-ink"
+          />
+          <button
+            id="applyPromoBtn"
+            type="button"
+            class="px-4 py-2 text-xs font-medium text-ink hover:text-goldDark transition-colors cursor-pointer"
+          >
+            Apply
+          </button>
+        </div>
+        <div id="promoFeedbackRow" class="hidden pt-1 flex items-center justify-between text-[11px]">
+          <span id="promoFeedbackText" class="text-goldDark font-medium"></span>
+          <button id="clearPromoBtn" type="button" class="underline text-muted hover:text-ink cursor-pointer">Remove</button>
+        </div>
+      </div>
+
+      <!-- ADD A NOTE TO THE ORDER TOGGLE -->
+      <div class="bg-paper border border-hairline rounded-lg p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span id="addNoteLabel" class="text-xs font-medium text-ink">Add a note to the order</span>
+          <button
+            id="noteToggleBtn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            class="w-11 h-6 rounded-full bg-hairline relative transition-colors cursor-pointer"
+          >
+            <span id="noteToggleKnob" class="w-5 h-5 rounded-full bg-paper shadow block translate-x-0.5 transition-transform"></span>
+          </button>
+        </div>
+        <div id="noteInputWrapper" class="hidden pt-1">
+          <input
+            id="custNotes"
+            type="text"
+            placeholder="Delivery notes / landmark..."
+            class="w-full px-3 py-2 text-xs border border-hairline rounded bg-offwhite focus:outline-none focus:border-ink"
+          />
+        </div>
+      </div>
+
+      <div id="bagStatusBanner" class="hidden p-3 bg-obsidian text-goldLight text-xs leading-relaxed rounded border border-gold/40"></div>
+    </div>
+
+    <!-- STICKY BOTTOM TOTAL BAR -->
+    <div class="px-5 py-3.5 bg-paper border-t border-hairline shrink-0">
+      <div id="bagDiscountRow" class="hidden items-center justify-between text-[11px] text-goldDark font-medium mb-1">
+        <span id="bagDiscountLabel">Discount</span>
+        <span id="bagDiscountValue" class="tabular-nums">-0.00 EGP</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span id="bagTotalLabel" class="text-sm font-medium text-ink">Total</span>
+          <span class="text-xs text-muted">⌄</span>
+        </div>
+        <span id="bagSubtotalValue" class="text-sm font-semibold text-ink tabular-nums">0.00 EGP</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ADMIN PRODUCT STUDIO MODAL (MULTI-ANGLE IMAGES PER COLOR) -->
+  <div
+    id="productEditorModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-hairline">
+        <h3 id="productEditorTitle" class="font-serif text-2xl text-obsidian">Add Product</h3>
+        <button
+          id="closeProductEditorBtn"
+          type="button"
+          class="w-8 h-8 rounded-full border border-hairline text-obsidian hover:bg-obsidian hover:text-goldLight flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="productEditorForm" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input type="hidden" id="editProdId" />
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Title (English)</label>
+          <input id="editTitleEn" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">الاسم (عربي)</label>
+          <input id="editTitleAr" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Price (EGP)</label>
+          <input id="editPriceEGP" type="number" min="1" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Sizes (comma separated)</label>
+          <input id="editSizes" type="text" value="S, M, L, XL" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1.5">Categories</label>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="new" checked /> New</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="menswear" checked /> Menswear</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="womenswear" /> Womenswear</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="essentials" /> Essentials</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="editorial" /> Editorial</label>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 bg-offwhite p-4 border border-hairline">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wideLabel text-obsidian block">Colors &amp; Multi-Angle Photos</span>
+              <span class="text-[11px] text-muted">أضف أكثر من زاوية (أمام / خلف / جنب) لكل لون أو شكل</span>
+            </div>
+            <button id="addVariantRowBtn" type="button" class="px-3 py-1.5 bg-obsidian text-goldLight text-[11px] uppercase tracking-wideLabel cursor-pointer">+ Add Color</button>
+          </div>
+          <div id="variantRowsContainer" class="space-y-3"></div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Description (EN)</label>
+          <textarea id="editDescEn" rows="2" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">الوصف (عربي)</label>
+          <textarea id="editDescAr" rows="2" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Styling Note (EN)</label>
+          <input id="editStylingEn" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">تنسيق الإطلالة (عربي)</label>
+          <input id="editStylingAr" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div class="sm:col-span-2 pt-3 border-t border-hairline flex items-center justify-between gap-3">
+          <button
+            id="deleteProductBtn"
+            type="button"
+            class="hidden px-4 py-2.5 border border-red-700 text-red-700 hover:bg-red-50 text-xs uppercase tracking-wideLabel cursor-pointer"
+          >
+            Delete
+          </button>
+          <div class="flex items-center gap-2.5 ms-auto">
+            <button type="button" id="cancelProductEditorBtn" class="px-4 py-2.5 border border-hairline text-xs uppercase tracking-wideLabel cursor-pointer">Cancel</button>
+            <button type="submit" class="px-6 py-2.5 bg-obsidian text-goldLight hover:bg-charcoal text-xs uppercase tracking-editorial font-semibold cursor-pointer">Save Product</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN ORDERS & SHIPPING WAYBILLS MODAL -->
+  <div
+    id="ordersModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-hairline">
+        <div>
+          <h3 id="ordersModalTitle" class="font-serif text-2xl text-obsidian">Orders &amp; Shipping Waybills</h3>
+          <p class="text-[11px] text-muted mt-0.5">Thermal Label Ready • 80mm × 60mm</p>
+        </div>
+        <button id="closeOrdersBtn" type="button" class="w-8 h-8 rounded-full border border-hairline text-obsidian hover:bg-obsidian hover:text-goldLight flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="ordersListContainer" class="mt-4 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 bg-obsidian text-offwhite border border-gold/60 shadow-xl text-xs tracking-wideLabel items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-gold"></span>
+    <span id="toastMessage">Added to bag</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const ADMIN_PIN = "2026";
+
+    const GOVERNORATES_AREAS = {
+      "Alexandria": ["Sidi Beshr", "Smouha", "Stanley", "Sporting", "Gleem", "Miami", "Mandara", "Louran", "Kafr Abdo", "Mahatet El Raml"],
+      "Cairo": ["Nasr City", "New Cairo", "Maadi", "Zamalek", "Heliopolis", "Downtown", "Sheikh Zayed", "Mokattam", "Garden City"],
+      "Giza": ["Dokki", "Mohandessin", "6th of October", "Haram", "Faisal", "Sheikh Zayed"],
+      "Dakahlia": ["Mansoura", "Talkha", "Mit Ghamr", "Belqas", "Sherbin"],
+      "Sharqia": ["Zagazig", "10th of Ramadan", "Belbeis", "Abu Kabir"],
+      "Gharbia": ["Tanta", "El Mahalla El Kubra", "Kafr El Zayat", "Zefta"],
+      "Monufia": ["Shibin El Kom", "Sadat City", "Menouf", "Ashmoun"],
+      "Beheira": ["Damanhur", "Kafr El Dawwar", "Rashid", "Etay El Baroud"],
+      "Qalyubia": ["Banha", "Shubra El Kheima", "Obour City", "Qalyub"],
+      "Port Said": ["Port Fouad", "Al Arab", "Al Manakh"],
+      "Suez": ["Arbaeen", "Faisal", "Suez"],
+      "Ismailia": ["Ismailia", "Fayed", "Qantara"],
+      "Damietta": ["New Damietta", "Damietta", "Ras El Bar"],
+      "Kafr El Sheikh": ["Kafr El Sheikh", "Desouk", "Baltim"],
+      "Fayoum": ["Fayoum", "Itsa", "Sinnuris"],
+      "Beni Suef": ["Beni Suef", "New Beni Suef", "Wasta"],
+      "Minya": ["Minya", "New Minya", "Mallawi"],
+      "Assiut": ["Assiut", "New Assiut", "Dairut"],
+      "Sohag": ["Sohag", "Akhmim", "Tahta"],
+      "Qena": ["Qena", "Nag Hammadi", "Qus"],
+      "Luxor": ["Luxor", "Karnak", "Esna"],
+      "Aswan": ["Aswan", "Kom Ombo", "Edfu"],
+      "Red Sea": ["Hurghada", "El Gouna", "Safaga", "Marsa Alam"],
+      "Matrouh": ["Marsa Matrouh", "El Alamein", "North Coast"]
+    };
+
+    const PROMO_CODES = {
+      HORUS10: { type: "percent", value: 10, minSubtotal: 0, labelEn: "10% off applied", labelAr: "تم تطبيق خصم ١٠٪" },
+      HORUS2026: { type: "percent", value: 15, minSubtotal: 0, labelEn: "15% VIP discount applied", labelAr: "تم تطبيق خصم ١٥٪" },
+      VIP500: { type: "fixed", value: 500, minSubtotal: 2000, labelEn: "500 EGP off (orders 2,000+ EGP)", labelAr: "خصم ٥٠٠ ج.م للطلبات فوق ٢٠٠٠ ج.م" },
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9mvQIwQe8dMwsJE2FCnHmmXrOgD8NLJ0",
+      authDomain: "horus-wear.firebaseapp.com",
+      projectId: "horus-wear",
+      storageBucket: "horus-wear.firebasestorage.app",
+      messagingSenderId: "649285597583",
+      appId: "1:649285597583:web:68194395dea27012a2f3fa",
+      measurementId: "G-35SX1K2396"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const productsColRef = collection(db, "products");
+    const ordersColRef = collection(db, "orders");
+
+    const ATTACHED_HORUS_LOGO_RAW = "";
+
+    function createHorusEmblemDataUrl() {
+      const c = document.createElement("canvas");
+      c.width = 600;
+      c.height = 600;
+      const ctx = c.getContext("2d");
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(300, 300, 294, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      ctx.fillStyle = "#0B0B0C";
+      ctx.fillRect(0, 0, 600, 600);
+
+      ctx.strokeStyle = "#C8A24A";
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(300, 300, 276, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(300, 300, 224, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const glyphsCount = 24;
+      ctx.fillStyle = "#DFC078";
+      ctx.strokeStyle = "#DFC078";
+      for (let i = 0; i < glyphsCount; i++) {
+        const angle = (i * Math.PI * 2) / glyphsCount;
+        const gx = 300 + Math.cos(angle) * 250;
+        const gy = 300 + Math.sin(angle) * 250;
+        ctx.save();
+        ctx.translate(gx, gy);
+        ctx.rotate(angle + Math.PI / 2);
+        if (i % 3 === 0) {
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.ellipse(0, -6, 5, 7, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, 1);
+          ctx.lineTo(0, 11);
+          ctx.moveTo(-6, 4);
+          ctx.lineTo(6, 4);
+          ctx.stroke();
+        } else if (i % 3 === 1) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 6, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(-7, 2);
+          ctx.quadraticCurveTo(0, -8, 8, 1);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      const eyeGrad = ctx.createLinearGradient(170, 190, 430, 330);
+      eyeGrad.addColorStop(0, "#E7CA83");
+      eyeGrad.addColorStop(0.5, "#C8A24A");
+      eyeGrad.addColorStop(1, "#9A772B");
+
+      ctx.strokeStyle = eyeGrad;
+      ctx.fillStyle = eyeGrad;
+      ctx.lineWidth = 13;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      ctx.beginPath();
+      ctx.moveTo(165, 248);
+      ctx.quadraticCurveTo(295, 165, 432, 232);
+      ctx.stroke();
+
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(182, 276);
+      ctx.quadraticCurveTo(302, 208, 415, 266);
+      ctx.quadraticCurveTo(305, 326, 182, 276);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(302, 268, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(290, 302);
+      ctx.lineTo(290, 376);
+      ctx.quadraticCurveTo(290, 410, 250, 410);
+      ctx.quadraticCurveTo(222, 410, 222, 386);
+      ctx.quadraticCurveTo(222, 366, 244, 366);
+      ctx.quadraticCurveTo(260, 366, 260, 382);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(334, 304);
+      ctx.lineTo(368, 374);
+      ctx.lineTo(352, 378);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#E7CA83";
+      ctx.font = "600 42px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("H O R U S", 300, 466);
+
+      ctx.fillStyle = "#C8A24A";
+      ctx.font = "500 18px sans-serif";
+      ctx.fillText("— W E A R —", 300, 498);
+
+      ctx.restore();
+      return c.toDataURL("image/png");
+    }
+
+    function applyCircularCropToImage(imgElement, srcUrl, fallbackDataUrl) {
+      if (!imgElement) return;
+      const tempImg = new Image();
+      tempImg.crossOrigin = "anonymous";
+      tempImg.onload = () => {
+        try {
+          const size = Math.min(tempImg.naturalWidth || 600, tempImg.naturalHeight || 600);
+          const sx = Math.max(0, ((tempImg.naturalWidth || size) - size) / 2);
+          const sy = Math.max(0, ((tempImg.naturalHeight || size) - size) / 2);
+          const canvas = document.createElement("canvas");
+          canvas.width = 600;
+          canvas.height = 600;
+          const ctx = canvas.getContext("2d");
+          ctx.beginPath();
+          ctx.arc(300, 300, 296, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(tempImg, sx, sy, size, size, 0, 0, 600, 600);
+          imgElement.src = canvas.toDataURL("image/png");
+        } catch (_) {
+          imgElement.src = srcUrl || fallbackDataUrl;
+        }
+      };
+      tempImg.onerror = () => {
+        imgElement.src = fallbackDataUrl;
+      };
+      tempImg.src = srcUrl || fallbackDataUrl;
+    }
+
+    window.createHoodiePortraitDataUrl = function() {
+      const c = document.createElement("canvas");
+      c.width = 1200;
+      c.height = 800;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#151518";
+      ctx.fillRect(0, 0, 1200, 800);
+
+      ctx.fillStyle = "#0B0B0C";
+      ctx.beginPath();
+      ctx.ellipse(600, 410, 230, 285, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#C69C72";
+      ctx.beginPath();
+      ctx.ellipse(600, 405, 130, 175, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#B88C62";
+      ctx.beginPath();
+      ctx.ellipse(415, 420, 42, 75, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#C8A24A";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(32, 32, 1136, 736);
+
+      ctx.fillStyle = "#DFC078";
+      ctx.font = "600 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("HORUS WEAR • HOODIE EDITORIAL", 600, 725);
+
+      return c.toDataURL("image/jpeg", 0.85);
+    };
+
+    window.createFallbackEditorialDataUrl = function(labelText, bgHex, accentHex) {
+      const c = document.createElement("canvas");
+      c.width = 900;
+      c.height = 1125;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 900, 1125);
+
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, 36, 828, 1053);
+
+      ctx.fillStyle = accentHex;
+      ctx.font = "600 22px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(labelText, 450, 980);
+
+      return c.toDataURL("image/jpeg", 0.82);
+    };
+
+    function compressImageFile(file, maxWidth = 720, quality = 0.68) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Helper: Normalize color gallery array (backward compatible with single `image`)
+    function getColorGallery(colorObj, fallbackImage) {
+      if (!colorObj) {
+        return [{ url: fallbackImage, label: { en: 'Front', ar: 'أمام' } }];
+      }
+      if (Array.isArray(colorObj.images) && colorObj.images.length > 0) {
+        return colorObj.images.map((item, idx) => {
+          if (typeof item === 'string') {
+            return { url: item, label: { en: `View ${idx + 1}`, ar: `زاوية ${idx + 1}` } };
+          }
+          return {
+            url: item.url || fallbackImage,
+            label: item.label || { en: `View ${idx + 1}`, ar: `زاوية ${idx + 1}` }
+          };
+        });
+      }
+      return [{ url: colorObj.image || fallbackImage, label: { en: 'Front', ar: 'أمام' } }];
+    }
+
+    const HORUS_EMBLEM = createHorusEmblemDataUrl();
+    ["heroImage", "headerLogoImg", "bannerLogoImg", "footerLogoImg", "drawerBrandLogoImg"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.src = HORUS_EMBLEM;
+        if (ATTACHED_HORUS_LOGO_RAW) {
+          applyCircularCropToImage(el, ATTACHED_HORUS_LOGO_RAW, HORUS_EMBLEM);
+        }
+      }
+    });
+
+    const I18N = {
+      en: {
+        langToggle: 'العربية',
+        announcement: 'AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO & ALEXANDRIA DELIVERY OVER 3,500 EGP',
+        nav: {
+          all: 'All',
+          new: 'New',
+          menswear: 'Menswear',
+          womenswear: 'Womenswear',
+          essentials: 'Essentials',
+          editorial: 'Editorial',
+        },
+        heroEyebrow: 'Campaign 01 • Solar Geometry',
+        heroTitle: 'Obsidian & Gilded Tailoring',
+        heroSubtitle: 'Sculpted silhouettes, brushed Egyptian cotton, and subtle metallic gold hardware inspired by timeless Nile architecture.',
+        heroShopBtn: 'Explore Collection',
+        heroEditorialBtn: 'Editorial Notes',
+        heritageLabel: 'HORUS — WEAR — ATELIER',
+        heritageTitle: 'Modern Minimalism Rooted in Ancient Proportion',
+        heritageCopy: 'Each garment is cut with architectural restraint—pairing matte obsidian weaves, raw linen, and warm metallic gold accents across seasonal drops and everyday essentials.',
+        catalogEyebrow: 'Selected Pieces',
+        catalogHeadings: {
+          all: 'All Releases',
+          new: 'New Arrivals',
+          menswear: 'Menswear',
+          womenswear: 'Womenswear',
+          essentials: 'Essentials',
+          editorial: 'Editorial Looks',
+        },
+        showAll: 'Show All',
+        pieceSingular: 'Piece',
+        piecePlural: 'Pieces',
+        editorialBannerTitle: 'The Discipline of Shadow & Gold Thread',
+        editorialBannerText: 'Photographed in high-contrast daylight and deep interior shade, this editorial study explores how structured outerwear and fluid jersey move without excess ornament—punctuated only by quiet metallic gold details.',
+        editorialShopLooksBtn: 'Shop Featured Looks',
+        secondaryEyebrow: 'Core Wardrobe',
+        secondaryTitle: 'Everyday Essentials in Obsidian & Sand',
+        secondaryCopy: 'Heavyweight tees, relaxed pleated trousers, and structured overshirts crafted for daily rotation.',
+        secondaryCtaBtn: 'View Essentials',
+        footerDesc: 'An independent contemporary fashion house uniting clean architectural tailoring with symbolic golden precision.',
+        footerCol1Title: 'Departments',
+        footerCol2Title: 'Client Concierge',
+        footerConciergeText: 'All prices displayed in Egyptian Pounds (EGP). Orders ship within 24–48 hours with signature packaging.',
+        quickViewBtn: 'Quick View',
+        colorLabel: 'Color / Finish',
+        sizeLabel: 'Select Size',
+        fitNote: 'Relaxed editorial fit',
+        stylingLabel: 'Styling Note',
+        addToBagBtn: 'Add to Shopping Bag',
+        addedToast: 'Added to your shopping bag',
+        bagTitle: 'Shopping Bag',
+        bagEmpty: 'Your shopping bag is currently empty.',
+        bagEmptySub: 'Explore the collection to add tailored pieces and essentials.',
+        orderSummaryToggle: 'Order summary',
+        step1Title: 'Contact information',
+        phoneFieldLabel: 'Phone (for delivery contact)',
+        continueBtn: 'Continue',
+        editBtn: 'Edit',
+        step2Title: 'Delivery',
+        fullNameLabel: 'Full name',
+        fullNamePh: 'First and last name',
+        emailLabel: 'Email (for tracking order)',
+        countryLabel: 'Country',
+        govLabel: 'Governorate',
+        govDefaultOpt: 'Select governorate',
+        areaLabel: 'Area',
+        areaDefaultOpt: 'Select area',
+        areaHelperText: 'Select a governorate to change area',
+        streetLabel: 'Street',
+        streetPh: 'Enter your street address',
+        districtLabel: 'District',
+        districtPh: 'Enter your district',
+        buildingLabel: 'Building number',
+        step3Title: 'Payment',
+        discountsTitle: 'Discounts',
+        couponLabel: 'Gift card or coupon code',
+        promoPlaceholder: 'Redeem here',
+        applyPromo: 'Apply',
+        addNoteLabel: 'Add a note to the order',
+        notesPh: 'Delivery notes / landmark...',
+        totalLabel: 'Total',
+        discountLabel: 'Discount',
+        confirmOrderBtn: 'Confirm Order',
+        orderSavedMsg: 'Order confirmed and saved to Firebase!',
+        removeBtn: 'Remove',
+        adminLogin: 'Admin',
+        adminLogout: 'Logout',
+        addProduct: '+ Add',
+        ordersLabel: 'Orders',
+        editProduct: 'Edit Product (Admin)',
+        invalidPromo: 'Invalid promo code',
+        minSubtotalPromo: 'Requires minimum subtotal of 2,000 EGP',
+        bagRequiredMsg: 'Please add at least one item to your bag first.',
+        phoneRequiredMsg: 'Please enter a valid phone number.',
+        deliveryRequiredMsg: 'Please complete all required delivery fields.',
+      },
+      ar: {
+        langToggle: 'English',
+        announcement: 'مجموعة الخريف والشتاء — كبسولة التراث الشمسي • توصيل مجاني في القاهرة والإسكندرية للطلبات فوق ٣,٥٠٠ ج.م',
+        nav: {
+          all: 'الكل',
+          new: 'جديد',
+          menswear: 'رجالي',
+          womenswear: 'نسائي',
+          essentials: 'أساسيات',
+          editorial: 'إديتوريال',
+        },
+        heroEyebrow: 'الحملة ٠١ • الهندسة الشمسية',
+        heroTitle: 'تفصيل أوبسيديان ولمسات الذهب',
+        heroSubtitle: 'قصّات منحوتة بدقة، قطن مصري ناعم، وتفاصيل معدنية ذهبية دافئة مستوحاة من عمارة النيل الخالدة.',
+        heroShopBtn: 'استكشف المجموعة',
+        heroEditorialBtn: 'ملحوظات الإديتوريال',
+        heritageLabel: 'أتيليه حورس وير — HORUS WEAR',
+        heritageTitle: 'بساطة عصرية متجذرة في التناسب الكلاسيكي',
+        heritageCopy: 'كل قطعة مصممة بانضباط معماري يجمع بين الأقمشة السوداء العميقة، الكتان الطبيعي، واللمسات الذهبية الهادئة.',
+        catalogEyebrow: 'مختارات الموسم',
+        catalogHeadings: {
+          all: 'جميع الإصدارات',
+          new: 'وصل حديثاً',
+          menswear: 'الأزياء الرجالية',
+          womenswear: 'الأزياء النسائية',
+          essentials: 'القطع الأساسية',
+          editorial: 'إطلالات الإديتوريال',
+        },
+        showAll: 'عرض الكل',
+        pieceSingular: 'قطعة',
+        piecePlural: 'قطع',
+        editorialBannerTitle: 'انضباط الظل وخيط الذهب',
+        editorialBannerText: 'صُوّرت هذه السلسلة تحت ضوء النهار المباشر وفي عمق الظلال لتبرز حركة المعاطف المنظمة والملابس الانسيابية دون تكلف، مع لمسات ذهبية مدروسة.',
+        editorialShopLooksBtn: 'تسوق إطلالات المختارات',
+        secondaryEyebrow: 'خزانة يومية',
+        secondaryTitle: 'أساسيات يومية بالأوبسيديان والرملي',
+        secondaryCopy: 'تيشيرتات ثقيلة، بنطلونات بليسيه مريحة، وقمصان خارجية مصممة للاستخدام اليومي المتواصل.',
+        secondaryCtaBtn: 'عرض الأساسيات',
+        footerDesc: 'دار أزياء معاصرة تجمع بين التفصيل المعماري الهادئ والدقة الذهبية الرمزية.',
+        footerCol1Title: 'الأقسام',
+        footerCol2Title: 'خدمة العملاء',
+        footerConciergeText: 'جميع الأسعار معروضة بالجنيه المصري (EGP). الشحن خلال ٢٤ إلى ٤٨ ساعة بتغليف خاص.',
+        quickViewBtn: 'معاينة سريعة',
+        colorLabel: 'اللون / الشكل',
+        sizeLabel: 'اختر المقاس',
+        fitNote: 'قصة مريحة عصرية',
+        stylingLabel: 'تنسيق الإطلالة',
+        addToBagBtn: 'أضف إلى حقيبة التسوق',
+        addedToast: 'تمت الإضافة إلى حقيبة التسوق',
+        bagTitle: 'حقيبة التسوق',
+        bagEmpty: 'حقيبة التسوق فارغة حالياً.',
+        bagEmptySub: 'تصفح المجموعة لإضافة قطعك المفضلة.',
+        orderSummaryToggle: 'ملخص الطلب',
+        step1Title: 'بيانات التواصل',
+        phoneFieldLabel: 'رقم الهاتف (للتواصل عند التوصيل)',
+        continueBtn: 'متابعة',
+        editBtn: 'تعديل',
+        step2Title: 'التوصيل',
+        fullNameLabel: 'الاسم الكامل',
+        fullNamePh: 'الاسم الأول والأخير',
+        emailLabel: 'البريد الإلكتروني (لتتبع الطلب)',
+        countryLabel: 'الدولة',
+        govLabel: 'المحافظة',
+        govDefaultOpt: 'اختر المحافظة',
+        areaLabel: 'المنطقة',
+        areaDefaultOpt: 'اختر المنطقة',
+        areaHelperText: 'اختر المحافظة لتغيير المنطقة',
+        streetLabel: 'الشارع',
+        streetPh: 'اكتب عنوان الشارع',
+        districtLabel: 'الحي',
+        districtPh: 'اكتب الحي',
+        buildingLabel: 'رقم المبنى',
+        step3Title: 'الدفع',
+        discountsTitle: 'الخصومات',
+        couponLabel: 'بطاقة هدية أو كود خصم',
+        promoPlaceholder: 'أدخل الكود هنا',
+        applyPromo: 'تطبيق',
+        addNoteLabel: 'إضافة ملاحظة للطلب',
+        notesPh: 'ملاحظات التوصيل أو علامة مميزة...',
+        totalLabel: 'الإجمالي',
+        discountLabel: 'الخصم',
+        confirmOrderBtn: 'تأكيد الطلب',
+        orderSavedMsg: 'تم تأكيد الطلب وحفظه في السحابة بنجاح!',
+        removeBtn: 'حذف',
+        adminLogin: 'الإدارة',
+        adminLogout: 'خروج',
+        addProduct: '+ إضافة',
+        ordersLabel: 'الطلبات',
+        editProduct: 'تعديل المنتج (إدارة)',
+        invalidPromo: 'كود الخصم غير صحيح',
+        minSubtotalPromo: 'الحد الأدنى للطلب ٢٠٠٠ ج.م',
+        bagRequiredMsg: 'يرجى إضافة منتج واحد على الأقل إلى الحقيبة أولاً.',
+        phoneRequiredMsg: 'يرجى إدخال رقم هاتف صحيح.',
+        deliveryRequiredMsg: 'يرجى استكمال بيانات التوصيل المطلوبة.',
+      },
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'horus-heavy-tee',
+        categories: ['essentials', 'menswear', 'new'],
+        priceEGP: 1850,
+        tag: { en: 'Multi-Angle', ar: 'متعدد الزوايا' },
+        title: { en: 'Horus Emblem Heavyweight Tee', ar: 'تيشيرت شعار حورس قطن ثقيل' },
+        categoryLabel: { en: 'Essentials • Jersey', ar: 'أساسيات • جيرسي' },
+        description: {
+          en: '280 GSM combed Egyptian cotton jersey with tonal chest print, back solar emblem, and side-seam woven Horus tab.',
+          ar: 'قطن مصري ممشط بوزن ٢٨٠ جرام بطباعة أمامية وخلفية لشعار حورس وتفصيلة جانبية منسوجة.',
+        },
+        styling: {
+          en: 'Inspect Front, Back, and Side angles for each color variant before selecting your size.',
+          ar: 'تصفح زوايا الأمام والخلف والجنب لكل لون قبل اختيار مقاسك.',
+        },
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          {
+            name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' },
+            swatch: '#0B0B0C',
+            image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } },
+              { url: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80', label: { en: 'Back', ar: 'خلف' } },
+              { url: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=80', label: { en: 'Side', ar: 'جنب' } }
+            ]
+          },
+          {
+            name: { en: 'Ivory & Gold Crest', ar: 'أبيض عاجي وتاج ذهبي' },
+            swatch: '#E5DEC9',
+            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } },
+              { url: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=80', label: { en: 'Back', ar: 'خلف' } },
+              { url: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=900&q=80', label: { en: 'Side', ar: 'جنب' } }
+            ]
+          },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        updatedAt: 1700000009
+      },
+      {
+        id: 'solar-peak-coat',
+        categories: ['new', 'menswear', 'editorial'],
+        priceEGP: 6850,
+        tag: { en: 'New Drop', ar: 'إصدار جديد' },
+        title: { en: 'Solar Peak Structured Overcoat', ar: 'معطف سولار بيك المهيكل' },
+        categoryLabel: { en: 'Menswear • Outerwear', ar: 'رجالي • معاطف' },
+        description: {
+          en: 'Double-faced wool-blend overcoat with sharp architectural shoulders, concealed horn placket, and a discreet gold-tone lapel pin.',
+          ar: 'معطف صوف مزدوج الوجه بأكتاف معمارية حادة، إغلاق مخفي، ودبوس ياقة بلون ذهبي هادئ.',
+        },
+        styling: {
+          en: 'Layer over a heavyweight obsidian mock-neck tee and tailored wide-leg trousers for evening contrast.',
+          ar: 'يُنسّق فوق تيشيرت أوبسيديان ثقيل بياقة عالية وبنطلون واسع بقصة متقنة لإطلالة مسائية لافتة.',
+        },
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          {
+            name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' },
+            swatch: '#0B0B0C',
+            image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } },
+              { url: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80', label: { en: 'Side', ar: 'جنب' } }
+            ]
+          },
+          {
+            name: { en: 'Brushed Gold Trim', ar: 'ذهبي مصقول' },
+            swatch: '#C8A24A',
+            image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } }
+            ]
+          },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        updatedAt: 1700000008
+      },
+      {
+        id: 'gilded-column-blazer',
+        categories: ['new', 'menswear', 'editorial'],
+        priceEGP: 5900,
+        tag: { en: 'Editorial', ar: 'إديتوريال' },
+        title: { en: 'Gilded Column Tailored Blazer', ar: 'بليزر كولومن مفصل بلمسة ذهبية' },
+        categoryLabel: { en: 'Menswear • Tailoring', ar: 'رجالي • تفصيل راقٍ' },
+        description: {
+          en: 'Structured tailored blazer with clean lapels, obsidian weave, and subtle brushed gold hardware.',
+          ar: 'بليزر مفصل بقصة متزنة وأقمشة سوداء عميقة مع لمسة ذهبية مصقولة.',
+        },
+        styling: {
+          en: 'Pair with crisp trousers and minimal leather footwear for an editorial look.',
+          ar: 'يتناغم مع بنطلون أنيق وحذاء جلدي لإطلالة متكاملة.',
+        },
+        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Warm Metallic Gold', ar: 'ذهبي معدني دافئ' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        updatedAt: 1700000007
+      },
+      {
+        id: 'nile-pleated-trouser',
+        categories: ['essentials', 'menswear'],
+        priceEGP: 3450,
+        tag: { en: 'Core Cut', ar: 'قصة أساسية' },
+        title: { en: 'Nile Double-Pleat Wide Trouser', ar: 'بنطلون نايل واسع بثنيات مزدوجة' },
+        categoryLabel: { en: 'Menswear • Trousers', ar: 'رجالي • بناطيل' },
+        description: {
+          en: 'Crisp matte gabardine trousers featuring deep front pleats, side tab adjusters, and gold-finished internal clasp.',
+          ar: 'بنطلون جبردين مطفأ بثنيات أمامية عميقة وأشرطة تعديل جانبية ومشبك داخلي بلمسة ذهبية.',
+        },
+        styling: {
+          en: 'Anchor with minimalist black derby shoes or leather sandals during warmer months.',
+          ar: 'ينسق مع أحذية ديربي سوداء بسيطة أو صندل جلدي في الأيام الدافئة.',
+        },
+        image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Metallic Gold Accent', ar: 'لمسة ذهبية' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80' },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        updatedAt: 1700000005
+      },
+      {
+        id: 'cartouche-field-jacket',
+        categories: ['menswear', 'editorial', 'new'],
+        priceEGP: 5200,
+        tag: { en: 'Limited', ar: 'إصدار محدود' },
+        title: { en: 'Cartouche Structured Field Jacket', ar: 'جاكيت كارتوش منظم بإصدار محدود' },
+        categoryLabel: { en: 'Menswear • Outerwear', ar: 'رجالي • معاطف خفيفة' },
+        description: {
+          en: 'Structured outerwear piece with clean pockets and subtle gold-tone detailing.',
+          ar: 'قطعة خارجية منظمة بجيوب عملية ولمسات ذهبية راقية.',
+        },
+        styling: {
+          en: 'Style with a dark knit and clean trousers for everyday contrast.',
+          ar: 'يُنسّق مع كنزة داكنة وبنطلون منسق لإطلالة متوازنة.',
+        },
+        image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Antique Gold Hardware', ar: 'تفاصيل ذهبية عتيقة' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80' },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        updatedAt: 1700000004
+      },
+      {
+        id: 'sanctuary-overshirt',
+        categories: ['essentials', 'menswear'],
+        priceEGP: 3800,
+        tag: { en: 'Essential', ar: 'أساسي' },
+        title: { en: 'Sanctuary Twill Utility Overshirt', ar: 'قميص خارجي سانكتشواري تويل' },
+        categoryLabel: { en: 'Essentials • Outerwear', ar: 'أساسيات • معاطف خفيفة' },
+        description: {
+          en: 'Structured cotton-twill overshirt with bellow chest pockets and custom obsidian-and-gold snap closures.',
+          ar: 'قميص خارجي قطني بتويل متماسك مع جيوب صدرية بارزة وأزرار كبس سوداء بلمسة ذهبية.',
+        },
+        styling: {
+          en: 'Wear buttoned up as a crisp shirt or open over a ribbed tank for effortless layering.',
+          ar: 'يمكن ارتداؤه مغلقاً كقميص أنيق أو مفتوحاً فوق تانك مضلع لإطلالة طبقات مرنة.',
+        },
+        image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Gold Snap Finish', ar: 'أزرار ذهبية' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80' },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        updatedAt: 1700000003
+      },
+      {
+        id: 'scarab-sculpt-top',
+        categories: ['womenswear', 'essentials'],
+        priceEGP: 2450,
+        tag: { en: 'Womenswear', ar: 'نسائي' },
+        title: { en: 'Asymmetric Sculpted Bodysuit Top', ar: 'توب منحوت غير متماثل' },
+        categoryLabel: { en: 'Womenswear • Tops', ar: 'نسائي • بلوزات' },
+        description: {
+          en: 'Second-skin stretch modal top with a clean one-shoulder line and fine gold-tone seam detailing.',
+          ar: 'توب مرن ناعم بقصة كتف واحد متقنة وتفاصيل خياطة دقيقة بلون ذهبي.',
+        },
+        styling: {
+          en: 'Tuck into high-waisted tailored wide trousers or a minimalist maxi skirt.',
+          ar: 'يُنسّق مع بنطلون واسع عالي الخصر أو تنورة طويلة بسيطة.',
+        },
+        image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Gilded Trim', ar: 'حافة ذهبية' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L'],
+        updatedAt: 1700000002
+      },
+      {
+        id: 'monolith-leather-tote',
+        categories: ['editorial', 'essentials', 'menswear', 'womenswear'],
+        priceEGP: 4650,
+        tag: { en: 'Signature', ar: 'توقيع الدار' },
+        title: { en: 'Monolith Structured Leather Tote', ar: 'حقيبة مونوليث جلدية منظمة' },
+        categoryLabel: { en: 'Editorial • Accessories', ar: 'إديتوريال • إكسسوارات' },
+        description: {
+          en: 'Architectural full-grain matte leather tote embossed with the Horus circular seal and gold-plated D-rings.',
+          ar: 'حقيبة جلدية منظمة بتصميم معماري مع ختم حورس الدائري وحلقات معدنية مطلية بالذهب.',
+        },
+        styling: {
+          en: 'Designed to carry daily studio essentials or travel documents with clean structural poise.',
+          ar: 'مصممة لحمل مستلزمات العمل اليومية أو السفر بثبات وأناقة واضحة.',
+        },
+        image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Brushed Gold Hardware', ar: 'إكسسوار ذهبي مصقول' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80' },
+        ],
+        sizes: ['OS'],
+        updatedAt: 1700000001
+      },
+    ];
+
+    const state = {
+      lang: 'en',
+      activeCategory: 'all',
+      isAdmin: sessionStorage.getItem('horus_admin_2026') === '1',
+      products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
+      orders: [],
+      bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
+      appliedPromoCode: sessionStorage.getItem('horus_promo_code') || '',
+      checkoutStep: 1,
+      summaryExpanded: false,
+      noteEnabled: false,
+      quickViewProductId: null,
+      qvSelectedColorIndex: 0,
+      qvSelectedImageIndex: 0,
+      qvSelectedSize: null,
+    };
+
+    function persistLocalState() {
+      try {
+        localStorage.setItem('horus_editorial_products_cache', JSON.stringify(state.products));
+        localStorage.setItem('horus_editorial_bag_cache', JSON.stringify(state.bag));
+        if (state.appliedPromoCode) {
+          sessionStorage.setItem('horus_promo_code', state.appliedPromoCode);
+        } else {
+          sessionStorage.removeItem('horus_promo_code');
+        }
+      } catch (_) {}
+    }
+
+    function formatEGP(amount, withDecimals = false) {
+      const val = Number(amount || 0);
+      const formattedNumber = withDecimals
+        ? val.toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : val.toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US');
+      return state.lang === 'ar' ? `${formattedNumber} ج.م` : `${formattedNumber} EGP`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatOrderDate(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      if (Number.isNaN(d.getTime())) return '2026-12-11';
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function buildWaybillTableHTML(ord, fallbackIndex) {
+      const trackingCode = escapeHtml(ord.orderNumber || `ORD-${1001 + fallbackIndex}`);
+      const dateStr = escapeHtml(formatOrderDate(ord.createdAt));
+      const custName = escapeHtml(ord.customerName || 'عميل');
+      const rawPhone = String(ord.customerPhone || '').replace(/^\+20\s*/, '').trim();
+      const displayPhone = escapeHtml(rawPhone.startsWith('0') ? rawPhone : (rawPhone ? `0${rawPhone}` : '01000000000'));
+      const govArea = escapeHtml([ord.governorate, ord.area].filter(Boolean).join(' - ') || 'غير محدد');
+      const fullAddr = escapeHtml(
+        ord.street
+          ? `${ord.street}${ord.district ? `، ${ord.district}` : ''}${ord.buildingNumber ? `، مبنى ${ord.buildingNumber}` : ''}`
+          : (ord.customerAddress || '—')
+      );
+      const itemsText = (ord.items || [])
+        .map((i) => `${escapeHtml(i.title)} (${escapeHtml(i.size || '')}) ${i.qty}x`)
+        .join(' + ') || '—';
+
+      const totalNum = Number(ord.total || 0).toLocaleString('en-US');
+      const payTag = ord.paymentMethod === 'COD' || !ord.paymentMethod ? '(COD)' : `(${escapeHtml(ord.paymentMethod)})`;
+      const amountLine = `جنيه مصري ${totalNum} ${payTag}`;
+      const notesText = escapeHtml(ord.deliveryNotes || '—');
+
+      return `
+        <table class="waybill-table">
+          <thead>
+            <tr>
+              <th colspan="2" class="waybill-header">بوليصة شحن وتوصيل طلبات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="wb-label">رقم الأوردر / التتبع:</td>
+              <td class="wb-value font-bold">${trackingCode}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">التاريخ:</td>
+              <td class="wb-value">${dateStr}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">اسم العميل:</td>
+              <td class="wb-value font-bold">${custName}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">رقم الموبايل:</td>
+              <td class="wb-value font-bold" dir="ltr">${displayPhone}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">المحافظة / المنطقة:</td>
+              <td class="wb-value">${govArea}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">العنوان بالتفصيل:</td>
+              <td class="wb-value">${fullAddr}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">محتوى الشحنة:</td>
+              <td class="wb-value">${itemsText}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">المبلغ المطلوب تحصيله:</td>
+              <td class="wb-value font-bold">${amountLine}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">ملاحظات التوصيل:</td>
+              <td class="wb-value">${notesText}</td>
+            </tr>
+            <tr>
+              <td colspan="2" class="wb-footer">شكراً لتعاملكم معنا • يرجى التأكد من سلامة الشحنة عند الاستلام</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    window.printThermalWaybill = function(orderIndex) {
+      const ord = state.orders[orderIndex];
+      if (!ord) return;
+      const fallbackIdx = Math.max(0, state.orders.length - 1 - orderIndex);
+      const printArea = document.getElementById('thermalPrintArea');
+      printArea.innerHTML = buildWaybillTableHTML(ord, fallbackIdx);
+      window.print();
+    };
+
+    function calculateBagTotals() {
+      const rawSubtotal = state.bag.reduce((sum, item) => {
+        const prod = state.products.find((p) => p.id === item.productId);
+        return sum + (prod ? Number(prod.priceEGP) * item.qty : 0);
+      }, 0);
+
+      let discount = 0;
+      const promo = state.appliedPromoCode ? PROMO_CODES[state.appliedPromoCode] : null;
+      if (promo && rawSubtotal > 0 && rawSubtotal >= (promo.minSubtotal || 0)) {
+        if (promo.type === "percent") {
+          discount = Math.round((rawSubtotal * promo.value) / 100);
+        } else if (promo.type === "fixed") {
+          discount = Math.min(rawSubtotal, promo.value);
+        }
+      } else if (promo && rawSubtotal < (promo.minSubtotal || 0)) {
+        state.appliedPromoCode = '';
+        persistLocalState();
+      }
+
+      const finalTotal = Math.max(0, rawSubtotal - discount);
+      return { rawSubtotal, discount, finalTotal, promo };
+    }
+
+    function populateGovernorateOptions() {
+      const govSelect = document.getElementById('custGovernorate');
+      const currentVal = govSelect.value;
+      const t = I18N[state.lang];
+      govSelect.innerHTML = `<option value="">${t.govDefaultOpt}</option>`;
+      Object.keys(GOVERNORATES_AREAS).forEach((gov) => {
+        const opt = document.createElement('option');
+        opt.value = gov;
+        opt.textContent = gov;
+        govSelect.appendChild(opt);
+      });
+      if (currentVal && GOVERNORATES_AREAS[currentVal]) {
+        govSelect.value = currentVal;
+      }
+      syncAreaOptions();
+    }
+
+    function syncAreaOptions() {
+      const gov = document.getElementById('custGovernorate').value;
+      const areaSelect = document.getElementById('custArea');
+      const helper = document.getElementById('areaHelperText');
+      const t = I18N[state.lang];
+
+      if (!gov || !GOVERNORATES_AREAS[gov]) {
+        areaSelect.disabled = true;
+        areaSelect.classList.add('bg-offwhite/80', 'text-muted', 'disabled:cursor-not-allowed');
+        areaSelect.classList.remove('bg-paper', 'text-ink');
+        areaSelect.innerHTML = `<option value="">${t.areaDefaultOpt}</option>`;
+        helper.textContent = t.areaHelperText;
+        return;
+      }
+
+      areaSelect.disabled = false;
+      areaSelect.classList.remove('bg-offwhite/80', 'text-muted', 'disabled:cursor-not-allowed');
+      areaSelect.classList.add('bg-paper', 'text-ink');
+      areaSelect.innerHTML = `<option value="">${t.areaDefaultOpt}</option>`;
+      GOVERNORATES_AREAS[gov].forEach((area) => {
+        const opt = document.createElement('option');
+        opt.value = area;
+        opt.textContent = area;
+        areaSelect.appendChild(opt);
+      });
+      helper.textContent = '';
+    }
+
+    function renderCheckoutSteps() {
+      const t = I18N[state.lang];
+      const step1Body = document.getElementById('step1Body');
+      const step1Summary = document.getElementById('step1Summary');
+      const editStep1Btn = document.getElementById('editStep1Btn');
+
+      const step2Body = document.getElementById('step2Body');
+      const step2Summary = document.getElementById('step2Summary');
+      const editStep2Btn = document.getElementById('editStep2Btn');
+      const step2Title = document.getElementById('step2Title');
+      const step2Badge = document.getElementById('step2Badge');
+
+      const step3Body = document.getElementById('step3Body');
+      const step3Title = document.getElementById('step3Title');
+      const step3Badge = document.getElementById('step3Badge');
+
+      const phoneVal = document.getElementById('custPhone').value.trim();
+
+      if (state.checkoutStep === 1) {
+        step1Body.classList.remove('hidden');
+        step1Summary.classList.add('hidden');
+        editStep1Btn.classList.add('hidden');
+      } else {
+        step1Body.classList.add('hidden');
+        step1Summary.classList.remove('hidden');
+        editStep1Btn.classList.remove('hidden');
+        document.getElementById('step1SummaryPhone').textContent = `+20 ${phoneVal}`;
+      }
+
+      if (state.checkoutStep === 2) {
+        step2Body.classList.remove('hidden');
+        step2Summary.classList.add('hidden');
+        editStep2Btn.classList.add('hidden');
+        step2Title.classList.replace('text-muted', 'text-ink');
+        step2Title.classList.replace('font-medium', 'font-semibold');
+        step2Badge.className = 'w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center';
+      } else if (state.checkoutStep > 2) {
+        step2Body.classList.add('hidden');
+        step2Summary.classList.remove('hidden');
+        editStep2Btn.classList.remove('hidden');
+        step2Title.classList.replace('text-muted', 'text-ink');
+        step2Badge.className = 'w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center';
+        const gov = document.getElementById('custGovernorate').value;
+        const area = document.getElementById('custArea').value;
+        const street = document.getElementById('custStreet').value.trim();
+        const bldg = document.getElementById('custBuilding').value.trim();
+        document.getElementById('step2SummaryName').textContent = document.getElementById('custName').value.trim();
+        document.getElementById('step2SummaryAddress').textContent = `${gov} - ${area}, ${street} (${bldg})`;
+      } else {
+        step2Body.classList.add('hidden');
+        step2Summary.classList.add('hidden');
+        editStep2Btn.classList.add('hidden');
+        step2Title.classList.replace('text-ink', 'text-muted');
+        step2Badge.className = 'w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center';
+      }
+
+      if (state.checkoutStep === 3) {
+        step3Body.classList.remove('hidden');
+        step3Title.classList.replace('text-muted', 'text-ink');
+        step3Title.classList.replace('font-medium', 'font-semibold');
+        step3Badge.className = 'w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center';
+      } else {
+        step3Body.classList.add('hidden');
+        step3Title.classList.replace('text-ink', 'text-muted');
+        step3Badge.className = 'w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center';
+      }
+
+      editStep1Btn.textContent = t.editBtn;
+      editStep2Btn.textContent = t.editBtn;
+    }
+
+    function updateAdminButtons() {
+      const t = I18N[state.lang];
+      document.getElementById('adminBtnLabel').textContent = state.isAdmin ? t.adminLogout : t.adminLogin;
+      document.getElementById('addProductBtn').classList.toggle('hidden', !state.isAdmin);
+      document.getElementById('addProductBtnLabel').textContent = t.addProduct;
+      document.getElementById('openOrdersBtn').classList.toggle('hidden', !state.isAdmin);
+      document.getElementById('openOrdersBtn').classList.toggle('flex', state.isAdmin);
+      document.getElementById('ordersBtnLabel').textContent = t.ordersLabel;
+      document.getElementById('ordersCountBadge').textContent = String(state.orders.length);
+
+      const editQvBtn = document.getElementById('qvEditProductBtn');
+      editQvBtn.classList.toggle('hidden', !state.isAdmin);
+      editQvBtn.textContent = t.editProduct;
+    }
+
+    function applyLanguage() {
+      const htmlEl = document.documentElement;
+      const isAr = state.lang === 'ar';
+      htmlEl.lang = isAr ? 'ar' : 'en';
+      htmlEl.dir = isAr ? 'rtl' : 'ltr';
+
+      const t = I18N[state.lang];
+
+      document.getElementById('langToggleLabel').textContent = t.langToggle;
+      document.getElementById('announcementText').textContent = t.announcement;
+
+      ['all', 'new', 'menswear', 'womenswear', 'essentials', 'editorial'].forEach((cat) => {
+        const dTab = document.getElementById(`nav-${cat}`);
+        const mTab = document.getElementById(`mnav-${cat}`);
+        const fLink = document.getElementById(`fcat-${cat}`);
+        if (dTab) dTab.textContent = t.nav[cat];
+        if (mTab) mTab.textContent = t.nav[cat];
+        if (fLink) fLink.textContent = t.nav[cat];
+      });
+
+      document.getElementById('heroEyebrow').textContent = t.heroEyebrow;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('heroShopBtn').textContent = t.heroShopBtn;
+      document.getElementById('heroEditorialBtn').textContent = t.heroEditorialBtn;
+
+      document.getElementById('heritageLabel').textContent = t.heritageLabel;
+      document.getElementById('heritageTitle').textContent = t.heritageTitle;
+      document.getElementById('heritageCopy').textContent = t.heritageCopy;
+
+      document.getElementById('catalogEyebrow').textContent = t.catalogEyebrow;
+      document.getElementById('resetFilterBtn').textContent = t.showAll;
+
+      document.getElementById('editorialBannerTitle').textContent = t.editorialBannerTitle;
+      document.getElementById('editorialBannerText').textContent = t.editorialBannerText;
+      document.getElementById('editorialShopLooksBtn').textContent = t.editorialShopLooksBtn;
+
+      document.getElementById('secondaryEyebrow').textContent = t.secondaryEyebrow;
+      document.getElementById('secondaryTitle').textContent = t.secondaryTitle;
+      document.getElementById('secondaryCopy').textContent = t.secondaryCopy;
+      document.getElementById('secondaryCtaBtn').textContent = t.secondaryCtaBtn;
+
+      document.getElementById('footerDesc').textContent = t.footerDesc;
+      document.getElementById('footerCol1Title').textContent = t.footerCol1Title;
+      document.getElementById('footerCol2Title').textContent = t.footerCol2Title;
+      document.getElementById('footerConciergeText').textContent = t.footerConciergeText;
+
+      document.getElementById('bagBtnLabel').textContent = t.bagTitle;
+      document.getElementById('orderSummaryToggleLabel').textContent = t.orderSummaryToggle;
+
+      document.getElementById('step1Title').textContent = t.step1Title;
+      document.getElementById('phoneFieldLabel').innerHTML = `${t.phoneFieldLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('step1ContinueBtn').textContent = t.continueBtn;
+
+      document.getElementById('step2Title').textContent = t.step2Title;
+      document.getElementById('fullNameLabel').innerHTML = `${t.fullNameLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('custName').placeholder = t.fullNamePh;
+      document.getElementById('emailLabel').textContent = t.emailLabel;
+      document.getElementById('countryLabel').innerHTML = `${t.countryLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('govLabel').innerHTML = `${t.govLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('areaLabel').innerHTML = `${t.areaLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('streetLabel').innerHTML = `${t.streetLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('custStreet').placeholder = t.streetPh;
+      document.getElementById('districtLabel').innerHTML = `${t.districtLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('custDistrict').placeholder = t.districtPh;
+      document.getElementById('buildingLabel').innerHTML = `${t.buildingLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('step2ContinueBtn').textContent = t.continueBtn;
+
+      document.getElementById('step3Title').textContent = t.step3Title;
+      document.getElementById('confirmOrderBtn').textContent = t.confirmOrderBtn;
+
+      document.getElementById('discountsTitle').textContent = t.discountsTitle;
+      document.getElementById('couponLabel').textContent = t.couponLabel;
+      document.getElementById('promoCodeInput').placeholder = t.promoPlaceholder;
+      document.getElementById('applyPromoBtn').textContent = t.applyPromo;
+      document.getElementById('clearPromoBtn').textContent = t.removeBtn;
+
+      document.getElementById('addNoteLabel').textContent = t.addNoteLabel;
+      document.getElementById('custNotes').placeholder = t.notesPh;
+      document.getElementById('bagDiscountLabel').textContent = t.discountLabel;
+      document.getElementById('bagTotalLabel').textContent = t.totalLabel;
+
+      document.getElementById('qvColorLabel').textContent = t.colorLabel;
+      document.getElementById('qvSizeLabel').textContent = t.sizeLabel;
+      document.getElementById('qvFitNote').textContent = t.fitNote;
+      document.getElementById('qvStylingLabel').textContent = t.stylingLabel;
+      document.getElementById('qvAddToBagBtn').textContent = t.addToBagBtn;
+
+      populateGovernorateOptions();
+      renderCheckoutSteps();
+      updateAdminButtons();
+      renderCatalog();
+      renderBagDrawer();
+      renderOrders();
+      if (state.quickViewProductId) {
+        renderQuickView(state.quickViewProductId);
+      }
+    }
+
+    function setActiveCategory(category) {
+      state.activeCategory = category;
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-nav-cat') === category;
+        btn.classList.toggle('border-obsidian', isCurrent);
+        btn.classList.toggle('text-obsidian', isCurrent);
+        btn.classList.toggle('font-medium', isCurrent);
+        btn.classList.toggle('border-transparent', !isCurrent);
+        btn.classList.toggle('text-muted', !isCurrent);
+      });
+
+      document.querySelectorAll('.mobile-nav-tab').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-nav-cat') === category;
+        btn.classList.toggle('bg-obsidian', isCurrent);
+        btn.classList.toggle('text-offwhite', isCurrent);
+        btn.classList.toggle('font-medium', isCurrent);
+        btn.classList.toggle('bg-offwhite', !isCurrent);
+        btn.classList.toggle('text-muted', !isCurrent);
+        btn.classList.toggle('border', !isCurrent);
+        btn.classList.toggle('border-hairline', !isCurrent);
+      });
+
+      document.getElementById('editorialNoteBanner').classList.toggle('hidden', category !== 'editorial');
+      document.getElementById('resetFilterBtn').classList.toggle('hidden', category === 'all');
+
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const t = I18N[state.lang];
+      const grid = document.getElementById('productGrid');
+      const heading = document.getElementById('catalogHeading');
+      const countEl = document.getElementById('catalogCount');
+
+      heading.textContent = t.catalogHeadings[state.activeCategory] || t.catalogHeadings.all;
+
+      const filtered = state.activeCategory === 'all'
+        ? state.products
+        : state.products.filter((item) => (item.categories || []).includes(state.activeCategory));
+
+      const countWord = filtered.length === 1 ? t.pieceSingular : t.piecePlural;
+      countEl.textContent = `${filtered.length} ${countWord}`;
+
+      grid.innerHTML = '';
+
+      filtered.forEach((product) => {
+        const card = document.createElement('article');
+        card.className = 'product-card group flex flex-col bg-paper border border-hairline/80 hover:border-gold/70 transition-colors';
+
+        const colors = product.colors && product.colors.length
+          ? product.colors
+          : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
+        const fallbackImg = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+        const primaryGallery = getColorGallery(colors[0], product.image || fallbackImg);
+        const coverImg = primaryGallery[0]?.url || fallbackImg;
+        const secondAngleImg = primaryGallery[1]?.url || '';
+
+        const totalAnglesCount = colors.reduce((acc, c) => acc + getColorGallery(c, product.image || fallbackImg).length, 0);
+
+        const swatchesHtml = colors
+          .map(
+            (c, idx) =>
+              `<span title="${c.name[state.lang] || c.name.en}" class="w-3.5 h-3.5 rounded-full inline-block border ${
+                idx === 1 ? 'border-goldDark ring-1 ring-gold/40' : 'border-obsidian/30'
+              }" style="background-color: ${c.swatch};"></span>`
+          )
+          .join('');
+
+        const tagText = (product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS';
+        const catText = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
+        const titleText = product.title[state.lang] || product.title.en;
+
+        card.innerHTML = `
+          <div class="relative aspect-[4/5] w-full overflow-hidden bg-offwhite">
+            <img
+              src="${coverImg}"
+              alt="${titleText}"
+              loading="lazy"
+              class="editorial-img editorial-img-primary w-full h-full object-cover object-center cursor-pointer"
+            />
+            ${secondAngleImg ? `
+              <img
+                src="${secondAngleImg}"
+                alt="${titleText} - alternate angle"
+                loading="lazy"
+                class="editorial-img editorial-img-hover absolute inset-0 w-full h-full object-cover object-center opacity-0 pointer-events-none"
+              />
+            ` : ''}
+            <span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial">
+              ${tagText}
+            </span>
+            ${totalAnglesCount > 1 ? `
+              <span class="absolute top-3 right-3 rtl:right-auto rtl:left-3 px-2 py-0.5 bg-paper/90 text-obsidian border border-hairline text-[10px] font-medium">
+                ${totalAnglesCount} ${state.lang === 'ar' ? 'صور' : 'Views'}
+              </span>
+            ` : ''}
+            <button
+              type="button"
+              data-qv-id="${product.id}"
+              class="qv-trigger absolute bottom-3 inset-x-3 py-2.5 px-3 bg-obsidian/95 hover:bg-gold text-paper hover:text-obsidian border border-gold/40 text-[11px] uppercase tracking-editorial font-medium transition-all cursor-pointer"
+            >
+              ${t.quickViewBtn}
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-wideLabel text-muted">${catText}</span>
+                <div class="flex items-center gap-1.5">${swatchesHtml}</div>
+              </div>
+              <h3 class="font-serif text-xl text-obsidian mt-1.5 leading-snug group-hover:text-goldDark transition-colors cursor-pointer">
+                ${titleText}
+              </h3>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-hairline/70 flex items-center justify-between">
+              <span class="text-sm font-medium text-obsidian tabular-nums">${formatEGP(product.priceEGP)}</span>
+              <span class="text-[11px] text-muted uppercase tracking-wideLabel">${(product.sizes || ['M']).join(' · ')}</span>
+            </div>
+          </div>
+        `;
+
+        const imgNode = card.querySelector('.editorial-img-primary');
+        imgNode.onerror = function () {
+          this.onerror = null;
+          this.src = fallbackImg;
+        };
+        imgNode.addEventListener('click', () => openQuickView(product.id));
+        card.querySelector('h3').addEventListener('click', () => openQuickView(product.id));
+        card.querySelector('.qv-trigger').addEventListener('click', () => openQuickView(product.id));
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openQuickView(productId) {
+      const product = state.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.quickViewProductId = productId;
+      state.qvSelectedColorIndex = 0;
+      state.qvSelectedImageIndex = 0;
+      const sizes = product.sizes && product.sizes.length ? product.sizes : ['M'];
+      state.qvSelectedSize = sizes[Math.min(1, sizes.length - 1)] || sizes[0];
+
+      renderQuickView(productId);
+
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderQuickView(productId) {
+      const product = state.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const t = I18N[state.lang];
+      const colors = product.colors && product.colors.length
+        ? product.colors
+        : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
+      const activeColor = colors[state.qvSelectedColorIndex] || colors[0];
+      const fallbackImg = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+      const gallery = getColorGallery(activeColor, product.image || fallbackImg);
+
+      if (state.qvSelectedImageIndex >= gallery.length || state.qvSelectedImageIndex < 0) {
+        state.qvSelectedImageIndex = 0;
+      }
+
+      const activeSlide = gallery[state.qvSelectedImageIndex] || gallery[0];
+      const activeImg = activeSlide?.url || fallbackImg;
+      const angleName = activeSlide?.label?.[state.lang] || activeSlide?.label?.en || '';
+
+      const imgEl = document.getElementById('qvImage');
+      imgEl.src = activeImg;
+      imgEl.alt = `${product.title[state.lang] || product.title.en} - ${angleName}`;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackImg;
+      };
+
+      // Update angle counter badge & prev/next buttons
+      const angleBadge = document.getElementById('qvAngleBadge');
+      angleBadge.textContent = `${angleName ? angleName + ' • ' : ''}${state.qvSelectedImageIndex + 1}/${gallery.length}`;
+
+      const prevBtn = document.getElementById('qvPrevAngleBtn');
+      const nextBtn = document.getElementById('qvNextAngleBtn');
+      if (gallery.length > 1) {
+        prevBtn.classList.remove('hidden');
+        prevBtn.classList.add('flex');
+        nextBtn.classList.remove('hidden');
+        nextBtn.classList.add('flex');
+        prevBtn.onclick = () => {
+          state.qvSelectedImageIndex = (state.qvSelectedImageIndex - 1 + gallery.length) % gallery.length;
+          renderQuickView(productId);
+        };
+        nextBtn.onclick = () => {
+          state.qvSelectedImageIndex = (state.qvSelectedImageIndex + 1) % gallery.length;
+          renderQuickView(productId);
+        };
+      } else {
+        prevBtn.classList.add('hidden');
+        prevBtn.classList.remove('flex');
+        nextBtn.classList.add('hidden');
+        nextBtn.classList.remove('flex');
+      }
+
+      // Render angle thumbnails strip
+      const thumbsRow = document.getElementById('qvThumbnailsRow');
+      thumbsRow.innerHTML = '';
+      gallery.forEach((slide, idx) => {
+        const isCurrent = idx === state.qvSelectedImageIndex;
+        const lbl = slide.label?.[state.lang] || slide.label?.en || `${idx + 1}`;
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = `shrink-0 flex flex-col items-center gap-1 p-1 border transition-all cursor-pointer ${
+          isCurrent ? 'border-obsidian bg-offwhite ring-1 ring-gold' : 'border-hairline opacity-70 hover:opacity-100'
+        }`;
+        thumbBtn.innerHTML = `
+          <img src="${slide.url}" alt="${lbl}" class="w-12 h-14 object-cover" />
+          <span class="text-[9px] font-medium text-obsidian max-w-[52px] truncate">${lbl}</span>
+        `;
+        thumbBtn.addEventListener('click', () => {
+          state.qvSelectedImageIndex = idx;
+          renderQuickView(productId);
+        });
+        thumbsRow.appendChild(thumbBtn);
+      });
+
+      document.getElementById('qvTag').textContent = (product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS';
+      document.getElementById('qvCategory').textContent = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
+      document.getElementById('qvTitle').textContent = product.title[state.lang] || product.title.en;
+      document.getElementById('qvPrice').textContent = formatEGP(product.priceEGP);
+      document.getElementById('qvDescription').textContent = product.description[state.lang] || product.description.en;
+      document.getElementById('qvStyling').textContent = product.styling[state.lang] || product.styling.en;
+      document.getElementById('qvSelectedColorName').textContent = activeColor.name[state.lang] || activeColor.name.en;
+
+      const colorContainer = document.getElementById('qvColorOptions');
+      colorContainer.innerHTML = '';
+      colors.forEach((col, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = idx === state.qvSelectedColorIndex;
+        const colAngles = getColorGallery(col, product.image || fallbackImg).length;
+        btn.className = `flex items-center gap-2 px-3 py-2 border text-xs transition-all cursor-pointer ${
+          isSelected
+            ? 'border-obsidian bg-obsidian text-goldLight font-medium ring-1 ring-gold'
+            : 'border-hairline bg-offwhite text-ink hover:border-gold'
+        }`;
+        btn.innerHTML = `
+          <span class="w-3.5 h-3.5 rounded-full border border-gold/60 shrink-0" style="background-color:${col.swatch}"></span>
+          <span>${col.name[state.lang] || col.name.en}</span>
+          ${colAngles > 1 ? `<span class="text-[10px] opacity-80">(${colAngles})</span>` : ''}
+        `;
+        btn.addEventListener('click', () => {
+          state.qvSelectedColorIndex = idx;
+          state.qvSelectedImageIndex = 0; // Reset to primary angle of the newly chosen color
+          renderQuickView(productId);
+        });
+        colorContainer.appendChild(btn);
+      });
+
+      const sizes = product.sizes && product.sizes.length ? product.sizes : ['M'];
+      const sizeContainer = document.getElementById('qvSizeOptions');
+      sizeContainer.innerHTML = '';
+      sizes.forEach((sz) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = sz === state.qvSelectedSize;
+        btn.className = `py-2.5 px-3 border text-xs uppercase tracking-wideLabel font-medium transition-all cursor-pointer ${
+          isSelected
+            ? 'bg-obsidian text-goldLight border-obsidian ring-1 ring-gold'
+            : 'bg-paper text-obsidian border-hairline hover:border-obsidian'
+        }`;
+        btn.textContent = sz;
+        btn.addEventListener('click', () => {
+          state.qvSelectedSize = sz;
+          renderQuickView(productId);
+        });
+        sizeContainer.appendChild(btn);
+      });
+
+      document.getElementById('qvAddToBagBtn').textContent = t.addToBagBtn;
+      const editBtn = document.getElementById('qvEditProductBtn');
+      editBtn.classList.toggle('hidden', !state.isAdmin);
+      editBtn.textContent = t.editProduct;
+      editBtn.onclick = () => {
+        const targetId = state.quickViewProductId;
+        closeQuickView();
+        openProductEditor(targetId);
+      };
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.quickViewProductId = null;
+      if (!isBagOpen()) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function isBagOpen() {
+      const drawer = document.getElementById('bagDrawer');
+      return !drawer.classList.contains('translate-x-full') && !drawer.classList.contains('rtl:-translate-x-full');
+    }
+
+    function openBag() {
+      const backdrop = document.getElementById('bagBackdrop');
+      const drawer = document.getElementById('bagDrawer');
+
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full', 'rtl:-translate-x-full');
+      });
+      document.body.style.overflow = 'hidden';
+      document.getElementById('bagStatusBanner').classList.add('hidden');
+    }
+
+    function closeBag() {
+      const backdrop = document.getElementById('bagBackdrop');
+      const drawer = document.getElementById('bagDrawer');
+
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full', 'rtl:-translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 320);
+
+      if (!state.quickViewProductId) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function addToBag(productId, colorIndex, size) {
+      const existing = state.bag.find(
+        (item) => item.productId === productId && item.colorIndex === colorIndex && item.size === size
+      );
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ productId, colorIndex, size, qty: 1 });
+      }
+      persistLocalState();
+      renderBagDrawer();
+      showToast(I18N[state.lang].addedToast);
+    }
+
+    function updateBagQty(index, delta) {
+      const item = state.bag[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.bag.splice(index, 1);
+      }
+      persistLocalState();
+      renderBagDrawer();
+    }
+
+    function removeBagItem(index) {
+      state.bag.splice(index, 1);
+      persistLocalState();
+      renderBagDrawer();
+    }
+
+    function renderBagDrawer() {
+      const t = I18N[state.lang];
+      const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
+      const { discount, finalTotal, promo } = calculateBagTotals();
+
+      document.getElementById('bagCountBadge').textContent = String(totalCount);
+      document.getElementById('orderSummaryCountParen').textContent = `(${totalCount})`;
+      document.getElementById('orderSummaryTopPrice').textContent = formatEGP(finalTotal, true);
+      document.getElementById('bagSubtotalValue').textContent = formatEGP(finalTotal, true);
+
+      const thumbEl = document.getElementById('summaryThumbImg');
+      if (state.bag.length > 0) {
+        const firstProd = state.products.find((p) => p.id === state.bag[0].productId);
+        const firstCol = firstProd?.colors?.[state.bag[0].colorIndex] || firstProd?.colors?.[0];
+        const gal = getColorGallery(firstCol, firstProd?.image);
+        const src = gal[0]?.url || firstProd?.image;
+        if (src) {
+          thumbEl.src = src;
+          thumbEl.classList.remove('hidden');
+        }
+      } else {
+        thumbEl.classList.add('hidden');
+      }
+
+      const discountRow = document.getElementById('bagDiscountRow');
+      const promoFeedbackRow = document.getElementById('promoFeedbackRow');
+      const promoFeedbackText = document.getElementById('promoFeedbackText');
+
+      if (discount > 0 && promo && state.appliedPromoCode) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('bagDiscountValue').textContent = `-${formatEGP(discount, true)}`;
+
+        promoFeedbackRow.classList.remove('hidden');
+        promoFeedbackRow.classList.add('flex');
+        promoFeedbackText.textContent = `${state.appliedPromoCode} • ${state.lang === 'ar' ? promo.labelAr : promo.labelEn}`;
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+        promoFeedbackRow.classList.add('hidden');
+        promoFeedbackRow.classList.remove('flex');
+      }
+
+      const container = document.getElementById('bagItemsContainer');
+      if (state.bag.length === 0) {
+        container.innerHTML = `
+          <div class="py-8 text-center">
+            <p class="font-serif text-base text-obsidian">${t.bagEmpty}</p>
+            <p class="text-[11px] text-muted mt-1">${t.bagEmptySub}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      state.bag.forEach((item, idx) => {
+        const prod = state.products.find((p) => p.id === item.productId);
+        if (!prod) return;
+        const colors = prod.colors && prod.colors.length ? prod.colors : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, image: prod.image }];
+        const col = colors[item.colorIndex] || colors[0];
+        const fallbackImg = createFallbackEditorialDataUrl(prod.title.en, '#151518', '#C8A24A');
+        const thumb = getColorGallery(col, prod.image || fallbackImg)[0]?.url || fallbackImg;
+        const title = prod.title[state.lang] || prod.title.en;
+
+        const row = document.createElement('div');
+        row.className = 'py-3 flex gap-3';
+        row.innerHTML = `
+          <div class="w-14 h-16 bg-offwhite border border-hairline shrink-0 overflow-hidden">
+            <img src="${thumb}" alt="${title}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-serif text-sm text-obsidian leading-snug truncate">${title}</h4>
+                <button
+                  type="button"
+                  data-remove-idx="${idx}"
+                  class="remove-item-btn text-[10px] text-muted hover:text-obsidian underline shrink-0 cursor-pointer"
+                >
+                  ${t.removeBtn}
+                </button>
+              </div>
+              <p class="text-[10px] text-muted mt-0.5">
+                ${col.name[state.lang] || col.name.en} • <span class="text-obsidian font-medium">${item.size}</span>
+              </p>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center border border-hairline bg-paper">
+                <button type="button" class="dec-btn w-6 h-6 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">−</button>
+                <span class="px-2 text-xs font-medium tabular-nums">${item.qty}</span>
+                <button type="button" class="inc-btn w-6 h-6 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">+</button>
+              </div>
+              <span class="text-xs font-medium text-obsidian tabular-nums">${formatEGP(Number(prod.priceEGP) * item.qty)}</span>
+            </div>
+          </div>
+        `;
+
+        row.querySelector('.remove-item-btn').addEventListener('click', () => removeBagItem(idx));
+        row.querySelector('.dec-btn').addEventListener('click', () => updateBagQty(idx, -1));
+        row.querySelector('.inc-btn').addEventListener('click', () => updateBagQty(idx, 1));
+
+        container.appendChild(row);
+      });
+    }
+
+    // Admin Editor: Add an angle image row inside a specific color variant card
+    function addAngleImageRow(anglesListEl, url = '', labelEn = 'Front', labelAr = 'أمام') {
+      const angleRow = document.createElement('div');
+      angleRow.className = 'angle-row grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-offwhite p-2 border border-hairline/80';
+
+      angleRow.innerHTML = `
+        <input type="text" value="${escapeHtml(labelEn)}" placeholder="Angle EN (e.g. Front)" class="ang-label-en px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-2" />
+        <input type="text" value="${escapeHtml(labelAr)}" placeholder="الزاوية (أمام/خلف)" class="ang-label-ar px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-2" />
+        <input type="text" value="${escapeHtml(url)}" placeholder="Image URL or upload" class="ang-img-url px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-5" />
+        <label class="px-2 py-1.5 bg-paper border border-hairline hover:border-obsidian text-[11px] text-center cursor-pointer sm:col-span-2">
+          Upload
+          <input type="file" accept="image/*" class="ang-file hidden" />
+        </label>
+        <button type="button" class="ang-remove px-1.5 py-1.5 text-[11px] text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer sm:col-span-1">✕</button>
+      `;
+
+      const fileInput = angleRow.querySelector('.ang-file');
+      const urlInput = angleRow.querySelector('.ang-img-url');
+      fileInput.addEventListener('change', async () => {
+        if (fileInput.files && fileInput.files[0]) {
+          urlInput.value = await compressImageFile(fileInput.files[0]);
+          showToast(state.lang === 'ar' ? 'تم رفع وضغط الصورة' : 'Angle image compressed');
+        }
+      });
+
+      angleRow.querySelector('.ang-remove').addEventListener('click', () => {
+        if (anglesListEl.children.length > 1) {
+          angleRow.remove();
+        }
+      });
+
+      anglesListEl.appendChild(angleRow);
+    }
+
+    function addVariantRow(nameEn = '', nameAr = '', swatch = '#0B0B0C', imagesList = []) {
+      const container = document.getElementById('variantRowsContainer');
+      const card = document.createElement('div');
+      card.className = 'variant-card bg-paper p-3 border border-hairline space-y-2.5';
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="color" value="${swatch || '#0B0B0C'}" class="var-swatch w-9 h-8 border border-hairline cursor-pointer shrink-0" />
+          <input type="text" value="${escapeHtml(nameEn)}" placeholder="Color EN (e.g. Obsidian Black)" class="var-name-en flex-1 min-w-[120px] px-2.5 py-1.5 text-xs border border-hairline bg-offwhite" />
+          <input type="text" value="${escapeHtml(nameAr)}" placeholder="اسم اللون/الشكل عربي" class="var-name-ar flex-1 min-w-[120px] px-2.5 py-1.5 text-xs border border-hairline bg-offwhite" />
+          <button type="button" class="add-angle-btn px-2.5 py-1.5 bg-obsidian text-goldLight text-[10px] uppercase tracking-wideLabel cursor-pointer">+ زاوية / صورة</button>
+          <button type="button" class="var-remove px-2.5 py-1.5 text-xs text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer">حذف اللون</button>
+        </div>
+        <div class="angles-list space-y-1.5 ps-2 border-s-2 border-gold/60"></div>
+      `;
+
+      const anglesListEl = card.querySelector('.angles-list');
+      const normalizedImages = Array.isArray(imagesList) && imagesList.length
+        ? imagesList
+        : [
+            { url: '', label: { en: 'Front', ar: 'أمام' } },
+            { url: '', label: { en: 'Back', ar: 'خلف' } },
+            { url: '', label: { en: 'Side', ar: 'جنب' } }
+          ];
+
+      normalizedImages.forEach((imgObj, idx) => {
+        if (typeof imgObj === 'string') {
+          addAngleImageRow(anglesListEl, imgObj, `View ${idx + 1}`, `زاوية ${idx + 1}`);
+        } else {
+          addAngleImageRow(
+            anglesListEl,
+            imgObj.url || '',
+            imgObj.label?.en || `View ${idx + 1}`,
+            imgObj.label?.ar || `زاوية ${idx + 1}`
+          );
+        }
+      });
+
+      card.querySelector('.add-angle-btn').addEventListener('click', () => {
+        const nextNum = anglesListEl.children.length + 1;
+        addAngleImageRow(anglesListEl, '', `View ${nextNum}`, `زاوية ${nextNum}`);
+      });
+
+      card.querySelector('.var-remove').addEventListener('click', () => {
+        if (container.children.length > 1) card.remove();
+      });
+
+      container.appendChild(card);
+    }
+
+    function openProductEditor(productId = null) {
+      if (!state.isAdmin) return;
+      const modal = document.getElementById('productEditorModal');
+      const form = document.getElementById('productEditorForm');
+      form.reset();
+
+      const variantsBox = document.getElementById('variantRowsContainer');
+      variantsBox.innerHTML = '';
+
+      if (productId) {
+        const p = state.products.find((item) => item.id === productId);
+        if (!p) return;
+        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'تعديل المنتج وزوايا الصور' : 'Edit Product & Angle Views';
+        document.getElementById('editProdId').value = p.id;
+        document.getElementById('editTitleEn').value = p.title.en || '';
+        document.getElementById('editTitleAr').value = p.title.ar || '';
+        document.getElementById('editPriceEGP').value = p.priceEGP || 0;
+        document.getElementById('editSizes').value = (p.sizes || ['M']).join(', ');
+        document.getElementById('editDescEn').value = p.description.en || '';
+        document.getElementById('editDescAr').value = p.description.ar || '';
+        document.getElementById('editStylingEn').value = p.styling.en || '';
+        document.getElementById('editStylingAr').value = p.styling.ar || '';
+        document.getElementById('deleteProductBtn').classList.remove('hidden');
+
+        document.querySelectorAll('.edit-cat-cb').forEach((cb) => {
+          cb.checked = (p.categories || []).includes(cb.value);
+        });
+
+        (p.colors || []).forEach((c) => {
+          const gal = getColorGallery(c, p.image || '');
+          addVariantRow(c.name?.en || 'Obsidian', c.name?.ar || 'أوبسيديان', c.swatch || '#0B0B0C', gal);
+        });
+      } else {
+        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'إضافة منتج جديد' : 'Add Product';
+        document.getElementById('editProdId').value = '';
+        document.getElementById('deleteProductBtn').classList.add('hidden');
+        addVariantRow('Obsidian Black', 'أسود أوبسيديان', '#0B0B0C', [
+          { url: '', label: { en: 'Front', ar: 'أمام' } },
+          { url: '', label: { en: 'Back', ar: 'خلف' } },
+          { url: '', label: { en: 'Side', ar: 'جنب' } }
+        ]);
+        addVariantRow('Ivory & Gold', 'أبيض وذهبي', '#DFC078', [
+          { url: '', label: { en: 'Front', ar: 'أمام' } },
+          { url: '', label: { en: 'Back', ar: 'خلف' } }
+        ]);
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductEditor() {
+      const modal = document.getElementById('productEditorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderOrders() {
+      document.getElementById('ordersCountBadge').textContent = String(state.orders.length);
+      const container = document.getElementById('ordersListContainer');
+      if (!state.orders.length) {
+        container.innerHTML = `<p class="text-xs text-muted">${state.lang === 'ar' ? 'لا توجد طلبات مسجلة حتى الآن.' : 'No orders recorded yet.'}</p>`;
+        return;
+      }
+
+      container.innerHTML = state.orders.map((ord, idx) => {
+        const fallbackIdx = Math.max(0, state.orders.length - 1 - idx);
+        const orderNum = escapeHtml(ord.orderNumber || `ORD-${1001 + fallbackIdx}`);
+        return `
+          <div class="p-3.5 bg-offwhite border border-hairline rounded space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold text-obsidian">${orderNum} • ${escapeHtml(ord.customerName || '')}</span>
+              <button
+                type="button"
+                onclick="window.printThermalWaybill(${idx})"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 rounded text-xs font-medium cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+                </svg>
+                <span>طباعة بوليصة (80×60 مم)</span>
+              </button>
+            </div>
+            ${buildWaybillTableHTML(ord, fallbackIdx)}
+          </div>
+        `;
+      }).join('');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
+
+      const adminBtn = document.getElementById('adminToggleBtn');
+      const brandHomeLink = document.getElementById('brandHomeLink');
+      let longPressTimer = null;
+      let longPressTriggered = false;
+      let logoClickCount = 0;
+
+      if (state.isAdmin) {
+        adminBtn.classList.remove('hidden');
+      }
+
+      const revealAdminBtn = () => {
+        adminBtn.classList.remove('hidden');
+        showToast(state.lang === 'ar' ? 'تم إظهار زر الإدارة' : 'Admin button revealed');
+      };
+
+      const hideAdminBtn = () => {
+        adminBtn.classList.add('hidden');
+        showToast(state.lang === 'ar' ? 'تم إخفاء زر الإدارة' : 'Admin button hidden');
+      };
+
+      const startLongPress = () => {
+        longPressTriggered = false;
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          longPressTriggered = true;
+          logoClickCount = 0;
+          revealAdminBtn();
+        }, 5000);
+      };
+
+      const cancelLongPress = () => {
+        clearTimeout(longPressTimer);
+      };
+
+      brandHomeLink.addEventListener('mousedown', startLongPress);
+      brandHomeLink.addEventListener('touchstart', startLongPress, { passive: true });
+      ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((evt) => {
+        brandHomeLink.addEventListener(evt, cancelLongPress);
+      });
+
+      brandHomeLink.addEventListener('click', (e) => {
+        if (longPressTriggered) {
+          e.preventDefault();
+          longPressTriggered = false;
+          return;
+        }
+        logoClickCount++;
+        if (logoClickCount >= 5) {
+          logoClickCount = 0;
+          if (adminBtn.classList.contains('hidden')) {
+            revealAdminBtn();
+          } else {
+            hideAdminBtn();
+          }
+        }
+      });
+
+      document.getElementById('toggleOrderSummaryBtn').addEventListener('click', () => {
+        state.summaryExpanded = !state.summaryExpanded;
+        document.getElementById('bagItemsContainer').classList.toggle('hidden', !state.summaryExpanded);
+        document.getElementById('orderSummaryChevron').textContent = state.summaryExpanded ? '⌃' : '⌄';
+      });
+
+      document.getElementById('custGovernorate').addEventListener('change', syncAreaOptions);
+
+      document.getElementById('step1ContinueBtn').addEventListener('click', () => {
+        const t = I18N[state.lang];
+        if (!state.bag.length) {
+          showToast(t.bagRequiredMsg);
+          return;
+        }
+        const phone = document.getElementById('custPhone').value.trim();
+        if (!phone) {
+          showToast(t.phoneRequiredMsg);
+          return;
+        }
+        state.checkoutStep = 2;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('editStep1Btn').addEventListener('click', () => {
+        state.checkoutStep = 1;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('step2ContinueBtn').addEventListener('click', () => {
+        const t = I18N[state.lang];
+        const name = document.getElementById('custName').value.trim();
+        const gov = document.getElementById('custGovernorate').value;
+        const area = document.getElementById('custArea').value;
+        const street = document.getElementById('custStreet').value.trim();
+        const district = document.getElementById('custDistrict').value.trim();
+        const building = document.getElementById('custBuilding').value.trim();
+
+        if (!name || !gov || !area || !street || !district || !building) {
+          showToast(t.deliveryRequiredMsg);
+          return;
+        }
+        state.checkoutStep = 3;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('editStep2Btn').addEventListener('click', () => {
+        state.checkoutStep = 2;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('noteToggleBtn').addEventListener('click', () => {
+        state.noteEnabled = !state.noteEnabled;
+        const btn = document.getElementById('noteToggleBtn');
+        const knob = document.getElementById('noteToggleKnob');
+        btn.setAttribute('aria-checked', String(state.noteEnabled));
+        btn.classList.toggle('bg-obsidian', state.noteEnabled);
+        btn.classList.toggle('bg-hairline', !state.noteEnabled);
+        knob.classList.toggle('translate-x-5', state.noteEnabled);
+        knob.classList.toggle('translate-x-0.5', !state.noteEnabled);
+        document.getElementById('noteInputWrapper').classList.toggle('hidden', !state.noteEnabled);
+      });
+
+      document.getElementById('applyPromoBtn').addEventListener('click', () => {
+        const t = I18N[state.lang];
+        const rawCode = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+        const promo = PROMO_CODES[rawCode];
+        const { rawSubtotal } = calculateBagTotals();
+
+        if (!promo) {
+          showToast(t.invalidPromo);
+          return;
+        }
+        if (rawSubtotal < (promo.minSubtotal || 0)) {
+          showToast(t.minSubtotalPromo);
+          return;
+        }
+
+        state.appliedPromoCode = rawCode;
+        persistLocalState();
+        renderBagDrawer();
+        showToast(state.lang === 'ar' ? promo.labelAr : promo.labelEn);
+      });
+
+      document.getElementById('clearPromoBtn').addEventListener('click', () => {
+        state.appliedPromoCode = '';
+        document.getElementById('promoCodeInput').value = '';
+        persistLocalState();
+        renderBagDrawer();
+      });
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ar' : 'en';
+        applyLanguage();
+      });
+
+      document.querySelectorAll('[data-nav-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveCategory(btn.getAttribute('data-nav-cat'));
+          document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', () => setActiveCategory('all'));
+
+      document.getElementById('heroShopBtn').addEventListener('click', () => {
+        setActiveCategory('new');
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('heroEditorialBtn').addEventListener('click', () => {
+        setActiveCategory('editorial');
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('editorialShopLooksBtn').addEventListener('click', () => {
+        document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('secondaryCtaBtn').addEventListener('click', () => {
+        setActiveCategory('essentials');
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('closeQuickViewBtn').addEventListener('click', closeQuickView);
+      document.getElementById('quickViewModal').addEventListener('click', (e) => {
+        if (e.target.id === 'quickViewModal') closeQuickView();
+      });
+
+      document.getElementById('qvAddToBagBtn').addEventListener('click', () => {
+        if (!state.quickViewProductId) return;
+        addToBag(state.quickViewProductId, state.qvSelectedColorIndex, state.qvSelectedSize);
+        closeQuickView();
+        openBag();
+      });
+
+      document.getElementById('openBagBtn').addEventListener('click', openBag);
+      document.getElementById('closeBagBtn').addEventListener('click', closeBag);
+      document.getElementById('bagBackdrop').addEventListener('click', closeBag);
+
+      document.getElementById('confirmOrderBtn').addEventListener('click', async () => {
+        const t = I18N[state.lang];
+        if (!state.bag.length) {
+          showToast(t.bagRequiredMsg);
+          return;
+        }
+
+        const phone = document.getElementById('custPhone').value.trim();
+        const name = document.getElementById('custName').value.trim();
+        const gov = document.getElementById('custGovernorate').value;
+        const area = document.getElementById('custArea').value;
+        const street = document.getElementById('custStreet').value.trim();
+        const district = document.getElementById('custDistrict').value.trim();
+        const building = document.getElementById('custBuilding').value.trim();
+
+        if (!phone) {
+          state.checkoutStep = 1;
+          renderCheckoutSteps();
+          showToast(t.phoneRequiredMsg);
+          return;
+        }
+
+        if (!name || !gov || !area || !street || !district || !building) {
+          state.checkoutStep = 2;
+          renderCheckoutSteps();
+          showToast(t.deliveryRequiredMsg);
+          return;
+        }
+
+        const items = state.bag.map((item) => {
+          const prod = state.products.find((p) => p.id === item.productId);
+          const col = prod?.colors?.[item.colorIndex] || prod?.colors?.[0];
+          return {
+            title: prod?.title?.ar || prod?.title?.en || item.productId,
+            color: col?.name?.ar || col?.name?.en || 'Obsidian',
+            size: item.size,
+            qty: item.qty,
+            priceEGP: Number(prod?.priceEGP || 0)
+          };
+        });
+
+        const { rawSubtotal, discount, finalTotal } = calculateBagTotals();
+        const fullAddress = `${street}، ${district}، مبنى ${building}`;
+        const nextOrderNumber = `ORD-${1001 + state.orders.length}`;
+
+        const orderDoc = {
+          orderNumber: nextOrderNumber,
+          customerPhone: `+20 ${phone}`,
+          customerName: name,
+          customerEmail: document.getElementById('custEmail').value.trim(),
+          country: document.getElementById('custCountry').value,
+          governorate: gov,
+          area,
+          street,
+          district,
+          buildingNumber: building,
+          customerAddress: fullAddress,
+          deliveryNotes: state.noteEnabled ? document.getElementById('custNotes').value.trim() : '',
+          paymentMethod: document.getElementById('custPayment').value,
+          items,
+          rawSubtotal,
+          promoCode: discount > 0 ? state.appliedPromoCode : '',
+          discount,
+          total: finalTotal,
+          createdAt: Date.now()
+        };
+
+        try {
+          await addDoc(ordersColRef, orderDoc);
+          state.bag = [];
+          state.appliedPromoCode = '';
+          state.checkoutStep = 1;
+          state.noteEnabled = false;
+          document.getElementById('promoCodeInput').value = '';
+          document.getElementById('custPhone').value = '';
+          document.getElementById('custName').value = '';
+          document.getElementById('custEmail').value = '';
+          document.getElementById('custGovernorate').value = '';
+          syncAreaOptions();
+          document.getElementById('custStreet').value = '';
+          document.getElementById('custDistrict').value = '';
+          document.getElementById('custBuilding').value = '';
+          document.getElementById('custNotes').value = '';
+          document.getElementById('noteInputWrapper').classList.add('hidden');
+          document.getElementById('noteToggleBtn').setAttribute('aria-checked', 'false');
+          document.getElementById('noteToggleBtn').classList.remove('bg-obsidian');
+          document.getElementById('noteToggleBtn').classList.add('bg-hairline');
+          document.getElementById('noteToggleKnob').classList.remove('translate-x-5');
+          document.getElementById('noteToggleKnob').classList.add('translate-x-0.5');
+
+          persistLocalState();
+          renderCheckoutSteps();
+          renderBagDrawer();
+          const banner = document.getElementById('bagStatusBanner');
+          banner.textContent = t.orderSavedMsg;
+          banner.classList.remove('hidden');
+          showToast(t.orderSavedMsg);
+        } catch (_) {
+          showToast('Firestore checkout error');
+        }
+      });
+
+      adminBtn.addEventListener('click', () => {
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          sessionStorage.removeItem('horus_admin_2026');
+          updateAdminButtons();
+          showToast(state.lang === 'ar' ? 'تم خروج الإدارة' : 'Admin locked');
+          return;
+        }
+        const pin = prompt('PIN:');
+        if (pin === ADMIN_PIN) {
+          state.isAdmin = true;
+          sessionStorage.setItem('horus_admin_2026', '1');
+          updateAdminButtons();
+          showToast(state.lang === 'ar' ? 'تم تفعيل وضع الإدارة' : 'Admin mode unlocked');
+        } else if (pin !== null) {
+          showToast(state.lang === 'ar' ? 'الرقم السري غير صحيح' : 'Invalid PIN');
+        }
+      });
+
+      document.getElementById('addProductBtn').addEventListener('click', () => openProductEditor(null));
+      document.getElementById('addVariantRowBtn').addEventListener('click', () => addVariantRow('', '', '#0B0B0C', []));
+      document.getElementById('closeProductEditorBtn').addEventListener('click', closeProductEditor);
+      document.getElementById('cancelProductEditorBtn').addEventListener('click', closeProductEditor);
+
+      document.getElementById('deleteProductBtn').addEventListener('click', async () => {
+        const id = document.getElementById('editProdId').value;
+        if (!id || !state.isAdmin) return;
+        await deleteDoc(doc(db, 'products', id)).catch(() => {});
+        closeProductEditor();
+        showToast(state.lang === 'ar' ? 'تم حذف المنتج' : 'Product deleted');
+      });
+
+      document.getElementById('productEditorForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.isAdmin) return;
+
+        const existingId = document.getElementById('editProdId').value;
+        const id = existingId || ('hw-' + Date.now());
+        const titleEn = document.getElementById('editTitleEn').value.trim();
+        const titleAr = document.getElementById('editTitleAr').value.trim();
+        const priceEGP = Number(document.getElementById('editPriceEGP').value);
+        const sizes = document.getElementById('editSizes').value.split(',').map((s) => s.trim()).filter(Boolean);
+        const categories = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map((cb) => cb.value);
+
+        const variantCards = Array.from(document.querySelectorAll('#variantRowsContainer > .variant-card'));
+        const colors = variantCards.map((card) => {
+          const swatch = card.querySelector('.var-swatch').value || '#0B0B0C';
+          const nEn = card.querySelector('.var-name-en').value.trim() || 'Obsidian';
+          const nAr = card.querySelector('.var-name-ar').value.trim() || 'أوبسيديان';
+
+          const angleRows = Array.from(card.querySelectorAll('.angles-list > .angle-row'));
+          const images = angleRows.map((arow, idx) => {
+            const aEn = arow.querySelector('.ang-label-en').value.trim() || `View ${idx + 1}`;
+            const aAr = arow.querySelector('.ang-label-ar').value.trim() || `زاوية ${idx + 1}`;
+            const rawUrl = arow.querySelector('.ang-img-url').value.trim();
+            const finalUrl = rawUrl || createFallbackEditorialDataUrl(`${titleEn} (${aEn})`, swatch, '#C8A24A');
+            return { url: finalUrl, label: { en: aEn, ar: aAr } };
+          });
+
+          return {
+            name: { en: nEn, ar: nAr },
+            swatch,
+            image: images[0]?.url || createFallbackEditorialDataUrl(`${titleEn} ${nEn}`, swatch, '#C8A24A'),
+            images
+          };
+        });
+
+        const payload = {
+          id,
+          categories: categories.length ? categories : ['new'],
+          priceEGP,
+          tag: { en: 'Collection', ar: 'المجموعة' },
+          title: { en: titleEn, ar: titleAr },
+          categoryLabel: { en: (categories[0] || 'Collection').toUpperCase(), ar: (categories[0] || 'المجموعة') },
+          description: {
+            en: document.getElementById('editDescEn').value.trim(),
+            ar: document.getElementById('editDescAr').value.trim()
+          },
+          styling: {
+            en: document.getElementById('editStylingEn').value.trim(),
+            ar: document.getElementById('editStylingAr').value.trim()
+          },
+          colors,
+          image: colors[0]?.image || createFallbackEditorialDataUrl(titleEn, '#151518', '#C8A24A'),
+          sizes: sizes.length ? sizes : ['M'],
+          updatedAt: Date.now()
+        };
+
+        await setDoc(doc(db, 'products', id), payload).catch(() => {});
+        closeProductEditor();
+        showToast(state.lang === 'ar' ? 'تم حفظ المنتج وزوايا الصور' : 'Product & angles saved');
+      });
+
+      document.getElementById('openOrdersBtn').addEventListener('click', () => {
+        if (!state.isAdmin) return;
+        const m = document.getElementById('ordersModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('closeOrdersBtn').addEventListener('click', () => {
+        const m = document.getElementById('ordersModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (state.quickViewProductId) closeQuickView();
+          else if (isBagOpen()) closeBag();
+          else closeProductEditor();
+        }
+      });
+
+      onSnapshot(
+        productsColRef,
+        (snap) => {
+          if (!snap.empty) {
+            const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            state.products = list;
+            persistLocalState();
+            renderCatalog();
+            renderBagDrawer();
+          } else if (state.isAdmin) {
+            DEFAULT_PRODUCTS.forEach((p) => {
+              setDoc(doc(db, 'products', p.id), p).catch(() => {});
+            });
+          }
+          document.getElementById('syncBadge').textContent = state.lang === 'ar' ? 'مرتبط بـ Firebase' : 'Firebase Synced';
+        },
+        () => {
+          document.getElementById('syncBadge').textContent = state.lang === 'ar' ? 'وضع محلي' : 'Local Cache';
+        }
+      );
+
+      onSnapshot(
+        query(ordersColRef, orderBy('createdAt', 'desc')),
+        (snap) => {
+          state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderOrders();
+        },
+        () => {
+          onSnapshot(ordersColRef, (snap) => {
+            state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderOrders();
+          });
+        }
+      );
+
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
