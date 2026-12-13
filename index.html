@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HORUS WEAR — Editorial Fashion Storefront</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1074,7 +1075,7 @@
     </div>
   </aside>
 
-  <!-- HORUS WEAR CONTROL CENTER MODAL (PRODUCTS + INVENTORY + ORDERS + MARKETING) -->
+  <!-- HORUS WEAR CONTROL CENTER MODAL (PRODUCTS + ORDERS + MARKETING + REPORTS) -->
   <div
     id="controlCenterModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/80 backdrop-blur-xs"
@@ -1110,6 +1111,13 @@
             class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
           >
             Marketing &amp; Banners
+          </button>
+          <button
+            id="ccTabReportsBtn"
+            type="button"
+            class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
+          >
+            Reports &amp; Analytics
           </button>
           <button
             id="closeControlCenterBtn"
@@ -1168,7 +1176,6 @@
 
       <!-- TAB 3: MARKETING, COUPONS & BANNERS -->
       <div id="ccMarketingTab" class="hidden p-6 space-y-6">
-        <!-- Storefront Banner & Hero Settings -->
         <form id="bannerSettingsForm" class="p-4 bg-offwhite border border-hairline rounded space-y-4">
           <div class="flex items-center justify-between border-b border-hairline pb-2">
             <h4 class="text-sm font-semibold text-obsidian">إدارة البانر العلوي والهيرو (Banners &amp; Hero)</h4>
@@ -1209,7 +1216,6 @@
           </div>
         </form>
 
-        <!-- Dynamic Coupons Manager -->
         <div class="p-4 bg-offwhite border border-hairline rounded space-y-4">
           <div class="flex items-center justify-between border-b border-hairline pb-2">
             <h4 class="text-sm font-semibold text-obsidian">إنشاء وإدارة كوبونات الخصم (Coupons)</h4>
@@ -1248,6 +1254,60 @@
           </form>
 
           <div id="couponsListContainer" class="space-y-2 pt-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: REPORTS & ANALYTICS -->
+      <div id="ccReportsTab" class="hidden p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-hairline">
+          <div>
+            <h4 class="text-sm font-semibold text-obsidian">تقارير المبيعات والأرباح والتحليلات (Reports &amp; Analytics)</h4>
+            <p class="text-[11px] text-muted">تُحسب تلقائياً من الطلبات المسجلة (باستثناء الملغاة والمرتجعة)</p>
+          </div>
+          <button
+            id="exportOrdersCsvBtn"
+            type="button"
+            class="px-4 py-2 rounded bg-obsidian text-goldLight hover:bg-charcoal text-xs font-semibold cursor-pointer"
+          >
+            Export CSV Report
+          </button>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="p-4 bg-offwhite border border-hairline rounded">
+            <span class="text-[11px] text-muted block">إجمالي المبيعات (Revenue)</span>
+            <strong id="kpiTotalRevenue" class="text-lg font-bold text-obsidian tabular-nums mt-1 block">0 EGP</strong>
+          </div>
+          <div class="p-4 bg-offwhite border border-hairline rounded">
+            <span class="text-[11px] text-muted block">صافي الربح التقديري (Net Profit)</span>
+            <strong id="kpiNetProfit" class="text-lg font-bold text-emerald-800 tabular-nums mt-1 block">0 EGP</strong>
+          </div>
+          <div class="p-4 bg-offwhite border border-hairline rounded">
+            <span class="text-[11px] text-muted block">الطلبات الفعالة (Active Orders)</span>
+            <strong id="kpiActiveOrders" class="text-lg font-bold text-obsidian tabular-nums mt-1 block">0</strong>
+          </div>
+          <div class="p-4 bg-offwhite border border-hairline rounded">
+            <span class="text-[11px] text-muted block">متوسط قيمة الطلب (AOV)</span>
+            <strong id="kpiAvgOrderValue" class="text-lg font-bold text-goldDark tabular-nums mt-1 block">0 EGP</strong>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 p-4 bg-offwhite border border-hairline rounded">
+            <h5 class="text-xs font-semibold text-obsidian mb-3">المبيعات والأرباح حسب التاريخ (Revenue &amp; Profit)</h5>
+            <div class="h-64 relative">
+              <canvas id="revenueLineChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-4 bg-offwhite border border-hairline rounded">
+            <h5 class="text-xs font-semibold text-obsidian mb-3">توزيع الطلبات حسب الحالة (Order Statuses)</h5>
+            <div class="h-64 relative">
+              <canvas id="statusDoughnutChart"></canvas>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2191,6 +2251,10 @@
       qvSelectedColorIndex: 0,
       qvSelectedImageIndex: 0,
       qvSelectedSize: null,
+      charts: {
+        revenueLine: null,
+        statusDoughnut: null,
+      },
     };
 
     function persistLocalState() {
@@ -2245,6 +2309,146 @@
       if (!coupon || !coupon.expiresAt) return false;
       const endOfDay = new Date(`${coupon.expiresAt}T23:59:59`).getTime();
       return !Number.isNaN(endOfDay) && Date.now() > endOfDay;
+    }
+
+    function computeAnalyticsMetrics() {
+      const validOrders = state.orders.filter(
+        (o) => !['Cancelled', 'Returned'].includes(o.status || 'Pending')
+      );
+
+      let totalRevenue = 0;
+      let totalCogs = 0;
+      const byDate = new Map();
+
+      validOrders.forEach((ord) => {
+        const rev = Number(ord.total || 0);
+        totalRevenue += rev;
+
+        let orderCogs = 0;
+        (ord.items || []).forEach((it) => {
+          const prod = state.products.find((p) => p.id === it.productId);
+          const unitCost = it.costEGP !== undefined ? Number(it.costEGP) : Number(prod?.costEGP || 0);
+          orderCogs += unitCost * Number(it.qty || 1);
+        });
+        totalCogs += orderCogs;
+
+        const dayKey = formatOrderDate(ord.createdAt);
+        const entry = byDate.get(dayKey) || { revenue: 0, profit: 0 };
+        entry.revenue += rev;
+        entry.profit += (rev - orderCogs);
+        byDate.set(dayKey, entry);
+      });
+
+      const netProfit = totalRevenue - totalCogs;
+      const activeOrdersCount = validOrders.length;
+      const avgOrderValue = activeOrdersCount > 0 ? Math.round(totalRevenue / activeOrdersCount) : 0;
+
+      const sortedDates = Array.from(byDate.keys()).sort();
+      return {
+        totalRevenue,
+        netProfit,
+        activeOrdersCount,
+        avgOrderValue,
+        sortedDates,
+        revenueSeries: sortedDates.map((d) => byDate.get(d).revenue),
+        profitSeries: sortedDates.map((d) => byDate.get(d).profit),
+      };
+    }
+
+    function renderReportsTab() {
+      const metrics = computeAnalyticsMetrics();
+      document.getElementById('kpiTotalRevenue').textContent = formatEGP(metrics.totalRevenue);
+      document.getElementById('kpiNetProfit').textContent = formatEGP(metrics.netProfit);
+      document.getElementById('kpiActiveOrders').textContent = String(metrics.activeOrdersCount);
+      document.getElementById('kpiAvgOrderValue').textContent = formatEGP(metrics.avgOrderValue);
+
+      if (typeof Chart === 'undefined') return;
+
+      const lineCanvas = document.getElementById('revenueLineChart');
+      if (lineCanvas) {
+        if (state.charts.revenueLine) {
+          state.charts.revenueLine.destroy();
+        }
+        state.charts.revenueLine = new Chart(lineCanvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: metrics.sortedDates.length ? metrics.sortedDates : ['No Data'],
+            datasets: [
+              {
+                label: 'Revenue (EGP)',
+                data: metrics.revenueSeries.length ? metrics.revenueSeries : [0],
+                borderColor: '#0B0B0C',
+                backgroundColor: 'rgba(11, 11, 12, 0.08)',
+                tension: 0.3,
+                fill: true,
+              },
+              {
+                label: 'Net Profit (EGP)',
+                data: metrics.profitSeries.length ? metrics.profitSeries : [0],
+                borderColor: '#C8A24A',
+                backgroundColor: 'rgba(200, 162, 74, 0.15)',
+                tension: 0.3,
+                fill: true,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+          },
+        });
+      }
+
+      const statusCanvas = document.getElementById('statusDoughnutChart');
+      if (statusCanvas) {
+        if (state.charts.statusDoughnut) {
+          state.charts.statusDoughnut.destroy();
+        }
+        const statusCounts = ORDER_STATUSES.map(
+          (st) => state.orders.filter((o) => (o.status || 'Pending') === st).length
+        );
+        state.charts.statusDoughnut = new Chart(statusCanvas.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: ORDER_STATUSES,
+            datasets: [
+              {
+                data: statusCounts,
+                backgroundColor: ['#C8A24A', '#15803D', '#2563EB', '#0B0B0C', '#059669', '#B91C1C', '#6B7280'],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+          },
+        });
+      }
+    }
+
+    function exportOrdersCsv() {
+      const headers = ['Order Number', 'Tracking Number', 'Date', 'Status', 'Customer Name', 'Phone', 'Governorate', 'Area', 'Total (EGP)'];
+      const rows = state.orders.map((o, idx) => [
+        o.orderNumber || `ORD-${1001 + idx}`,
+        o.trackingNumber || '',
+        formatOrderDate(o.createdAt),
+        o.status || 'Pending',
+        `"${String(o.customerName || '').replace(/"/g, '""')}"`,
+        `"${String(o.customerPhone || '').replace(/"/g, '""')}"`,
+        `"${String(o.governorate || '').replace(/"/g, '""')}"`,
+        `"${String(o.area || '').replace(/"/g, '""')}"`,
+        Number(o.total || 0),
+      ]);
+      const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `horus-wear-orders-${formatOrderDate(Date.now())}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function buildWaybillTableHTML(ord, fallbackIndex) {
@@ -2658,6 +2862,7 @@
       renderControlCenterProducts();
       renderOrders();
       renderMarketingTab();
+      renderReportsTab();
       if (state.quickViewProductId) {
         renderQuickView(state.quickViewProductId);
       }
@@ -3888,6 +4093,7 @@
         document.getElementById('ccProductsTab').classList.toggle('hidden', tabName !== 'products');
         document.getElementById('ccOrdersTab').classList.toggle('hidden', tabName !== 'orders');
         document.getElementById('ccMarketingTab').classList.toggle('hidden', tabName !== 'marketing');
+        document.getElementById('ccReportsTab').classList.toggle('hidden', tabName !== 'reports');
 
         const activeCls = 'px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer';
         const inactiveCls = 'px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer';
@@ -3895,9 +4101,12 @@
         document.getElementById('ccTabProductsBtn').className = tabName === 'products' ? activeCls : inactiveCls;
         document.getElementById('ccTabOrdersBtn').className = tabName === 'orders' ? activeCls : inactiveCls;
         document.getElementById('ccTabMarketingBtn').className = tabName === 'marketing' ? activeCls : inactiveCls;
+        document.getElementById('ccTabReportsBtn').className = tabName === 'reports' ? activeCls : inactiveCls;
 
         if (tabName === 'marketing') {
           renderMarketingTab();
+        } else if (tabName === 'reports') {
+          renderReportsTab();
         }
       };
 
@@ -3906,6 +4115,7 @@
         renderControlCenterProducts();
         renderOrders();
         renderMarketingTab();
+        renderReportsTab();
         switchCcTab('products');
         ccModal.classList.remove('hidden');
         ccModal.classList.add('flex');
@@ -3919,7 +4129,9 @@
       document.getElementById('ccTabProductsBtn').addEventListener('click', () => switchCcTab('products'));
       document.getElementById('ccTabOrdersBtn').addEventListener('click', () => switchCcTab('orders'));
       document.getElementById('ccTabMarketingBtn').addEventListener('click', () => switchCcTab('marketing'));
+      document.getElementById('ccTabReportsBtn').addEventListener('click', () => switchCcTab('reports'));
       document.getElementById('ccNewProductBtn').addEventListener('click', () => openProductEditor(null));
+      document.getElementById('exportOrdersCsvBtn').addEventListener('click', exportOrdersCsv);
 
       document.getElementById('bannerSettingsForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -4078,6 +4290,7 @@
             renderCatalog();
             renderBagDrawer();
             renderControlCenterProducts();
+            renderReportsTab();
             if (state.quickViewProductId) renderQuickView(state.quickViewProductId);
           } else if (state.isAdmin) {
             DEFAULT_PRODUCTS.forEach((p) => {
@@ -4096,11 +4309,13 @@
         (snap) => {
           state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           renderOrders();
+          renderReportsTab();
         },
         () => {
           onSnapshot(ordersColRef, (snap) => {
             state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
             renderOrders();
+            renderReportsTab();
           });
         }
       );
