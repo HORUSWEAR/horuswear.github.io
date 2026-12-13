@@ -617,12 +617,12 @@
       <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12"></div>
     </section>
 
-    <!-- BOTTOM BANNER: CLOSE-UP MAN FACE IN HOODIE HOLDING HOOD -->
+    <!-- BOTTOM BANNER: EDITABLE SECONDARY EDITORIAL BANNER -->
     <section aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
       <img
         id="secondaryBannerImg"
         src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=85"
-        alt="Man face wearing hoodie holding hood"
+        alt="Secondary Editorial Banner"
         class="w-full h-full object-cover object-top opacity-80"
         onerror="this.onerror=null; this.src=createHoodiePortraitDataUrl();"
       />
@@ -1176,9 +1176,9 @@
 
       <!-- TAB 3: MARKETING, COUPONS & BANNERS -->
       <div id="ccMarketingTab" class="hidden p-6 space-y-6">
-        <form id="bannerSettingsForm" class="p-4 bg-offwhite border border-hairline rounded space-y-4">
+        <form id="bannerSettingsForm" class="p-4 bg-offwhite border border-hairline rounded space-y-5">
           <div class="flex items-center justify-between border-b border-hairline pb-2">
-            <h4 class="text-sm font-semibold text-obsidian">إدارة البانر العلوي والهيرو (Banners &amp; Hero)</h4>
+            <h4 class="text-sm font-semibold text-obsidian">إدارة البانر العلوي والهيرو (Top &amp; Hero Banners)</h4>
             <span class="text-[11px] text-muted">تظهر فوراً للعملاء</span>
           </div>
 
@@ -1206,6 +1206,65 @@
             <div>
               <label class="block text-[11px] text-muted mb-1">وصف البانر الرئيسي (AR)</label>
               <input id="mktHeroSubAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+          </div>
+
+          <!-- BOTTOM BANNER CONTROLS -->
+          <div class="pt-4 border-t border-hairline space-y-3">
+            <div class="flex items-center justify-between">
+              <h5 class="text-xs font-bold text-obsidian">التحكم في البانر السفلي (Bottom Editorial Banner)</h5>
+              <span class="text-[10px] text-goldDark font-medium">صورة + نصوص + زر</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-muted mb-1">شارة البانر السفلي (EN)</label>
+                <input id="mktSecEyebrowEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1">شارة البانر السفلي (AR)</label>
+                <input id="mktSecEyebrowAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1">عنوان البانر السفلي (EN)</label>
+                <input id="mktSecTitleEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1">عنوان البانر السفلي (AR)</label>
+                <input id="mktSecTitleAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1">وصف البانر السفلي (EN)</label>
+                <input id="mktSecCopyEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1">وصف البانر السفلي (AR)</label>
+                <input id="mktSecCopyAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1">نص زر البانر السفلي (EN)</label>
+                <input id="mktSecCtaEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1">نص زر البانر السفلي (AR)</label>
+                <input id="mktSecCtaAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end pt-1">
+              <div class="sm:col-span-9">
+                <label class="block text-[11px] text-muted mb-1">رابط صورة البانر السفلي أو رفع صورة</label>
+                <input id="mktSecImgUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+              </div>
+              <div class="sm:col-span-3 flex items-center gap-2">
+                <label class="flex-1 px-3 py-2 bg-obsidian text-goldLight hover:bg-charcoal text-xs font-medium text-center rounded cursor-pointer">
+                  رفع صورة
+                  <input id="mktSecImgFile" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="mktSecImgResetBtn" type="button" class="px-2.5 py-2 border border-hairline bg-paper hover:bg-offwhite text-[11px] rounded cursor-pointer" title="استعادة الافتراضي">
+                  ↺
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1450,6 +1509,7 @@
 
     const ADMIN_PIN = "2026";
     const ORDER_STATUSES = ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Returned"];
+    const DEFAULT_SECONDARY_BANNER_IMAGE = "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=85";
 
     const GOVERNORATES_AREAS = {
       "Alexandria": ["Sidi Beshr", "Smouha", "Stanley", "Sporting", "Gleem", "Miami", "Mandara", "Louran", "Kafr Abdo", "Mahatet El Raml"],
@@ -1719,7 +1779,7 @@
       ctx.fillStyle = "#DFC078";
       ctx.font = "600 24px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("HORUS WEAR • HOODIE EDITORIAL", 600, 725);
+      ctx.fillText("HORUS WEAR • EDITORIAL BANNER", 600, 725);
 
       return c.toDataURL("image/jpeg", 0.85);
     };
@@ -1745,7 +1805,7 @@
       return c.toDataURL("image/jpeg", 0.82);
     };
 
-    function compressImageFile(file, maxWidth = 720, quality = 0.68) {
+    function compressImageFile(file, maxWidth = 960, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -2241,6 +2301,15 @@
         heroTitleAr: I18N.ar.heroTitle,
         heroSubtitleEn: I18N.en.heroSubtitle,
         heroSubtitleAr: I18N.ar.heroSubtitle,
+        secondaryEyebrowEn: I18N.en.secondaryEyebrow,
+        secondaryEyebrowAr: I18N.ar.secondaryEyebrow,
+        secondaryTitleEn: I18N.en.secondaryTitle,
+        secondaryTitleAr: I18N.ar.secondaryTitle,
+        secondaryCopyEn: I18N.en.secondaryCopy,
+        secondaryCopyAr: I18N.ar.secondaryCopy,
+        secondaryCtaEn: I18N.en.secondaryCtaBtn,
+        secondaryCtaAr: I18N.ar.secondaryCtaBtn,
+        secondaryImage: DEFAULT_SECONDARY_BANNER_IMAGE,
       },
       bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
       appliedPromoCode: sessionStorage.getItem('horus_promo_code') || '',
@@ -2803,10 +2872,25 @@
       document.getElementById('editorialBannerText').textContent = t.editorialBannerText;
       document.getElementById('editorialShopLooksBtn').textContent = t.editorialShopLooksBtn;
 
-      document.getElementById('secondaryEyebrow').textContent = t.secondaryEyebrow;
-      document.getElementById('secondaryTitle').textContent = t.secondaryTitle;
-      document.getElementById('secondaryCopy').textContent = t.secondaryCopy;
-      document.getElementById('secondaryCtaBtn').textContent = t.secondaryCtaBtn;
+      // Bottom Banner dynamic sync
+      document.getElementById('secondaryEyebrow').textContent = isAr
+        ? (state.bannerSettings.secondaryEyebrowAr || t.secondaryEyebrow)
+        : (state.bannerSettings.secondaryEyebrowEn || t.secondaryEyebrow);
+      document.getElementById('secondaryTitle').textContent = isAr
+        ? (state.bannerSettings.secondaryTitleAr || t.secondaryTitle)
+        : (state.bannerSettings.secondaryTitleEn || t.secondaryTitle);
+      document.getElementById('secondaryCopy').textContent = isAr
+        ? (state.bannerSettings.secondaryCopyAr || t.secondaryCopy)
+        : (state.bannerSettings.secondaryCopyEn || t.secondaryCopy);
+      document.getElementById('secondaryCtaBtn').textContent = isAr
+        ? (state.bannerSettings.secondaryCtaAr || t.secondaryCtaBtn)
+        : (state.bannerSettings.secondaryCtaEn || t.secondaryCtaBtn);
+
+      const secImgEl = document.getElementById('secondaryBannerImg');
+      const targetSecImg = state.bannerSettings.secondaryImage || DEFAULT_SECONDARY_BANNER_IMAGE;
+      if (secImgEl && secImgEl.src !== targetSecImg) {
+        secImgEl.src = targetSecImg;
+      }
 
       document.getElementById('footerDesc').textContent = t.footerDesc;
       document.getElementById('footerCol1Title').textContent = t.footerCol1Title;
@@ -3396,7 +3480,7 @@
       const urlInput = angleRow.querySelector('.ang-img-url');
       fileInput.addEventListener('change', async () => {
         if (fileInput.files && fileInput.files[0]) {
-          urlInput.value = await compressImageFile(fileInput.files[0]);
+          urlInput.value = await compressImageFile(fileInput.files[0], 720, 0.68);
           showToast(state.lang === 'ar' ? 'تم رفع وضغط الصورة' : 'Angle image compressed');
         }
       });
@@ -3675,6 +3759,16 @@
       document.getElementById('mktHeroTitleAr').value = state.bannerSettings.heroTitleAr || '';
       document.getElementById('mktHeroSubEn').value = state.bannerSettings.heroSubtitleEn || '';
       document.getElementById('mktHeroSubAr').value = state.bannerSettings.heroSubtitleAr || '';
+
+      document.getElementById('mktSecEyebrowEn').value = state.bannerSettings.secondaryEyebrowEn || '';
+      document.getElementById('mktSecEyebrowAr').value = state.bannerSettings.secondaryEyebrowAr || '';
+      document.getElementById('mktSecTitleEn').value = state.bannerSettings.secondaryTitleEn || '';
+      document.getElementById('mktSecTitleAr').value = state.bannerSettings.secondaryTitleAr || '';
+      document.getElementById('mktSecCopyEn').value = state.bannerSettings.secondaryCopyEn || '';
+      document.getElementById('mktSecCopyAr').value = state.bannerSettings.secondaryCopyAr || '';
+      document.getElementById('mktSecCtaEn').value = state.bannerSettings.secondaryCtaEn || '';
+      document.getElementById('mktSecCtaAr').value = state.bannerSettings.secondaryCtaAr || '';
+      document.getElementById('mktSecImgUrl').value = state.bannerSettings.secondaryImage || DEFAULT_SECONDARY_BANNER_IMAGE;
 
       const listEl = document.getElementById('couponsListContainer');
       if (!listEl) return;
@@ -4133,9 +4227,24 @@
       document.getElementById('ccNewProductBtn').addEventListener('click', () => openProductEditor(null));
       document.getElementById('exportOrdersCsvBtn').addEventListener('click', exportOrdersCsv);
 
+      // Bottom banner image file upload & reset handlers
+      document.getElementById('mktSecImgFile').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const compressed = await compressImageFile(file, 1080, 0.72);
+        document.getElementById('mktSecImgUrl').value = compressed;
+        showToast(state.lang === 'ar' ? 'تم رفع وضغط صورة البانر السفلي' : 'Bottom banner image compressed');
+      });
+
+      document.getElementById('mktSecImgResetBtn').addEventListener('click', () => {
+        document.getElementById('mktSecImgUrl').value = DEFAULT_SECONDARY_BANNER_IMAGE;
+        showToast(state.lang === 'ar' ? 'تمت استعادة الصورة الافتراضية' : 'Default image restored');
+      });
+
       document.getElementById('bannerSettingsForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!state.isAdmin) return;
+        const secImgVal = document.getElementById('mktSecImgUrl').value.trim() || DEFAULT_SECONDARY_BANNER_IMAGE;
         const nextSettings = {
           announcementEn: document.getElementById('mktAnnEn').value.trim() || I18N.en.announcement,
           announcementAr: document.getElementById('mktAnnAr').value.trim() || I18N.ar.announcement,
@@ -4143,12 +4252,21 @@
           heroTitleAr: document.getElementById('mktHeroTitleAr').value.trim() || I18N.ar.heroTitle,
           heroSubtitleEn: document.getElementById('mktHeroSubEn').value.trim() || I18N.en.heroSubtitle,
           heroSubtitleAr: document.getElementById('mktHeroSubAr').value.trim() || I18N.ar.heroSubtitle,
+          secondaryEyebrowEn: document.getElementById('mktSecEyebrowEn').value.trim() || I18N.en.secondaryEyebrow,
+          secondaryEyebrowAr: document.getElementById('mktSecEyebrowAr').value.trim() || I18N.ar.secondaryEyebrow,
+          secondaryTitleEn: document.getElementById('mktSecTitleEn').value.trim() || I18N.en.secondaryTitle,
+          secondaryTitleAr: document.getElementById('mktSecTitleAr').value.trim() || I18N.ar.secondaryTitle,
+          secondaryCopyEn: document.getElementById('mktSecCopyEn').value.trim() || I18N.en.secondaryCopy,
+          secondaryCopyAr: document.getElementById('mktSecCopyAr').value.trim() || I18N.ar.secondaryCopy,
+          secondaryCtaEn: document.getElementById('mktSecCtaEn').value.trim() || I18N.en.secondaryCtaBtn,
+          secondaryCtaAr: document.getElementById('mktSecCtaAr').value.trim() || I18N.ar.secondaryCtaBtn,
+          secondaryImage: secImgVal,
           updatedAt: Date.now()
         };
         state.bannerSettings = nextSettings;
         applyLanguage();
         await setDoc(settingsDocRef, nextSettings, { merge: true }).catch(() => {});
-        showToast(state.lang === 'ar' ? 'تم حفظ إعدادات البانر' : 'Banner settings saved');
+        showToast(state.lang === 'ar' ? 'تم حفظ إعدادات البانر العلوي والسفلي' : 'Top & bottom banner settings saved');
       });
 
       document.getElementById('createCouponForm').addEventListener('submit', async (e) => {
