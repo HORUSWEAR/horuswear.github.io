@@ -1004,8 +1004,6 @@
     const couponsColRef = collection(db, "coupons");
     const settingsDocRef = doc(db, "storefrontSettings", "main");
 
-    const ATTACHED_HORUS_LOGO_RAW = "";
-
     function createHorusEmblemDataUrl() {
       const c = document.createElement("canvas");
       c.width = 600;
@@ -1121,35 +1119,6 @@
 
       ctx.restore();
       return c.toDataURL("image/png");
-    }
-
-    function applyCircularCropToImage(imgElement, srcUrl, fallbackDataUrl) {
-      if (!imgElement) return;
-      const tempImg = new Image();
-      tempImg.crossOrigin = "anonymous";
-      tempImg.onload = () => {
-        try {
-          const size = Math.min(tempImg.naturalWidth || 600, tempImg.naturalHeight || 600);
-          const sx = Math.max(0, ((tempImg.naturalWidth || size) - size) / 2);
-          const sy = Math.max(0, ((tempImg.naturalHeight || size) - size) / 2);
-          const canvas = document.createElement("canvas");
-          canvas.width = 600;
-          canvas.height = 600;
-          const ctx = canvas.getContext("2d");
-          ctx.beginPath();
-          ctx.arc(300, 300, 296, 0, Math.PI * 2);
-          ctx.closePath();
-          ctx.clip();
-          ctx.drawImage(tempImg, sx, sy, size, size, 0, 0, 600, 600);
-          imgElement.src = canvas.toDataURL("image/png");
-        } catch (_) {
-          imgElement.src = srcUrl || fallbackDataUrl;
-        }
-      };
-      tempImg.onerror = () => {
-        imgElement.src = fallbackDataUrl;
-      };
-      tempImg.src = srcUrl || fallbackDataUrl;
     }
 
     function initCinematicIntro(emblemUrl) {
@@ -1269,12 +1238,7 @@
     const HORUS_EMBLEM = createHorusEmblemDataUrl();
     ["introLogoImg", "heroImage", "headerLogoImg", "bannerLogoImg", "footerLogoImg", "drawerBrandLogoImg"].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) {
-        el.src = HORUS_EMBLEM;
-        if (ATTACHED_HORUS_LOGO_RAW) {
-          applyCircularCropToImage(el, ATTACHED_HORUS_LOGO_RAW, HORUS_EMBLEM);
-        }
-      }
+      if (el) el.src = HORUS_EMBLEM;
     });
     initCinematicIntro(HORUS_EMBLEM);
 
