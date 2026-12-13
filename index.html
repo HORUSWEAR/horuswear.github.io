@@ -363,6 +363,21 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    @media print {
+      body > *:not(#receiptModal) {
+        display: none !important;
+      }
+      #receiptModal {
+        position: static !important;
+        display: flex !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      #receiptPrintActions {
+        display: none !important;
+      }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
@@ -798,6 +813,69 @@
     </div>
   </div>
 
+  <!-- POST-CHECKOUT ORDER CONFIRMATION RECEIPT MODAL -->
+  <div
+    id="receiptModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="receiptHeading"
+  >
+    <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3 border-b border-hairline pb-4">
+        <div>
+          <span id="receiptEyebrow" class="text-[10px] uppercase tracking-editorial text-goldDark font-semibold block">HORUS WEAR • ORDER CONFIRMED</span>
+          <h3 id="receiptHeading" class="font-serif text-2xl sm:text-3xl text-obsidian mt-1">Order Confirmation</h3>
+          <p id="receiptOrderNumber" class="text-xs font-semibold text-goldDark mt-1 tabular-nums"></p>
+        </div>
+        <button
+          id="closeReceiptBtn"
+          type="button"
+          aria-label="Close Receipt"
+          class="w-8 h-8 rounded-full bg-offwhite hover:bg-hairline text-ink flex items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="receiptEmailStatus" class="text-xs bg-offwhite border border-hairline rounded px-3 py-2 text-ink leading-relaxed"></p>
+
+      <div id="receiptCustomerInfo" class="text-xs space-y-1 text-muted border-b border-hairline pb-4"></div>
+
+      <div id="receiptItemsList" class="divide-y divide-hairline border-b border-hairline"></div>
+
+      <div class="space-y-1.5 text-xs">
+        <div id="receiptDiscountRow" class="hidden items-center justify-between text-goldDark">
+          <span id="receiptDiscountLabel">Discount</span>
+          <span id="receiptDiscountVal" class="tabular-nums font-medium"></span>
+        </div>
+        <div class="flex items-center justify-between text-sm font-semibold text-obsidian pt-1">
+          <span id="receiptTotalLabel">Total</span>
+          <span id="receiptTotalVal" class="tabular-nums"></span>
+        </div>
+      </div>
+
+      <div id="receiptPrintActions" class="pt-2 flex flex-wrap items-center gap-2.5">
+        <button
+          id="copyOrderNumBtn"
+          type="button"
+          class="flex-1 py-2.5 px-4 border border-hairline hover:border-gold bg-offwhite text-obsidian text-xs font-medium rounded transition-colors cursor-pointer"
+        >
+          Copy Order ID
+        </button>
+        <button
+          id="printReceiptBtn"
+          type="button"
+          class="flex-1 py-2.5 px-4 bg-obsidian hover:bg-charcoal text-goldLight text-xs font-medium rounded transition-colors cursor-pointer"
+        >
+          Print Receipt
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- SLIDE-OVER CHECKOUT DRAWER -->
   <div
     id="bagBackdrop"
@@ -1122,6 +1200,11 @@
       VIP500: { code: "VIP500", type: "fixed", value: 500, minSubtotal: 2000, expiresAt: "", active: true },
     };
 
+    const EMAILJS_PUBLIC_KEY = 'JXR8mP9Wjlj8goLth';
+    const EMAILJS_SERVICE_ID = 'Horusestore1';
+    const EMAILJS_STORE_TEMPLATE_ID = 'template_zkl03w6';
+    const EMAILJS_CUSTOMER_TEMPLATE_ID = 'template_etepkfi';
+
     const firebaseConfig = {
       apiKey: "AIzaSyB9mvQIwQe8dMwsJE2FCnHmmXrOgD8NLJ0",
       authDomain: "horus-wear.firebaseapp.com",
@@ -1139,7 +1222,6 @@
     const couponsColRef = collection(db, "coupons");
     const settingsDocRef = doc(db, "storefrontSettings", "main");
 
-    // ضع اسم ملف اللوجو المرفق بجانب index.html (مثلاً logo.png) بدون أي تعديل أو قص عليه
     const BRAND_LOGO_SRC = "logo.png";
 
     function initBrandLogo() {
@@ -1363,6 +1445,12 @@
         phoneRequiredMsg: 'Please enter a valid phone number.',
         deliveryRequiredMsg: 'Please complete all required delivery fields.',
         outOfStockMsg: 'This item is currently out of stock.',
+        receiptHeading: 'Order Confirmation',
+        receiptEmailSent: 'Confirmation email sent to',
+        receiptNoEmail: 'No email entered — your receipt is displayed right here.',
+        copyOrderId: 'Copy Order ID',
+        copiedToast: 'Order ID copied',
+        printReceipt: 'Print Receipt',
       },
       ar: {
         langToggle: 'English',
@@ -1457,6 +1545,12 @@
         phoneRequiredMsg: 'يرجى إدخال رقم هاتف صحيح.',
         deliveryRequiredMsg: 'يرجى استكمال بيانات التوصيل المطلوبة.',
         outOfStockMsg: 'هذا المنتج غير متوفر في المخزون حالياً.',
+        receiptHeading: 'تأكيد الطلب',
+        receiptEmailSent: 'تم إرسال رسالة تأكيد الطلب إلى',
+        receiptNoEmail: 'لم يتم إدخال بريد إلكتروني — إيصال طلبك ظاهر أمامك هنا.',
+        copyOrderId: 'نسخ رقم الطلب',
+        copiedToast: 'تم نسخ رقم الطلب',
+        printReceipt: 'طباعة الإيصال',
       },
     };
 
@@ -1727,6 +1821,7 @@
       qvSelectedColorIndex: 0,
       qvSelectedImageIndex: 0,
       qvSelectedSize: null,
+      lastReceiptData: null,
     };
 
     function persistLocalState() {
@@ -1950,6 +2045,72 @@
       }
     }
 
+    function renderReceiptModal(data) {
+      if (!data) return;
+      state.lastReceiptData = data;
+      const t = I18N[state.lang];
+
+      document.getElementById('receiptHeading').textContent = t.receiptHeading;
+      document.getElementById('receiptOrderNumber').textContent = `#${data.orderNumber}`;
+
+      const emailStatusEl = document.getElementById('receiptEmailStatus');
+      if (data.customerEmail) {
+        emailStatusEl.textContent = `${t.receiptEmailSent} ${data.customerEmail}`;
+      } else {
+        emailStatusEl.textContent = t.receiptNoEmail;
+      }
+
+      document.getElementById('receiptCustomerInfo').innerHTML = `
+        <p class="font-medium text-obsidian">${data.customerName} • ${data.customerPhone}</p>
+        <p>${data.fullDeliveryAddress}</p>
+        <p>${data.paymentMethod}</p>
+      `;
+
+      const listEl = document.getElementById('receiptItemsList');
+      listEl.innerHTML = data.items.map((it) => `
+        <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+          <div>
+            <p class="font-medium text-obsidian">${it.title}</p>
+            <p class="text-[11px] text-muted">${it.color} • ${it.size} × ${it.qty}</p>
+          </div>
+          <span class="font-medium text-obsidian tabular-nums">${formatEGP(it.priceEGP * it.qty)}</span>
+        </div>
+      `).join('');
+
+      const discRow = document.getElementById('receiptDiscountRow');
+      if (data.discount > 0) {
+        discRow.classList.remove('hidden');
+        discRow.classList.add('flex');
+        document.getElementById('receiptDiscountLabel').textContent = t.discountLabel;
+        document.getElementById('receiptDiscountVal').textContent = `-${formatEGP(data.discount, true)}`;
+      } else {
+        discRow.classList.add('hidden');
+        discRow.classList.remove('flex');
+      }
+
+      document.getElementById('receiptTotalLabel').textContent = t.totalLabel;
+      document.getElementById('receiptTotalVal').textContent = formatEGP(data.total, true);
+      document.getElementById('copyOrderNumBtn').textContent = t.copyOrderId;
+      document.getElementById('printReceiptBtn').textContent = t.printReceipt;
+    }
+
+    function openReceiptModal(data) {
+      renderReceiptModal(data);
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (!state.quickViewProductId && !isBagOpen()) {
+        document.body.style.overflow = '';
+      }
+    }
+
     function applyLanguage() {
       const htmlEl = document.documentElement;
       const isAr = state.lang === 'ar';
@@ -2049,6 +2210,9 @@
       renderCheckoutSteps();
       renderCatalog();
       renderBagDrawer();
+      if (state.lastReceiptData) {
+        renderReceiptModal(state.lastReceiptData);
+      }
       if (state.quickViewProductId) {
         renderQuickView(state.quickViewProductId);
       }
@@ -2372,7 +2536,7 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       state.quickViewProductId = null;
-      if (!isBagOpen()) {
+      if (!isBagOpen() && document.getElementById('receiptModal').classList.contains('hidden')) {
         document.body.style.overflow = '';
       }
     }
@@ -2405,7 +2569,7 @@
         backdrop.classList.add('hidden');
       }, 320);
 
-      if (!state.quickViewProductId) {
+      if (!state.quickViewProductId && document.getElementById('receiptModal').classList.contains('hidden')) {
         document.body.style.overflow = '';
       }
     }
@@ -2718,6 +2882,21 @@
         if (e.target.id === 'quickViewModal') closeQuickView();
       });
 
+      document.getElementById('closeReceiptBtn').addEventListener('click', closeReceiptModal);
+      document.getElementById('receiptModal').addEventListener('click', (e) => {
+        if (e.target.id === 'receiptModal') closeReceiptModal();
+      });
+
+      document.getElementById('copyOrderNumBtn').addEventListener('click', () => {
+        if (!state.lastReceiptData?.orderNumber) return;
+        navigator.clipboard?.writeText(state.lastReceiptData.orderNumber).catch(() => {});
+        showToast(I18N[state.lang].copiedToast);
+      });
+
+      document.getElementById('printReceiptBtn').addEventListener('click', () => {
+        window.print();
+      });
+
       document.getElementById('qvAddToBagBtn').addEventListener('click', () => {
         if (!state.quickViewProductId) return;
         addToBag(state.quickViewProductId, state.qvSelectedColorIndex, state.qvSelectedSize);
@@ -2790,10 +2969,12 @@
           .join('\n');
 
         const fullDeliveryAddress = `${gov} - ${area}، ${fullAddress}`;
-        const customerEmailVal = document.getElementById('custEmail').value.trim() || 'Not provided';
+        const rawCustomerEmail = document.getElementById('custEmail').value.trim();
+        const customerEmailVal = rawCustomerEmail || 'Not provided';
         const notesVal = state.noteEnabled ? (document.getElementById('custNotes').value.trim() || 'None') : 'None';
         const discountFormatted = discount > 0 ? `-${formatEGP(discount, true)}` : formatEGP(0, true);
         const totalFormatted = formatEGP(finalTotal, true);
+        const paymentMethodVal = document.getElementById('custPayment').value;
 
         const orderDoc = {
           orderNumber: nextOrderNumber,
@@ -2802,7 +2983,7 @@
           stockRestored: false,
           customerPhone: `+20 ${phone}`,
           customerName: name,
-          customerEmail: document.getElementById('custEmail').value.trim(),
+          customerEmail: rawCustomerEmail,
           country: document.getElementById('custCountry').value,
           governorate: gov,
           area,
@@ -2811,7 +2992,7 @@
           buildingNumber: building,
           customerAddress: fullAddress,
           deliveryNotes: state.noteEnabled ? document.getElementById('custNotes').value.trim() : '',
-          paymentMethod: document.getElementById('custPayment').value,
+          paymentMethod: paymentMethodVal,
           items,
           rawSubtotal,
           promoCode: discount > 0 ? state.appliedPromoCode : '',
@@ -2833,23 +3014,62 @@
 
           if (window.emailjs) {
             try {
-              window.emailjs.init({ publicKey: 'JXR8mP9Wjlj8goLth' });
-              await window.emailjs.send('Horusestore1', 'template_zkl03w6', {
+              window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+              await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_STORE_TEMPLATE_ID, {
                 order_number: nextOrderNumber,
                 customer_name: name,
                 customer_phone: `+20 ${phone}`,
                 customer_email: customerEmailVal,
                 full_address: fullDeliveryAddress,
-                payment_method: document.getElementById('custPayment').value,
+                payment_method: paymentMethodVal,
                 items_summary: itemsSummaryText,
                 discount: discountFormatted,
                 total: totalFormatted,
                 notes: notesVal,
               });
+
+              if (rawCustomerEmail) {
+                await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_CUSTOMER_TEMPLATE_ID, {
+                  email: rawCustomerEmail,
+                  to_email: rawCustomerEmail,
+                  order_id: nextOrderNumber,
+                  order_number: nextOrderNumber,
+                  customer_name: name,
+                  customer_phone: `+20 ${phone}`,
+                  full_address: fullDeliveryAddress,
+                  payment_method: paymentMethodVal,
+                  items_summary: itemsSummaryText,
+                  discount: discountFormatted,
+                  total: totalFormatted,
+                  orders: items.map((it) => ({
+                    name: `${it.title} (${it.color} / ${it.size})`,
+                    units: it.qty,
+                    price: Number(it.priceEGP * it.qty).toLocaleString('en-US'),
+                  })),
+                  cost: {
+                    shipping: '0',
+                    tax: '0',
+                    total: Number(finalTotal).toLocaleString('en-US'),
+                  },
+                });
+              }
             } catch (mailErr) {
               console.warn('EmailJS send warning:', mailErr);
             }
           }
+
+          const receiptSnapshot = {
+            orderNumber: nextOrderNumber,
+            customerName: name,
+            customerPhone: `+20 ${phone}`,
+            customerEmail: rawCustomerEmail,
+            fullDeliveryAddress,
+            paymentMethod: paymentMethodVal,
+            items,
+            discount,
+            total: finalTotal,
+          };
 
           state.bag = [];
           state.appliedPromoCode = '';
@@ -2875,9 +3095,8 @@
           persistLocalState();
           renderCheckoutSteps();
           renderBagDrawer();
-          const banner = document.getElementById('bagStatusBanner');
-          banner.textContent = t.orderSavedMsg;
-          banner.classList.remove('hidden');
+          closeBag();
+          openReceiptModal(receiptSnapshot);
           showToast(t.orderSavedMsg);
         } catch (_) {
           showToast('Firestore checkout error');
@@ -2886,7 +3105,8 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (state.quickViewProductId) closeQuickView();
+          if (!document.getElementById('receiptModal').classList.contains('hidden')) closeReceiptModal();
+          else if (state.quickViewProductId) closeQuickView();
           else if (isBagOpen()) closeBag();
         }
       });
