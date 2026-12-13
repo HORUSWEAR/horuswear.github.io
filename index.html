@@ -116,8 +116,8 @@
       width: 156px;
       height: 156px;
       border-radius: 9999px;
-      padding: 4px;
-      background: linear-gradient(135deg, rgba(223, 192, 120, 0.85), rgba(154, 119, 43, 0.35));
+      padding: 0;
+      background: #0B0B0C;
       box-shadow: 0 0 42px rgba(200, 162, 74, 0.24), 0 0 85px rgba(200, 162, 74, 0.1);
       opacity: 0;
       transform: scale(0.84);
@@ -257,8 +257,9 @@
       <div class="intro-emblem-wrap overflow-hidden bg-obsidian flex items-center justify-center">
         <img
           id="introLogoImg"
-          alt="HORUS WEAR Golden Logo"
-          class="w-full h-full object-cover rounded-full"
+          src="logo.png"
+          alt="HORUS WEAR Official Logo"
+          class="w-full h-full object-contain rounded-full"
         />
       </div>
 
@@ -288,11 +289,12 @@
 
       <!-- Left: Brand Emblem + Wordmark -->
       <a href="#top" id="brandHomeLink" class="flex items-center gap-3 shrink-0 group focus:outline-none select-none">
-        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-obsidian border border-gold/60 shadow-sm flex items-center justify-center shrink-0">
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-obsidian shadow-sm flex items-center justify-center shrink-0">
           <img
             id="headerLogoImg"
+            src="logo.png"
             alt="HORUS WEAR Emblem"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-contain rounded-full"
           />
         </div>
 
@@ -355,11 +357,12 @@
     <section aria-label="Campaign Hero" class="relative w-full h-[72vh] sm:h-[80vh] min-h-[500px] max-h-[880px] overflow-hidden bg-obsidian flex items-center justify-center">
       <div class="relative z-10 max-w-[1600px] mx-auto w-full h-full px-5 sm:px-10 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
         <div class="flex-1 flex flex-col items-center justify-center text-center">
-          <div class="w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden border-2 border-gold shadow-2xl bg-obsidian flex items-center justify-center">
+          <div class="w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden shadow-2xl bg-obsidian flex items-center justify-center">
             <img
               id="heroImage"
+              src="logo.png"
               alt="HORUS WEAR Emblem Banner"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain rounded-full"
             />
           </div>
         </div>
@@ -404,11 +407,12 @@
     <section class="bg-paper border-y border-hairline py-8 sm:py-10 px-4 sm:px-8">
       <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-4 sm:gap-5">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-obsidian border-2 border-gold shadow-md flex items-center justify-center shrink-0">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-obsidian shadow-md flex items-center justify-center shrink-0">
             <img
               id="bannerLogoImg"
+              src="logo.png"
               alt="HORUS WEAR Official Emblem"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain rounded-full"
             />
           </div>
 
@@ -521,11 +525,12 @@
     <div class="max-w-[1600px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
       <div class="md:col-span-5">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-full overflow-hidden border border-gold/60 bg-charcoal shrink-0">
+          <div class="w-11 h-11 rounded-full overflow-hidden bg-obsidian shrink-0">
             <img
               id="footerLogoImg"
+              src="logo.png"
               alt="HORUS WEAR Emblem"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain rounded-full"
             />
           </div>
           <div>
@@ -687,8 +692,8 @@
         </svg>
       </button>
 
-      <div class="w-9 h-9 rounded-full overflow-hidden border border-gold/60 bg-obsidian flex items-center justify-center">
-        <img id="drawerBrandLogoImg" alt="HORUS WEAR" class="w-full h-full object-cover" />
+      <div class="w-9 h-9 rounded-full overflow-hidden bg-obsidian flex items-center justify-center">
+        <img id="drawerBrandLogoImg" src="logo.png" alt="HORUS WEAR" class="w-full h-full object-contain rounded-full" />
       </div>
 
       <span class="w-8 h-8 inline-flex items-center justify-center text-ink">
@@ -1004,124 +1009,19 @@
     const couponsColRef = collection(db, "coupons");
     const settingsDocRef = doc(db, "storefrontSettings", "main");
 
-    function createHorusEmblemDataUrl() {
-      const c = document.createElement("canvas");
-      c.width = 600;
-      c.height = 600;
-      const ctx = c.getContext("2d");
+    // ضع اسم ملف اللوجو المرفق بجانب index.html (مثلاً logo.png) بدون أي تعديل أو قص عليه
+    const BRAND_LOGO_SRC = "logo.png";
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(300, 300, 294, 0, Math.PI * 2);
-      ctx.closePath();
-      ctx.clip();
-
-      ctx.fillStyle = "#0B0B0C";
-      ctx.fillRect(0, 0, 600, 600);
-
-      ctx.strokeStyle = "#C8A24A";
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.arc(300, 300, 276, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(300, 300, 224, 0, Math.PI * 2);
-      ctx.stroke();
-
-      const glyphsCount = 24;
-      ctx.fillStyle = "#DFC078";
-      ctx.strokeStyle = "#DFC078";
-      for (let i = 0; i < glyphsCount; i++) {
-        const angle = (i * Math.PI * 2) / glyphsCount;
-        const gx = 300 + Math.cos(angle) * 250;
-        const gy = 300 + Math.sin(angle) * 250;
-        ctx.save();
-        ctx.translate(gx, gy);
-        ctx.rotate(angle + Math.PI / 2);
-        if (i % 3 === 0) {
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.ellipse(0, -6, 5, 7, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(0, 1);
-          ctx.lineTo(0, 11);
-          ctx.moveTo(-6, 4);
-          ctx.lineTo(6, 4);
-          ctx.stroke();
-        } else if (i % 3 === 1) {
-          ctx.beginPath();
-          ctx.ellipse(0, 0, 6, 8, 0, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.moveTo(-7, 2);
-          ctx.quadraticCurveTo(0, -8, 8, 1);
-          ctx.stroke();
+    function initBrandLogo() {
+      ["introLogoImg", "heroImage", "headerLogoImg", "bannerLogoImg", "footerLogoImg", "drawerBrandLogoImg"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.src = BRAND_LOGO_SRC;
         }
-        ctx.restore();
-      }
-
-      const eyeGrad = ctx.createLinearGradient(170, 190, 430, 330);
-      eyeGrad.addColorStop(0, "#E7CA83");
-      eyeGrad.addColorStop(0.5, "#C8A24A");
-      eyeGrad.addColorStop(1, "#9A772B");
-
-      ctx.strokeStyle = eyeGrad;
-      ctx.fillStyle = eyeGrad;
-      ctx.lineWidth = 13;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      ctx.beginPath();
-      ctx.moveTo(165, 248);
-      ctx.quadraticCurveTo(295, 165, 432, 232);
-      ctx.stroke();
-
-      ctx.lineWidth = 11;
-      ctx.beginPath();
-      ctx.moveTo(182, 276);
-      ctx.quadraticCurveTo(302, 208, 415, 266);
-      ctx.quadraticCurveTo(305, 326, 182, 276);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(302, 268, 28, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(290, 302);
-      ctx.lineTo(290, 376);
-      ctx.quadraticCurveTo(290, 410, 250, 410);
-      ctx.quadraticCurveTo(222, 410, 222, 386);
-      ctx.quadraticCurveTo(222, 366, 244, 366);
-      ctx.quadraticCurveTo(260, 366, 260, 382);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(334, 304);
-      ctx.lineTo(368, 374);
-      ctx.lineTo(352, 378);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = "#E7CA83";
-      ctx.font = "600 42px Georgia, serif";
-      ctx.textAlign = "center";
-      ctx.fillText("H O R U S", 300, 466);
-
-      ctx.fillStyle = "#C8A24A";
-      ctx.font = "500 18px sans-serif";
-      ctx.fillText("— W E A R —", 300, 498);
-
-      ctx.restore();
-      return c.toDataURL("image/png");
+      });
     }
 
-    function initCinematicIntro(emblemUrl) {
+    function initCinematicIntro() {
       const curtain = document.getElementById("horusIntroCurtain");
       const skipBtn = document.getElementById("skipIntroBtn");
       if (!curtain) return;
@@ -1153,11 +1053,6 @@
         clearTimeout(autoTimer);
         dismissIntro();
       });
-
-      if (emblemUrl) {
-        const introImg = document.getElementById("introLogoImg");
-        if (introImg) introImg.src = emblemUrl;
-      }
     }
 
     window.createHoodiePortraitDataUrl = function() {
@@ -1235,12 +1130,8 @@
       return [{ url: colorObj.image || fallbackImage, label: { en: 'Front', ar: 'أمام' } }];
     }
 
-    const HORUS_EMBLEM = createHorusEmblemDataUrl();
-    ["introLogoImg", "heroImage", "headerLogoImg", "bannerLogoImg", "footerLogoImg", "drawerBrandLogoImg"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.src = HORUS_EMBLEM;
-    });
-    initCinematicIntro(HORUS_EMBLEM);
+    initBrandLogo();
+    initCinematicIntro();
 
     const I18N = {
       en: {
