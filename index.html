@@ -60,7 +60,7 @@
       font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
 
-    /* ========== CINEMATIC HORUS INTRO CURTAIN ========== */
+    /* ========== CINEMATIC HORUS INTRO CURTAIN (FADE OUT) ========== */
     #horusIntroCurtain {
       position: fixed;
       inset: 0;
@@ -70,15 +70,13 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transform: translateY(0%);
       opacity: 1;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-      will-change: transform, opacity;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
     }
 
-    #horusIntroCurtain.intro-exit-up {
-      transform: translateY(-100%);
-      opacity: 0.98;
+    #horusIntroCurtain.intro-fade-out {
+      opacity: 0;
       pointer-events: none;
     }
 
@@ -1437,11 +1435,11 @@
       const dismissIntro = () => {
         if (dismissed) return;
         dismissed = true;
-        curtain.classList.add("intro-exit-up");
+        curtain.classList.add("intro-fade-out");
         document.body.style.overflow = "";
         setTimeout(() => {
           curtain.classList.add("intro-hidden");
-        }, 880);
+        }, 820);
       };
 
       const autoTimer = setTimeout(dismissIntro, 2800);
