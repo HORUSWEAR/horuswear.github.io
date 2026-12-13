@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Center — الإدارة</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, Tahoma, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .box {
+      border: 1px solid #000000;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+    .login-box {
+      max-width: 400px;
+      margin: 70px auto;
+    }
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+    h3 { font-size: 16px; }
+    .sub {
+      font-size: 13px;
+      color: #333333;
+      margin-bottom: 12px;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #000000;
+      background: #ffffff;
+      color: #000000;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    button {
+      padding: 8px 14px;
+      border: 1px solid #000000;
+      background: #000000;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button.alt {
+      background: #ffffff;
+      color: #000000;
+    }
+    button.active-tab {
+      background: #000000;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      text-align: right;
+      vertical-align: middle;
+    }
+    th {
+      background: #f2f2f2;
+      font-weight: 700;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 20px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الدخول -->
+  <div id="loginScreen" class="wrap">
+    <div class="box login-box">
+      <h1>تسجيل الدخول</h1>
+      <div class="sub">لوحة تحكم خاصة بالمدير فقط</div>
+      <form id="loginForm">
+        <div style="margin-bottom: 12px;">
+          <label for="emailInput">البريد الإلكتروني</label>
+          <input type="email" id="emailInput" required autocomplete="username" />
+        </div>
+        <div style="margin-bottom: 14px;">
+          <label for="passwordInput">كلمة المرور</label>
+          <input type="password" id="passwordInput" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="loginBtn" style="width: 100%;">دخول</button>
+        <div id="loginMsg" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- لوحة التحكم -->
+  <div id="dashboardScreen" class="wrap hidden">
+    <div class="box flex-between">
+      <div>
+        <h1>Control Center</h1>
+        <div id="sessionInfo" class="sub" style="margin: 0;"></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="reloadBtn" class="alt">تحديث البيانات</button>
+        <button type="button" id="logoutBtn" class="alt">خروج</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active-tab" data-section="secProducts">المنتجات</button>
+      <button type="button" class="tab-btn alt" data-section="secOrders">الطلبات</button>
+      <button type="button" class="tab-btn alt" data-section="secControl">إعدادات المتجر</button>
+    </div>
+
+    <!-- قسم المنتجات -->
+    <section id="secProducts" class="box">
+      <h2>إضافة أو تعديل منتج</h2>
+      <form id="productForm">
+        <input type="hidden" id="editProductId" />
+        <div class="grid">
+          <div>
+            <label for="pName">اسم المنتج</label>
+            <input type="text" id="pName" required />
+          </div>
+          <div>
+            <label for="pPrice">السعر</label>
+            <input type="number" step="0.01" id="pPrice" required />
+          </div>
+          <div>
+            <label for="pCategory">الفئة</label>
+            <input type="text" id="pCategory" />
+          </div>
+          <div>
+            <label for="pStock">الكمية المتاحة</label>
+            <input type="number" id="pStock" value="1" />
+          </div>
+          <div>
+            <label for="pSizes">المقاسات (مفصولة بفاصلة)</label>
+            <input type="text" id="pSizes" placeholder="S, M, L, XL" />
+          </div>
+          <div>
+            <label for="pColors">الألوان (مفصولة بفاصلة)</label>
+            <input type="text" id="pColors" placeholder="أسود, أبيض" />
+          </div>
+          <div>
+            <label for="pImage">رابط الصورة الرئيسية</label>
+            <input type="url" id="pImage" placeholder="https://..." />
+          </div>
+          <div>
+            <label for="pVisible">حالة العرض في المتجر</label>
+            <select id="pVisible">
+              <option value="true">ظاهر للعملاء</option>
+              <option value="false">مخفي</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <label for="pNotes">تفاصيل / وصف المنتج</label>
+          <textarea id="pNotes" rows="2"></textarea>
+        </div>
+        <div class="actions" style="margin-top: 12px;">
+          <button type="submit" id="saveProductBtn">حفظ المنتج</button>
+          <button type="button" id="clearProductBtn" class="alt">مسح الحقول</button>
+        </div>
+        <div id="productMsg" class="status-msg"></div>
+      </form>
+
+      <hr style="border: 0; border-top: 1px solid #000000; margin: 20px 0;" />
+
+      <h3>المنتجات المسجلة</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>السعر</th>
+              <th>الفئة</th>
+              <th>الكمية</th>
+              <th>الحالة</th>
+              <th>تحكم</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody">
+            <tr><td colspan="6">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- قسم الطلبات -->
+    <section id="secOrders" class="box hidden">
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <h2 style="margin: 0;">متابعة الطلبات</h2>
+        <div style="min-width: 180px;">
+          <select id="orderFilter">
+            <option value="ALL">جميع الطلبات</option>
+            <option value="جديد">جديد</option>
+            <option value="قيد التجهيز">قيد التجهيز</option>
+            <option value="تم الشحن">تم الشحن</option>
+            <option value="مكتمل">مكتمل</option>
+            <option value="ملغي">ملغي</option>
+          </select>
+        </div>
+      </div>
+      <div id="ordersMsg" class="status-msg"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الطلب</th>
+              <th>العميل</th>
+              <th>الإجمالي</th>
+              <th>الحالة الحالية</th>
+              <th>تحديث الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+            <tr><td colspan="5">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- قسم الكنترول سنتر / الإعدادات -->
+    <section id="secControl" class="box hidden">
+      <h2>إعدادات المتجر والكنترول سنتر</h2>
+      <form id="controlForm">
+        <div class="grid">
+          <div>
+            <label for="cStoreName">اسم المتجر</label>
+            <input type="text" id="cStoreName" />
+          </div>
+          <div>
+            <label for="cStoreState">حالة المتجر</label>
+            <select id="cStoreState">
+              <option value="open">مفتوح</option>
+              <option value="closed">مغلق مؤقتاً</option>
+            </select>
+          </div>
+          <div>
+            <label for="cShipping">تكلفة الشحن</label>
+            <input type="number" step="0.01" id="cShipping" value="0" />
+          </div>
+          <div>
+            <label for="cBanner">رسالة / تنبيه أعلى الصفحة</label>
+            <input type="text" id="cBanner" />
+          </div>
+        </div>
+        <div style="margin-top: 14px;">
+          <button type="submit" id="saveControlBtn">حفظ الإعدادات</button>
+        </div>
+        <div id="controlMsg" class="status-msg"></div>
+      </form>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      getDoc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9mvQIwQe8dMwsJE2FCnHmmXrOgD8NLJ0",
+      authDomain: "horus-wear.firebaseapp.com",
+      projectId: "horus-wear",
+      storageBucket: "horus-wear.firebasestorage.app",
+      messagingSenderId: "649285597583",
+      appId: "1:649285597583:web:68194395dea27012a2f3fa",
+      measurementId: "G-35SX1K2396"
+    };
+
+    const ADMIN_EMAIL = "horuewear@gmail.com";
+
+    // أسماء المجموعات والمستندات في Firestore المطابقة للمتجر
+    const COL_PRODUCTS = "products";
+    const COL_ORDERS = "orders";
+    const DOC_SETTINGS = ["storefrontSettings", "main"];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboardScreen = document.getElementById("dashboardScreen");
+    const loginForm = document.getElementById("loginForm");
+    const loginMsg = document.getElementById("loginMsg");
+    const sessionInfo = document.getElementById("sessionInfo");
+
+    let productsList = [];
+    let ordersList = [];
+
+    function showMessage(el, text) {
+      el.textContent = text || "";
+    }
+
+    function escapeText(val = "") {
+      return String(val)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function parseListField(raw) {
+      return String(raw || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    // التنقل بين التبويبات
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("active-tab");
+          b.classList.add("alt");
+        });
+        btn.classList.add("active-tab");
+        btn.classList.remove("alt");
+
+        ["secProducts", "secOrders", "secControl"].forEach((secId) => {
+          document.getElementById(secId).classList.toggle("hidden", secId !== btn.dataset.section);
+        });
+      });
+    });
+
+    // تسجيل الدخول
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showMessage(loginMsg, "");
+      const email = document.getElementById("emailInput").value.trim();
+      const pass = document.getElementById("passwordInput").value;
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch {
+        showMessage(loginMsg, "خطأ في البريد الإلكتروني أو كلمة المرور.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        dashboardScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+        return;
+      }
+
+      if (ADMIN_EMAIL && user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        showMessage(loginMsg, "هذا الحساب غير مصرح له بالدخول.");
+        await signOut(auth);
+        return;
+      }
+
+      loginScreen.classList.add("hidden");
+      dashboardScreen.classList.remove("hidden");
+      sessionInfo.textContent = `الحساب النشط: ${user.email}`;
+      await loadDashboardData();
+    });
+
+    async function loadDashboardData() {
+      await Promise.all([fetchProducts(), fetchOrders(), fetchControlSettings()]);
+    }
+
+    document.getElementById("reloadBtn").addEventListener("click", loadDashboardData);
+
+    // ===== إدارة المنتجات =====
+    async function fetchProducts() {
+      const tbody = document.getElementById("productsBody");
+      try {
+        const snap = await getDocs(collection(db, COL_PRODUCTS));
+        productsList = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderProductsTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6">تعذر تحميل المنتجات: ${escapeText(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderProductsTable() {
+      const tbody = document.getElementById("productsBody");
+      if (!productsList.length) {
+        tbody.innerHTML = `<tr><td colspan="6">لا توجد منتجات مضافة حتى الآن.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = productsList.map((item) => {
+        const visible = item.visible !== false;
+        return `
+          <tr>
+            <td>${escapeText(item.name || item.title?.ar || item.title?.en || "")}</td>
+            <td>${escapeText(item.price ?? item.priceEGP ?? 0)}</td>
+            <td>${escapeText(item.category || (Array.isArray(item.categories) ? item.categories.join(", ") : "-")) || "-"}</td>
+            <td>${escapeText(item.stock ?? 0)}</td>
+            <td>${visible ? "ظاهر" : "مخفي"}</td>
+            <td>
+              <div class="actions">
+                <button type="button" class="alt" onclick="startEditProduct('${escapeText(item.id)}')">تعديل</button>
+                <button type="button" class="alt" onclick="deleteProductItem('${escapeText(item.id)}')">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.startEditProduct = function (id) {
+      const prod = productsList.find((p) => p.id === id);
+      if (!prod) return;
+      document.getElementById("editProductId").value = prod.id;
+      document.getElementById("pName").value = prod.name || prod.title?.ar || prod.title?.en || "";
+      document.getElementById("pPrice").value = prod.price ?? prod.priceEGP ?? "";
+      document.getElementById("pCategory").value = prod.category || (Array.isArray(prod.categories) ? prod.categories.join(", ") : "");
+      document.getElementById("pStock").value = prod.stock ?? 1;
+      document.getElementById("pSizes").value = Array.isArray(prod.sizes) ? prod.sizes.join(", ") : (prod.sizes || "");
+      document.getElementById("pColors").value = Array.isArray(prod.colors)
+        ? prod.colors.map((c) => (typeof c === "string" ? c : (c.name?.ar || c.name?.en || ""))).filter(Boolean).join(", ")
+        : (prod.colors || "");
+      document.getElementById("pImage").value = prod.image || "";
+      document.getElementById("pVisible").value = String(prod.visible !== false);
+      document.getElementById("pNotes").value = prod.description || prod.description?.ar || prod.description?.en || "";
+      showMessage(document.getElementById("productMsg"), `تعديل المنتج: ${prod.name || prod.title?.ar || prod.title?.en || prod.id}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deleteProductItem = async function (id) {
+      if (!confirm("تأكيد حذف المنتج؟")) return;
+      const msgEl = document.getElementById("productMsg");
+      try {
+        await deleteDoc(doc(db, COL_PRODUCTS, id));
+        showMessage(msgEl, "تم حذف المنتج.");
+        await fetchProducts();
+      } catch (err) {
+        showMessage(msgEl, `تعذر الحذف: ${err.message}`);
+      }
+    };
+
+    document.getElementById("clearProductBtn").addEventListener("click", () => {
+      document.getElementById("productForm").reset();
+      document.getElementById("editProductId").value = "";
+      showMessage(document.getElementById("productMsg"), "");
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("productMsg");
+      const btn = document.getElementById("saveProductBtn");
+      btn.disabled = true;
+
+      const editId = document.getElementById("editProductId").value.trim();
+      const data = {
+        name: document.getElementById("pName").value.trim(),
+        price: Number(document.getElementById("pPrice").value),
+        category: document.getElementById("pCategory").value.trim(),
+        stock: Number(document.getElementById("pStock").value || 0),
+        sizes: parseListField(document.getElementById("pSizes").value),
+        colors: parseListField(document.getElementById("pColors").value),
+        image: document.getElementById("pImage").value.trim(),
+        visible: document.getElementById("pVisible").value === "true",
+        description: document.getElementById("pNotes").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, COL_PRODUCTS, editId), data);
+          showMessage(msgEl, "تم تحديث بيانات المنتج.");
+        } else {
+          data.createdAt = serverTimestamp();
+          await addDoc(collection(db, COL_PRODUCTS), data);
+          showMessage(msgEl, "تمت إضافة المنتج.");
+        }
+        document.getElementById("productForm").reset();
+        document.getElementById("editProductId").value = "";
+        await fetchProducts();
+      } catch (err) {
+        showMessage(msgEl, `تعذر الحفظ: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // ===== إدارة الطلبات =====
+    async function fetchOrders() {
+      const tbody = document.getElementById("ordersBody");
+      try {
+        let snap;
+        try {
+          snap = await getDocs(query(collection(db, COL_ORDERS), orderBy("createdAt", "desc")));
+        } catch {
+          snap = await getDocs(collection(db, COL_ORDERS));
+        }
+        ordersList = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderOrdersTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5">تعذر تحميل الطلبات: ${escapeText(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById("ordersBody");
+      const selectedFilter = document.getElementById("orderFilter").value;
+      const rows = selectedFilter === "ALL"
+        ? ordersList
+        : ordersList.filter((o) => (o.status || "جديد") === selectedFilter);
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5">لا توجد طلبات في هذا التصنيف.</td></tr>`;
+        return;
+      }
+
+      const statuses = ["جديد", "قيد التجهيز", "تم الشحن", "مكتمل", "ملغي", "Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Returned"];
+
+      tbody.innerHTML = rows.map((ord) => {
+        const curStatus = ord.status || "جديد";
+        const clientName = ord.customerName || ord.customer?.name || ord.phone || ord.customerPhone || "عميل";
+        const totalVal = ord.total ?? ord.totalAmount ?? "-";
+        const opts = statuses.map((st) =>
+          `<option value="${st}" ${st === curStatus ? "selected" : ""}>${st}</option>`
+        ).join("");
+
+        return `
+          <tr>
+            <td>${escapeText(ord.orderNumber || ord.id)}</td>
+            <td>${escapeText(clientName)}</td>
+            <td>${escapeText(totalVal)}</td>
+            <td>${escapeText(curStatus)}</td>
+            <td>
+              <select onchange="updateOrderState('${escapeText(ord.id)}', this.value)">
+                ${opts}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("orderFilter").addEventListener("change", renderOrdersTable);
+
+    window.updateOrderState = async function (orderId, nextStatus) {
+      const msgEl = document.getElementById("ordersMsg");
+      try {
+        await updateDoc(doc(db, COL_ORDERS, orderId), {
+          status: nextStatus,
+          updatedAt: serverTimestamp()
+        });
+        const target = ordersList.find((o) => o.id === orderId);
+        if (target) target.status = nextStatus;
+        renderOrdersTable();
+        showMessage(msgEl, `تم تغيير حالة الطلب ${orderId} إلى: ${nextStatus}`);
+      } catch (err) {
+        showMessage(msgEl, `تعذر تحديث الطلب: ${err.message}`);
+      }
+    };
+
+    // ===== إعدادات المتجر / الكنترول سنتر =====
+    async function fetchControlSettings() {
+      try {
+        const snap = await getDoc(doc(db, DOC_SETTINGS[0], DOC_SETTINGS[1]));
+        if (!snap.exists()) return;
+        const cfg = snap.data();
+        document.getElementById("cStoreName").value = cfg.storeName || "";
+        document.getElementById("cStoreState").value = cfg.storeState || "open";
+        document.getElementById("cShipping").value = cfg.shippingFee ?? 0;
+        document.getElementById("cBanner").value = cfg.announcement || cfg.announcementAr || cfg.announcementEn || "";
+      } catch (err) {
+        showMessage(document.getElementById("controlMsg"), `تعذر تحميل الإعدادات: ${err.message}`);
+      }
+    }
+
+    document.getElementById("controlForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("controlMsg");
+      const btn = document.getElementById("saveControlBtn");
+      btn.disabled = true;
+
+      try {
+        await setDoc(doc(db, DOC_SETTINGS[0], DOC_SETTINGS[1]), {
+          storeName: document.getElementById("cStoreName").value.trim(),
+          storeState: document.getElementById("cStoreState").value,
+          shippingFee: Number(document.getElementById("cShipping").value || 0),
+          announcement: document.getElementById("cBanner").value.trim(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showMessage(msgEl, "تم حفظ إعدادات المتجر.");
+      } catch (err) {
+        showMessage(msgEl, `تعذر حفظ الإعدادات: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
