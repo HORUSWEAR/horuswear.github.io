@@ -1074,7 +1074,7 @@
     </div>
   </aside>
 
-  <!-- HORUS WEAR CONTROL CENTER MODAL (PRODUCTS + INVENTORY + ORDERS) -->
+  <!-- HORUS WEAR CONTROL CENTER MODAL (PRODUCTS + INVENTORY + ORDERS + MARKETING) -->
   <div
     id="controlCenterModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/80 backdrop-blur-xs"
@@ -1089,7 +1089,7 @@
           <h3 id="ccModalTitle" class="font-serif text-2xl text-paper">Store Control Center</h3>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <button
             id="ccTabProductsBtn"
             type="button"
@@ -1103,6 +1103,13 @@
             class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
           >
             Orders (<span id="ccOrdersCount">0</span>)
+          </button>
+          <button
+            id="ccTabMarketingBtn"
+            type="button"
+            class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
+          >
+            Marketing &amp; Banners
           </button>
           <button
             id="closeControlCenterBtn"
@@ -1157,6 +1164,91 @@
         </div>
 
         <div id="ordersListContainer" class="space-y-5"></div>
+      </div>
+
+      <!-- TAB 3: MARKETING, COUPONS & BANNERS -->
+      <div id="ccMarketingTab" class="hidden p-6 space-y-6">
+        <!-- Storefront Banner & Hero Settings -->
+        <form id="bannerSettingsForm" class="p-4 bg-offwhite border border-hairline rounded space-y-4">
+          <div class="flex items-center justify-between border-b border-hairline pb-2">
+            <h4 class="text-sm font-semibold text-obsidian">إدارة البانر العلوي والهيرو (Banners &amp; Hero)</h4>
+            <span class="text-[11px] text-muted">تظهر فوراً للعملاء</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-muted mb-1">شريط الإعلانات العلوي (EN)</label>
+              <input id="mktAnnEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-muted mb-1">شريط الإعلانات العلوي (AR)</label>
+              <input id="mktAnnAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-muted mb-1">عنوان البانر الرئيسي (EN)</label>
+              <input id="mktHeroTitleEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-muted mb-1">عنوان البانر الرئيسي (AR)</label>
+              <input id="mktHeroTitleAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-muted mb-1">وصف البانر الرئيسي (EN)</label>
+              <input id="mktHeroSubEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-muted mb-1">وصف البانر الرئيسي (AR)</label>
+              <input id="mktHeroSubAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2 bg-obsidian text-goldLight hover:bg-charcoal text-xs uppercase tracking-editorial font-semibold rounded cursor-pointer">
+              Save Banner Settings
+            </button>
+          </div>
+        </form>
+
+        <!-- Dynamic Coupons Manager -->
+        <div class="p-4 bg-offwhite border border-hairline rounded space-y-4">
+          <div class="flex items-center justify-between border-b border-hairline pb-2">
+            <h4 class="text-sm font-semibold text-obsidian">إنشاء وإدارة كوبونات الخصم (Coupons)</h4>
+            <span class="text-[11px] text-muted">مدة الخصم + الحد الأدنى للشراء</span>
+          </div>
+
+          <form id="createCouponForm" class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 items-end">
+            <div class="sm:col-span-1">
+              <label class="block text-[11px] text-muted mb-1">الكود</label>
+              <input id="cpnCode" type="text" required placeholder="EID20" class="w-full px-2.5 py-2 text-xs uppercase border border-hairline bg-paper rounded" />
+            </div>
+            <div class="sm:col-span-1">
+              <label class="block text-[11px] text-muted mb-1">النوع</label>
+              <select id="cpnType" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded">
+                <option value="percent">% نسبة</option>
+                <option value="fixed">EGP ثابت</option>
+              </select>
+            </div>
+            <div class="sm:col-span-1">
+              <label class="block text-[11px] text-muted mb-1">القيمة</label>
+              <input id="cpnValue" type="number" min="1" required placeholder="20" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div class="sm:col-span-1">
+              <label class="block text-[11px] text-muted mb-1">الحد الأدنى (EGP)</label>
+              <input id="cpnMinSubtotal" type="number" min="0" value="0" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div class="sm:col-span-1">
+              <label class="block text-[11px] text-muted mb-1">تاريخ الانتهاء</label>
+              <input id="cpnExpiresAt" type="date" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded" />
+            </div>
+            <div class="sm:col-span-1">
+              <button type="submit" class="w-full px-3 py-2 bg-gold text-obsidian hover:bg-goldLight text-xs font-semibold rounded cursor-pointer">
+                + إضافة
+              </button>
+            </div>
+          </form>
+
+          <div id="couponsListContainer" class="space-y-2 pt-2"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1326,10 +1418,10 @@
       "Matrouh": ["Marsa Matrouh", "El Alamein", "North Coast"]
     };
 
-    const PROMO_CODES = {
-      HORUS10: { type: "percent", value: 10, minSubtotal: 0, labelEn: "10% off applied", labelAr: "تم تطبيق خصم ١٠٪" },
-      HORUS2026: { type: "percent", value: 15, minSubtotal: 0, labelEn: "15% VIP discount applied", labelAr: "تم تطبيق خصم ١٥٪" },
-      VIP500: { type: "fixed", value: 500, minSubtotal: 2000, labelEn: "500 EGP off (orders 2,000+ EGP)", labelAr: "خصم ٥٠٠ ج.م للطلبات فوق ٢٠٠٠ ج.م" },
+    const DEFAULT_PROMO_CODES = {
+      HORUS10: { code: "HORUS10", type: "percent", value: 10, minSubtotal: 0, expiresAt: "", active: true },
+      HORUS2026: { code: "HORUS2026", type: "percent", value: 15, minSubtotal: 0, expiresAt: "", active: true },
+      VIP500: { code: "VIP500", type: "fixed", value: 500, minSubtotal: 2000, expiresAt: "", active: true },
     };
 
     const firebaseConfig = {
@@ -1346,6 +1438,8 @@
     const db = getFirestore(app);
     const productsColRef = collection(db, "products");
     const ordersColRef = collection(db, "orders");
+    const couponsColRef = collection(db, "coupons");
+    const settingsDocRef = doc(db, "storefrontSettings", "main");
 
     const ATTACHED_HORUS_LOGO_RAW = "";
 
@@ -1730,8 +1824,9 @@
         adminLogout: 'Logout',
         controlCenterBtn: 'Control Center',
         editProduct: 'Edit Product (Admin)',
-        invalidPromo: 'Invalid promo code',
-        minSubtotalPromo: 'Requires minimum subtotal of 2,000 EGP',
+        invalidPromo: 'Invalid or inactive promo code',
+        expiredPromo: 'This promo code has expired',
+        minSubtotalPromo: 'Minimum subtotal not met for this coupon',
         bagRequiredMsg: 'Please add at least one item to your bag first.',
         phoneRequiredMsg: 'Please enter a valid phone number.',
         deliveryRequiredMsg: 'Please complete all required delivery fields.',
@@ -1825,8 +1920,9 @@
         adminLogout: 'خروج',
         controlCenterBtn: 'مركز التحكم',
         editProduct: 'تعديل المنتج (إدارة)',
-        invalidPromo: 'كود الخصم غير صحيح',
-        minSubtotalPromo: 'الحد الأدنى للطلب ٢٠٠٠ ج.م',
+        invalidPromo: 'كود الخصم غير صحيح أو غير مفعل',
+        expiredPromo: 'انتهت صلاحية كود الخصم',
+        minSubtotalPromo: 'قيمة الطلب أقل من الحد الأدنى لهذا الكوبون',
         bagRequiredMsg: 'يرجى إضافة منتج واحد على الأقل إلى الحقيبة أولاً.',
         phoneRequiredMsg: 'يرجى إدخال رقم هاتف صحيح.',
         deliveryRequiredMsg: 'يرجى استكمال بيانات التوصيل المطلوبة.',
@@ -2077,6 +2173,15 @@
       products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
       orders: [],
       orderFilter: 'all',
+      coupons: Object.values(DEFAULT_PROMO_CODES),
+      bannerSettings: {
+        announcementEn: I18N.en.announcement,
+        announcementAr: I18N.ar.announcement,
+        heroTitleEn: I18N.en.heroTitle,
+        heroTitleAr: I18N.ar.heroTitle,
+        heroSubtitleEn: I18N.en.heroSubtitle,
+        heroSubtitleAr: I18N.ar.heroSubtitle,
+      },
       bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
       appliedPromoCode: sessionStorage.getItem('horus_promo_code') || '',
       checkoutStep: 1,
@@ -2128,6 +2233,18 @@
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const dd = String(d.getDate()).padStart(2, '0');
       return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function findCouponByCode(codeStr) {
+      const clean = String(codeStr || '').trim().toUpperCase();
+      if (!clean) return null;
+      return state.coupons.find((c) => String(c.code || '').toUpperCase() === clean) || null;
+    }
+
+    function isCouponExpired(coupon) {
+      if (!coupon || !coupon.expiresAt) return false;
+      const endOfDay = new Date(`${coupon.expiresAt}T23:59:59`).getTime();
+      return !Number.isNaN(endOfDay) && Date.now() > endOfDay;
     }
 
     function buildWaybillTableHTML(ord, fallbackIndex) {
@@ -2271,6 +2388,18 @@
       openProductEditor(productId);
     };
 
+    window.toggleCouponActive = async function(couponDocId, currentActive) {
+      if (!state.isAdmin || !couponDocId) return;
+      await updateDoc(doc(db, 'coupons', couponDocId), { active: !currentActive }).catch(() => {});
+      showToast(state.lang === 'ar' ? 'تم تحديث حالة الكوبون' : 'Coupon status updated');
+    };
+
+    window.deleteCouponDoc = async function(couponDocId) {
+      if (!state.isAdmin || !couponDocId) return;
+      await deleteDoc(doc(db, 'coupons', couponDocId)).catch(() => {});
+      showToast(state.lang === 'ar' ? 'تم حذف الكوبون' : 'Coupon deleted');
+    };
+
     function calculateBagTotals() {
       const rawSubtotal = state.bag.reduce((sum, item) => {
         const prod = state.products.find((p) => p.id === item.productId);
@@ -2278,20 +2407,22 @@
       }, 0);
 
       let discount = 0;
-      const promo = state.appliedPromoCode ? PROMO_CODES[state.appliedPromoCode] : null;
-      if (promo && rawSubtotal > 0 && rawSubtotal >= (promo.minSubtotal || 0)) {
-        if (promo.type === "percent") {
-          discount = Math.round((rawSubtotal * promo.value) / 100);
-        } else if (promo.type === "fixed") {
-          discount = Math.min(rawSubtotal, promo.value);
+      const coupon = state.appliedPromoCode ? findCouponByCode(state.appliedPromoCode) : null;
+      const isValid = coupon && coupon.active !== false && !isCouponExpired(coupon) && rawSubtotal > 0 && rawSubtotal >= Number(coupon.minSubtotal || 0);
+
+      if (isValid) {
+        if (coupon.type === "percent") {
+          discount = Math.round((rawSubtotal * Number(coupon.value || 0)) / 100);
+        } else if (coupon.type === "fixed") {
+          discount = Math.min(rawSubtotal, Number(coupon.value || 0));
         }
-      } else if (promo && rawSubtotal < (promo.minSubtotal || 0)) {
+      } else if (state.appliedPromoCode && rawSubtotal > 0 && !isValid) {
         state.appliedPromoCode = '';
         persistLocalState();
       }
 
       const finalTotal = Math.max(0, rawSubtotal - discount);
-      return { rawSubtotal, discount, finalTotal, promo };
+      return { rawSubtotal, discount, finalTotal, coupon: isValid ? coupon : null };
     }
 
     function populateGovernorateOptions() {
@@ -2433,7 +2564,10 @@
       const t = I18N[state.lang];
 
       document.getElementById('langToggleLabel').textContent = t.langToggle;
-      document.getElementById('announcementText').textContent = t.announcement;
+      const annText = isAr
+        ? (state.bannerSettings.announcementAr || t.announcement)
+        : (state.bannerSettings.announcementEn || t.announcement);
+      document.getElementById('announcementText').textContent = annText;
 
       ['all', 'new', 'menswear', 'womenswear', 'essentials', 'editorial'].forEach((cat) => {
         const dTab = document.getElementById(`nav-${cat}`);
@@ -2445,8 +2579,12 @@
       });
 
       document.getElementById('heroEyebrow').textContent = t.heroEyebrow;
-      document.getElementById('heroTitle').textContent = t.heroTitle;
-      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('heroTitle').textContent = isAr
+        ? (state.bannerSettings.heroTitleAr || t.heroTitle)
+        : (state.bannerSettings.heroTitleEn || t.heroTitle);
+      document.getElementById('heroSubtitle').textContent = isAr
+        ? (state.bannerSettings.heroSubtitleAr || t.heroSubtitle)
+        : (state.bannerSettings.heroSubtitleEn || t.heroSubtitle);
       document.getElementById('heroShopBtn').textContent = t.heroShopBtn;
       document.getElementById('heroEditorialBtn').textContent = t.heroEditorialBtn;
 
@@ -2519,6 +2657,7 @@
       renderBagDrawer();
       renderControlCenterProducts();
       renderOrders();
+      renderMarketingTab();
       if (state.quickViewProductId) {
         renderQuickView(state.quickViewProductId);
       }
@@ -2928,7 +3067,7 @@
     function renderBagDrawer() {
       const t = I18N[state.lang];
       const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
-      const { discount, finalTotal, promo } = calculateBagTotals();
+      const { discount, finalTotal, coupon } = calculateBagTotals();
 
       document.getElementById('bagCountBadge').textContent = String(totalCount);
       document.getElementById('orderSummaryCountParen').textContent = `(${totalCount})`;
@@ -2953,14 +3092,17 @@
       const promoFeedbackRow = document.getElementById('promoFeedbackRow');
       const promoFeedbackText = document.getElementById('promoFeedbackText');
 
-      if (discount > 0 && promo && state.appliedPromoCode) {
+      if (discount > 0 && coupon && state.appliedPromoCode) {
         discountRow.classList.remove('hidden');
         discountRow.classList.add('flex');
         document.getElementById('bagDiscountValue').textContent = `-${formatEGP(discount, true)}`;
 
         promoFeedbackRow.classList.remove('hidden');
         promoFeedbackRow.classList.add('flex');
-        promoFeedbackText.textContent = `${state.appliedPromoCode} • ${state.lang === 'ar' ? promo.labelAr : promo.labelEn}`;
+        const label = coupon.type === 'percent'
+          ? `${coupon.value}%`
+          : formatEGP(coupon.value);
+        promoFeedbackText.textContent = `${coupon.code} (${label})`;
       } else {
         discountRow.classList.add('hidden');
         discountRow.classList.remove('flex');
@@ -3321,6 +3463,66 @@
       }).join('');
     }
 
+    function renderMarketingTab() {
+      document.getElementById('mktAnnEn').value = state.bannerSettings.announcementEn || '';
+      document.getElementById('mktAnnAr').value = state.bannerSettings.announcementAr || '';
+      document.getElementById('mktHeroTitleEn').value = state.bannerSettings.heroTitleEn || '';
+      document.getElementById('mktHeroTitleAr').value = state.bannerSettings.heroTitleAr || '';
+      document.getElementById('mktHeroSubEn').value = state.bannerSettings.heroSubtitleEn || '';
+      document.getElementById('mktHeroSubAr').value = state.bannerSettings.heroSubtitleAr || '';
+
+      const listEl = document.getElementById('couponsListContainer');
+      if (!listEl) return;
+
+      if (!state.coupons.length) {
+        listEl.innerHTML = `<p class="text-xs text-muted">لا توجد كوبونات مضافة حالياً.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.coupons.map((cpn) => {
+        const expired = isCouponExpired(cpn);
+        const active = cpn.active !== false;
+        const valText = cpn.type === 'percent' ? `${cpn.value}%` : `${Number(cpn.value || 0).toLocaleString('en-US')} EGP`;
+        const minText = Number(cpn.minSubtotal || 0) > 0 ? `Min: ${Number(cpn.minSubtotal).toLocaleString('en-US')} EGP` : 'No min';
+        const expText = cpn.expiresAt ? `Exp: ${cpn.expiresAt}` : 'No expiry';
+        const docId = cpn.id || cpn.code;
+
+        return `
+          <div class="p-3 bg-paper border border-hairline rounded flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="font-bold text-obsidian px-2 py-0.5 bg-offwhite border border-hairline rounded">${escapeHtml(cpn.code)}</span>
+              <span class="font-semibold text-goldDark">${valText}</span>
+              <span class="text-[11px] text-muted">${minText} • ${expText}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-medium ${
+                expired
+                  ? 'bg-red-100 text-red-800'
+                  : (active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700')
+              }">
+                ${expired ? 'Expired' : (active ? 'Active' : 'Disabled')}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="window.toggleCouponActive('${docId}', ${active})"
+                class="px-2.5 py-1 rounded border border-hairline hover:border-obsidian text-[11px] cursor-pointer"
+              >
+                ${active ? 'Disable' : 'Enable'}
+              </button>
+              <button
+                type="button"
+                onclick="window.deleteCouponDoc('${docId}')"
+                class="px-2.5 py-1 rounded border border-red-200 text-red-700 hover:bg-red-50 text-[11px] cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toastNotification');
@@ -3459,22 +3661,26 @@
       document.getElementById('applyPromoBtn').addEventListener('click', () => {
         const t = I18N[state.lang];
         const rawCode = document.getElementById('promoCodeInput').value.trim().toUpperCase();
-        const promo = PROMO_CODES[rawCode];
+        const coupon = findCouponByCode(rawCode);
         const { rawSubtotal } = calculateBagTotals();
 
-        if (!promo) {
+        if (!coupon || coupon.active === false) {
           showToast(t.invalidPromo);
           return;
         }
-        if (rawSubtotal < (promo.minSubtotal || 0)) {
+        if (isCouponExpired(coupon)) {
+          showToast(t.expiredPromo);
+          return;
+        }
+        if (rawSubtotal < Number(coupon.minSubtotal || 0)) {
           showToast(t.minSubtotalPromo);
           return;
         }
 
-        state.appliedPromoCode = rawCode;
+        state.appliedPromoCode = coupon.code;
         persistLocalState();
         renderBagDrawer();
-        showToast(state.lang === 'ar' ? promo.labelAr : promo.labelEn);
+        showToast(state.lang === 'ar' ? `تم تطبيق الكوبون ${coupon.code}` : `Coupon ${coupon.code} applied`);
       });
 
       document.getElementById('clearPromoBtn').addEventListener('click', () => {
@@ -3679,24 +3885,27 @@
 
       const ccModal = document.getElementById('controlCenterModal');
       const switchCcTab = (tabName) => {
-        const isProd = tabName === 'products';
-        document.getElementById('ccProductsTab').classList.toggle('hidden', !isProd);
-        document.getElementById('ccOrdersTab').classList.toggle('hidden', isProd);
+        document.getElementById('ccProductsTab').classList.toggle('hidden', tabName !== 'products');
+        document.getElementById('ccOrdersTab').classList.toggle('hidden', tabName !== 'orders');
+        document.getElementById('ccMarketingTab').classList.toggle('hidden', tabName !== 'marketing');
 
-        const pBtn = document.getElementById('ccTabProductsBtn');
-        const oBtn = document.getElementById('ccTabOrdersBtn');
-        pBtn.className = isProd
-          ? 'px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer'
-          : 'px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer';
-        oBtn.className = !isProd
-          ? 'px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer'
-          : 'px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer';
+        const activeCls = 'px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer';
+        const inactiveCls = 'px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer';
+
+        document.getElementById('ccTabProductsBtn').className = tabName === 'products' ? activeCls : inactiveCls;
+        document.getElementById('ccTabOrdersBtn').className = tabName === 'orders' ? activeCls : inactiveCls;
+        document.getElementById('ccTabMarketingBtn').className = tabName === 'marketing' ? activeCls : inactiveCls;
+
+        if (tabName === 'marketing') {
+          renderMarketingTab();
+        }
       };
 
       document.getElementById('openControlCenterBtn').addEventListener('click', () => {
         if (!state.isAdmin) return;
         renderControlCenterProducts();
         renderOrders();
+        renderMarketingTab();
         switchCcTab('products');
         ccModal.classList.remove('hidden');
         ccModal.classList.add('flex');
@@ -3709,7 +3918,52 @@
 
       document.getElementById('ccTabProductsBtn').addEventListener('click', () => switchCcTab('products'));
       document.getElementById('ccTabOrdersBtn').addEventListener('click', () => switchCcTab('orders'));
+      document.getElementById('ccTabMarketingBtn').addEventListener('click', () => switchCcTab('marketing'));
       document.getElementById('ccNewProductBtn').addEventListener('click', () => openProductEditor(null));
+
+      document.getElementById('bannerSettingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.isAdmin) return;
+        const nextSettings = {
+          announcementEn: document.getElementById('mktAnnEn').value.trim() || I18N.en.announcement,
+          announcementAr: document.getElementById('mktAnnAr').value.trim() || I18N.ar.announcement,
+          heroTitleEn: document.getElementById('mktHeroTitleEn').value.trim() || I18N.en.heroTitle,
+          heroTitleAr: document.getElementById('mktHeroTitleAr').value.trim() || I18N.ar.heroTitle,
+          heroSubtitleEn: document.getElementById('mktHeroSubEn').value.trim() || I18N.en.heroSubtitle,
+          heroSubtitleAr: document.getElementById('mktHeroSubAr').value.trim() || I18N.ar.heroSubtitle,
+          updatedAt: Date.now()
+        };
+        state.bannerSettings = nextSettings;
+        applyLanguage();
+        await setDoc(settingsDocRef, nextSettings, { merge: true }).catch(() => {});
+        showToast(state.lang === 'ar' ? 'تم حفظ إعدادات البانر' : 'Banner settings saved');
+      });
+
+      document.getElementById('createCouponForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.isAdmin) return;
+        const code = document.getElementById('cpnCode').value.trim().toUpperCase();
+        const type = document.getElementById('cpnType').value;
+        const value = Number(document.getElementById('cpnValue').value || 0);
+        const minSubtotal = Number(document.getElementById('cpnMinSubtotal').value || 0);
+        const expiresAt = document.getElementById('cpnExpiresAt').value || '';
+
+        if (!code || value <= 0) return;
+
+        await setDoc(doc(db, 'coupons', code), {
+          code,
+          type,
+          value,
+          minSubtotal,
+          expiresAt,
+          active: true,
+          createdAt: Date.now()
+        }).catch(() => {});
+
+        e.target.reset();
+        document.getElementById('cpnMinSubtotal').value = '0';
+        showToast(state.lang === 'ar' ? `تم حفظ الكوبون ${code}` : `Coupon ${code} saved`);
+      });
 
       document.querySelectorAll('.order-filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3848,6 +4102,34 @@
             state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
             renderOrders();
           });
+        }
+      );
+
+      onSnapshot(
+        couponsColRef,
+        (snap) => {
+          if (!snap.empty) {
+            state.coupons = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          } else {
+            state.coupons = Object.values(DEFAULT_PROMO_CODES);
+            if (state.isAdmin) {
+              Object.values(DEFAULT_PROMO_CODES).forEach((cpn) => {
+                setDoc(doc(db, 'coupons', cpn.code), cpn).catch(() => {});
+              });
+            }
+          }
+          renderMarketingTab();
+          renderBagDrawer();
+        }
+      );
+
+      onSnapshot(
+        settingsDocRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            state.bannerSettings = { ...state.bannerSettings, ...docSnap.data() };
+            applyLanguage();
+          }
         }
       );
 
