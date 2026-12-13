@@ -1113,6 +1113,12 @@
       return c.toDataURL("image/jpeg", 0.82);
     };
 
+    function getBilingualText(val, fallback = '') {
+      if (!val) return fallback;
+      if (typeof val === 'string') return val;
+      return val[state.lang] || val.en || val.ar || fallback;
+    }
+
     function getColorGallery(colorObj, fallbackImage) {
       if (!colorObj) {
         return [{ url: fallbackImage, label: { en: 'Front', ar: 'أمام' } }];
@@ -1936,7 +1942,7 @@
 
       const filtered = state.activeCategory === 'all'
         ? state.products
-        : state.products.filter((item) => (item.categories || []).includes(state.activeCategory));
+        : state.products.filter((item) => Array.isArray(item.categories) && item.categories.includes(state.activeCategory));
 
       const countWord = filtered.length === 1 ? t.pieceSingular : t.piecePlural;
       countEl.textContent = `${filtered.length} ${countWord}`;
@@ -1944,34 +1950,43 @@
       grid.innerHTML = '';
 
       filtered.forEach((product) => {
+        if (!product) return;
         const card = document.createElement('article');
         card.className = 'product-card group flex flex-col bg-paper border border-hairline/80 hover:border-gold/70 transition-colors';
 
-        const colors = product.colors && product.colors.length
+        const titleFallbackEn = getBilingualText(product.title, 'HORUS PIECE');
+        const colors = Array.isArray(product.colors) && product.colors.length
           ? product.colors
           : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
-        const fallbackImg = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+        const fallbackImg = createFallbackEditorialDataUrl(titleFallbackEn, '#151518', '#C8A24A');
         const primaryGallery = getColorGallery(colors[0], product.image || fallbackImg);
         const coverImg = primaryGallery[0]?.url || fallbackImg;
         const secondAngleImg = primaryGallery[1]?.url || '';
         const stockCount = getProductStock(product);
 
-        const totalAnglesCount = colors.reduce((acc, c) => acc + getColorGallery(c, product.image || fallbackImg).length, 0);
+        const totalAnglesCount = colors.reduce(
+          (acc, c) => acc + getColorGallery(c, product.image || fallbackImg).length,
+          0
+        );
 
         const swatchesHtml = colors
-          .map(
-            (c, idx) =>
-              `<span title="${c.name[state.lang] || c.name.en}" class="w-3.5 h-3.5 rounded-full inline-block border ${
-                idx === 1 ? 'border-goldDark ring-1 ring-gold/40' : 'border-obsidian/30'
-              }" style="background-color: ${c.swatch};"></span>`
-          )
+          .map((c, idx) => {
+            const cName = getBilingualText(c && c.name, 'Color');
+            const cSwatch = (c && c.swatch) || '#0B0B0C';
+            return `<span title="${cName}" class="w-3.5 h-3.5 rounded-full inline-block border ${
+              idx === 1 ? 'border-goldDark ring-1 ring-gold/40' : 'border-obsidian/30'
+            }" style="background-color: ${cSwatch};"></span>`;
+          })
           .join('');
 
         const tagText = stockCount <= 0
           ? (state.lang === 'ar' ? 'نفد المخزون' : 'Sold Out')
-          : ((product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS');
-        const catText = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
-        const titleText = product.title[state.lang] || product.title.en;
+          : getBilingualText(product.tag, 'HORUS');
+        const catText = getBilingualText(
+          product.categoryLabel,
+          Array.isArray(product.categories) ? product.categories.join(' • ') : ''
+        );
+        const titleText = getBilingualText(product.title, 'HORUS PIECE');
 
         card.innerHTML = `
           <div class="relative aspect-[4/5] w-full overflow-hidden bg-offwhite">
@@ -2017,7 +2032,7 @@
             </div>
             <div class="mt-3 pt-2.5 border-t border-hairline/70 flex items-center justify-between">
               <span class="text-sm font-medium text-obsidian tabular-nums">${formatEGP(product.priceEGP)}</span>
-              <span class="text-[11px] text-muted uppercase tracking-wideLabel">${(product.sizes || ['M']).join(' · ')}</span>
+              <span class="text-[11px] text-muted uppercase tracking-wideLabel">${(Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ['M']).join(' · ')}</span>
             </div>
           </div>
         `;
@@ -2062,7 +2077,7 @@
         ? product.colors
         : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
       const activeColor = colors[state.qvSelectedColorIndex] || colors[0];
-      const fallbackImg = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+      const fallbackImg = createFallbackEditorialDataUrl(getBilingualText(product.title, 'HORUS PIECE'), '#151518', '#C8A24A');
       const gallery = getColorGallery(activeColor, product.image || fallbackImg);
       const stockCount = getProductStock(product);
 
@@ -2072,11 +2087,11 @@
 
       const activeSlide = gallery[state.qvSelectedImageIndex] || gallery[0];
       const activeImg = activeSlide?.url || fallbackImg;
-      const angleName = activeSlide?.label?.[state.lang] || activeSlide?.label?.en || '';
+      const angleName = getBilingualText(activeSlide?.label, '');
 
       const imgEl = document.getElementById('qvImage');
       imgEl.src = activeImg;
-      imgEl.alt = `${product.title[state.lang] || product.title.en} - ${angleName}`;
+      imgEl.alt = `${getBilingualText(product.title, 'HORUS PIECE')} - ${angleName}`;
       imgEl.onerror = function () {
         this.onerror = null;
         this.src = fallbackImg;
@@ -2123,7 +2138,7 @@
       thumbsRow.innerHTML = '';
       gallery.forEach((slide, idx) => {
         const isCurrent = idx === state.qvSelectedImageIndex;
-        const lbl = slide.label?.[state.lang] || slide.label?.en || `${idx + 1}`;
+        const lbl = getBilingualText(slide.label, `${idx + 1}`);
         const thumbBtn = document.createElement('button');
         thumbBtn.type = 'button';
         thumbBtn.className = `shrink-0 flex flex-col items-center gap-1 p-1 border transition-all cursor-pointer ${
@@ -2140,13 +2155,13 @@
         thumbsRow.appendChild(thumbBtn);
       });
 
-      document.getElementById('qvTag').textContent = (product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS';
-      document.getElementById('qvCategory').textContent = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
-      document.getElementById('qvTitle').textContent = product.title[state.lang] || product.title.en;
+      document.getElementById('qvTag').textContent = getBilingualText(product.tag, 'HORUS');
+      document.getElementById('qvCategory').textContent = getBilingualText(product.categoryLabel, Array.isArray(product.categories) ? product.categories.join(' • ') : '');
+      document.getElementById('qvTitle').textContent = getBilingualText(product.title, 'HORUS PIECE');
       document.getElementById('qvPrice').textContent = formatEGP(product.priceEGP);
-      document.getElementById('qvDescription').textContent = product.description[state.lang] || product.description.en;
-      document.getElementById('qvStyling').textContent = product.styling[state.lang] || product.styling.en;
-      document.getElementById('qvSelectedColorName').textContent = activeColor.name[state.lang] || activeColor.name.en;
+      document.getElementById('qvDescription').textContent = getBilingualText(product.description, '');
+      document.getElementById('qvStyling').textContent = getBilingualText(product.styling, '');
+      document.getElementById('qvSelectedColorName').textContent = getBilingualText(activeColor.name, 'Obsidian');
 
       const colorContainer = document.getElementById('qvColorOptions');
       colorContainer.innerHTML = '';
@@ -2155,14 +2170,15 @@
         btn.type = 'button';
         const isSelected = idx === state.qvSelectedColorIndex;
         const colAngles = getColorGallery(col, product.image || fallbackImg).length;
+        const colName = getBilingualText(col && col.name, 'Color');
         btn.className = `flex items-center gap-2 px-3 py-2 border text-xs transition-all cursor-pointer ${
           isSelected
             ? 'border-obsidian bg-obsidian text-goldLight font-medium ring-1 ring-gold'
             : 'border-hairline bg-offwhite text-ink hover:border-gold'
         }`;
         btn.innerHTML = `
-          <span class="w-3.5 h-3.5 rounded-full border border-gold/60 shrink-0" style="background-color:${col.swatch}"></span>
-          <span>${col.name[state.lang] || col.name.en}</span>
+          <span class="w-3.5 h-3.5 rounded-full border border-gold/60 shrink-0" style="background-color:${col.swatch || '#0B0B0C'}"></span>
+          <span>${colName}</span>
           ${colAngles > 1 ? `<span class="text-[10px] opacity-80">(${colAngles})</span>` : ''}
         `;
         btn.addEventListener('click', () => {
@@ -2352,9 +2368,10 @@
         if (!prod) return;
         const colors = prod.colors && prod.colors.length ? prod.colors : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, image: prod.image }];
         const col = colors[item.colorIndex] || colors[0];
-        const fallbackImg = createFallbackEditorialDataUrl(prod.title.en, '#151518', '#C8A24A');
+        const fallbackImg = createFallbackEditorialDataUrl(getBilingualText(prod.title, 'HORUS PIECE'), '#151518', '#C8A24A');
         const thumb = getColorGallery(col, prod.image || fallbackImg)[0]?.url || fallbackImg;
-        const title = prod.title[state.lang] || prod.title.en;
+        const title = getBilingualText(prod.title, 'HORUS PIECE');
+        const colName = getBilingualText(col && col.name, 'Obsidian');
 
         const row = document.createElement('div');
         row.className = 'py-3 flex gap-3';
@@ -2375,7 +2392,7 @@
                 </button>
               </div>
               <p class="text-[10px] text-muted mt-0.5">
-                ${col.name[state.lang] || col.name.en} • <span class="text-obsidian font-medium">${item.size}</span>
+                ${colName} • <span class="text-obsidian font-medium">${item.size}</span>
               </p>
             </div>
             <div class="mt-2 flex items-center justify-between">
@@ -2599,8 +2616,8 @@
           const col = prod?.colors?.[item.colorIndex] || prod?.colors?.[0];
           return {
             productId: item.productId,
-            title: prod?.title?.ar || prod?.title?.en || item.productId,
-            color: col?.name?.ar || col?.name?.en || 'Obsidian',
+            title: getBilingualText(prod?.title, item.productId),
+            color: getBilingualText(col?.name, 'Obsidian'),
             size: item.size,
             qty: item.qty,
             priceEGP: Number(prod?.priceEGP || 0),
