@@ -244,6 +244,7 @@
       scrollbar-width: none;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body class="bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
 
@@ -2611,6 +2612,16 @@
         const fullAddress = `${street}، ${district}، مبنى ${building}`;
         const nextOrderNumber = `ORD-${1001 + state.ordersCount}`;
 
+        const itemsSummaryText = items
+          .map((it) => `• ${it.title} (${it.color} / ${it.size}) × ${it.qty} — ${formatEGP(it.priceEGP * it.qty)}`)
+          .join('\n');
+
+        const fullDeliveryAddress = `${gov} - ${area}، ${fullAddress}`;
+        const customerEmailVal = document.getElementById('custEmail').value.trim() || 'Not provided';
+        const notesVal = state.noteEnabled ? (document.getElementById('custNotes').value.trim() || 'None') : 'None';
+        const discountFormatted = discount > 0 ? `-${formatEGP(discount, true)}` : formatEGP(0, true);
+        const totalFormatted = formatEGP(finalTotal, true);
+
         const orderDoc = {
           orderNumber: nextOrderNumber,
           trackingNumber: '',
@@ -2644,6 +2655,26 @@
             if (prod) {
               const nextStock = Math.max(0, getProductStock(prod) - item.qty);
               await updateDoc(doc(db, 'products', prod.id), { stock: nextStock, updatedAt: Date.now() }).catch(() => {});
+            }
+          }
+
+          if (window.emailjs) {
+            try {
+              window.emailjs.init({ publicKey: 'JXR8mP9Wjlj8goLth' });
+              await window.emailjs.send('Horusestore1', 'template_zkl03w6', {
+                order_number: nextOrderNumber,
+                customer_name: name,
+                customer_phone: `+20 ${phone}`,
+                customer_email: customerEmailVal,
+                full_address: fullDeliveryAddress,
+                payment_method: document.getElementById('custPayment').value,
+                items_summary: itemsSummaryText,
+                discount: discountFormatted,
+                total: totalFormatted,
+                notes: notesVal,
+              });
+            } catch (mailErr) {
+              console.warn('EmailJS send warning:', mailErr);
             }
           }
 
