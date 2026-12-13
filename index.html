@@ -851,6 +851,10 @@
           <span id="receiptDiscountLabel">Discount</span>
           <span id="receiptDiscountVal" class="tabular-nums font-medium"></span>
         </div>
+        <div class="flex items-center justify-between text-xs text-muted">
+          <span id="receiptShippingLabel">Shipping</span>
+          <span id="receiptShippingVal" class="tabular-nums font-medium text-ink"></span>
+        </div>
         <div class="flex items-center justify-between text-sm font-semibold text-obsidian pt-1">
           <span id="receiptTotalLabel">Total</span>
           <span id="receiptTotalVal" class="tabular-nums"></span>
@@ -1023,6 +1027,15 @@
               <p id="areaHelperText" class="text-[11px] text-muted mt-1">Select a governorate to change area</p>
             </div>
 
+            <!-- Live Shipping Fee Box -->
+            <div class="p-2.5 rounded bg-offwhite border border-hairline flex items-center justify-between text-xs">
+              <div>
+                <span id="shippingBoxLabel" class="text-muted block text-[11px]">Shipping Fee</span>
+                <span id="shippingCarrierBadge" class="text-[10px] text-goldDark font-medium"></span>
+              </div>
+              <span id="checkoutShippingFeeVal" class="font-semibold text-ink tabular-nums">0.00 EGP</span>
+            </div>
+
             <div>
               <label id="streetLabel" for="custStreet" class="block text-xs text-ink mb-1">Street<span class="text-red-600">*</span></label>
               <input id="custStreet" type="text" placeholder="Enter your street address" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
@@ -1137,6 +1150,10 @@
         <span id="bagDiscountLabel">Discount</span>
         <span id="bagDiscountValue" class="tabular-nums">-0.00 EGP</span>
       </div>
+      <div id="bagShippingRow" class="flex items-center justify-between text-[11px] text-muted mb-1">
+        <span id="bagShippingLabel">Shipping</span>
+        <span id="bagShippingValue" class="tabular-nums font-medium text-ink">0.00 EGP</span>
+      </div>
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5">
           <span id="bagTotalLabel" class="text-sm font-medium text-ink">Total</span>
@@ -1221,6 +1238,7 @@
     const ordersColRef = collection(db, "orders");
     const couponsColRef = collection(db, "coupons");
     const settingsDocRef = doc(db, "storefrontSettings", "main");
+    const shippingDocRef = doc(db, "storefrontSettings", "shipping");
 
     const BRAND_LOGO_SRC = "logo.png";
 
@@ -1421,6 +1439,8 @@
         areaLabel: 'Area',
         areaDefaultOpt: 'Select area',
         areaHelperText: 'Select a governorate to change area',
+        shippingBoxLabel: 'Shipping Fee',
+        shippingLabel: 'Shipping',
         streetLabel: 'Street',
         streetPh: 'Enter your street address',
         districtLabel: 'District',
@@ -1521,6 +1541,8 @@
         areaLabel: 'المنطقة',
         areaDefaultOpt: 'اختر المنطقة',
         areaHelperText: 'اختر المحافظة لتغيير المنطقة',
+        shippingBoxLabel: 'مصاريف الشحن',
+        shippingLabel: 'الشحن',
         streetLabel: 'الشارع',
         streetPh: 'اكتب عنوان الشارع',
         districtLabel: 'الحي',
@@ -1797,6 +1819,11 @@
       products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
       ordersCount: 0,
       coupons: Object.values(DEFAULT_PROMO_CODES),
+      shippingConfig: {
+        defaultFee: 60,
+        defaultCarrier: '',
+        zones: []
+      },
       bannerSettings: {
         announcementEn: I18N.en.announcement,
         announcementAr: I18N.ar.announcement,
@@ -1823,6 +1850,51 @@
       qvSelectedSize: null,
       lastReceiptData: null,
     };
+
+    function normalizeText(val) {
+      return String(val || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ');
+    }
+
+    function resolveShippingFee(governorate = '', area = '') {
+      const govNorm = normalizeText(governorate);
+      const areaNorm = normalizeText(area);
+      const zones = Array.isArray(state.shippingConfig?.zones) ? state.shippingConfig.zones : [];
+
+      if (govNorm && areaNorm) {
+        const exactMatch = zones.find(
+          (z) => normalizeText(z.governorate) === govNorm && normalizeText(z.area) === areaNorm
+        );
+        if (exactMatch) {
+          return {
+            fee: Math.max(0, Number(exactMatch.fee ?? state.shippingConfig.defaultFee ?? 0)),
+            carrier: exactMatch.carrier || state.shippingConfig.defaultCarrier || ''
+          };
+        }
+      }
+
+      if (govNorm) {
+        const govMatch = zones.find(
+          (z) => normalizeText(z.governorate) === govNorm && !normalizeText(z.area)
+        );
+        if (govMatch) {
+          return {
+            fee: Math.max(0, Number(govMatch.fee ?? state.shippingConfig.defaultFee ?? 0)),
+            carrier: govMatch.carrier || state.shippingConfig.defaultCarrier || ''
+          };
+        }
+      }
+
+      return {
+        fee: Math.max(0, Number(state.shippingConfig?.defaultFee ?? 60)),
+        carrier: state.shippingConfig?.defaultCarrier || ''
+      };
+    }
 
     function persistLocalState() {
       try {
@@ -1897,8 +1969,21 @@
         persistLocalState();
       }
 
-      const finalTotal = Math.max(0, rawSubtotal - discount);
-      return { rawSubtotal, discount, finalTotal, coupon: isValid ? coupon : null };
+      const gov = document.getElementById('custGovernorate')?.value || '';
+      const area = document.getElementById('custArea')?.value || '';
+      const shippingInfo = state.bag.length > 0 ? resolveShippingFee(gov, area) : { fee: 0, carrier: '' };
+      const shippingFee = shippingInfo.fee;
+      const shippingCarrier = shippingInfo.carrier;
+
+      const finalTotal = Math.max(0, rawSubtotal - discount + shippingFee);
+      return {
+        rawSubtotal,
+        discount,
+        shippingFee,
+        shippingCarrier,
+        finalTotal,
+        coupon: isValid ? coupon : null
+      };
     }
 
     function populateGovernorateOptions() {
@@ -1930,6 +2015,7 @@
         areaSelect.classList.remove('bg-paper', 'text-ink');
         areaSelect.innerHTML = `<option value="">${t.areaDefaultOpt}</option>`;
         helper.textContent = t.areaHelperText;
+        renderBagDrawer();
         return;
       }
 
@@ -1944,6 +2030,7 @@
         areaSelect.appendChild(opt);
       });
       helper.textContent = '';
+      renderBagDrawer();
     }
 
     function renderCheckoutSteps() {
@@ -2063,7 +2150,7 @@
       document.getElementById('receiptCustomerInfo').innerHTML = `
         <p class="font-medium text-obsidian">${data.customerName} • ${data.customerPhone}</p>
         <p>${data.fullDeliveryAddress}</p>
-        <p>${data.paymentMethod}</p>
+        <p>${data.paymentMethod}${data.shippingCarrier ? ` • ${data.shippingCarrier}` : ''}</p>
       `;
 
       const listEl = document.getElementById('receiptItemsList');
@@ -2087,6 +2174,9 @@
         discRow.classList.add('hidden');
         discRow.classList.remove('flex');
       }
+
+      document.getElementById('receiptShippingLabel').textContent = t.shippingLabel;
+      document.getElementById('receiptShippingVal').textContent = formatEGP(data.shippingFee || 0, true);
 
       document.getElementById('receiptTotalLabel').textContent = t.totalLabel;
       document.getElementById('receiptTotalVal').textContent = formatEGP(data.total, true);
@@ -2179,6 +2269,8 @@
       document.getElementById('countryLabel').innerHTML = `${t.countryLabel}<span class="text-red-600">*</span>`;
       document.getElementById('govLabel').innerHTML = `${t.govLabel}<span class="text-red-600">*</span>`;
       document.getElementById('areaLabel').innerHTML = `${t.areaLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('shippingBoxLabel').textContent = t.shippingBoxLabel;
+      document.getElementById('bagShippingLabel').textContent = t.shippingLabel;
       document.getElementById('streetLabel').innerHTML = `${t.streetLabel}<span class="text-red-600">*</span>`;
       document.getElementById('custStreet').placeholder = t.streetPh;
       document.getElementById('districtLabel').innerHTML = `${t.districtLabel}<span class="text-red-600">*</span>`;
@@ -2550,6 +2642,7 @@
       const backdrop = document.getElementById('bagBackdrop');
       const drawer = document.getElementById('bagDrawer');
 
+      renderBagDrawer();
       backdrop.classList.remove('hidden');
       requestAnimationFrame(() => {
         backdrop.classList.remove('opacity-0');
@@ -2623,12 +2716,15 @@
     function renderBagDrawer() {
       const t = I18N[state.lang];
       const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
-      const { discount, finalTotal, coupon } = calculateBagTotals();
+      const { discount, shippingFee, shippingCarrier, finalTotal, coupon } = calculateBagTotals();
 
       document.getElementById('bagCountBadge').textContent = String(totalCount);
       document.getElementById('orderSummaryCountParen').textContent = `(${totalCount})`;
       document.getElementById('orderSummaryTopPrice').textContent = formatEGP(finalTotal, true);
       document.getElementById('bagSubtotalValue').textContent = formatEGP(finalTotal, true);
+      document.getElementById('bagShippingValue').textContent = formatEGP(shippingFee, true);
+      document.getElementById('checkoutShippingFeeVal').textContent = formatEGP(shippingFee, true);
+      document.getElementById('shippingCarrierBadge').textContent = shippingCarrier || '';
 
       const thumbEl = document.getElementById('summaryThumbImg');
       if (state.bag.length > 0) {
@@ -2757,6 +2853,7 @@
       });
 
       document.getElementById('custGovernorate').addEventListener('change', syncAreaOptions);
+      document.getElementById('custArea').addEventListener('change', renderBagDrawer);
 
       document.getElementById('step1ContinueBtn').addEventListener('click', () => {
         const t = I18N[state.lang];
@@ -2960,7 +3057,7 @@
           };
         });
 
-        const { rawSubtotal, discount, finalTotal } = calculateBagTotals();
+        const { rawSubtotal, discount, shippingFee, shippingCarrier, finalTotal } = calculateBagTotals();
         const fullAddress = `${street}، ${district}، مبنى ${building}`;
         const nextOrderNumber = `ORD-${1001 + state.ordersCount}`;
 
@@ -2973,6 +3070,7 @@
         const customerEmailVal = rawCustomerEmail || 'Not provided';
         const notesVal = state.noteEnabled ? (document.getElementById('custNotes').value.trim() || 'None') : 'None';
         const discountFormatted = discount > 0 ? `-${formatEGP(discount, true)}` : formatEGP(0, true);
+        const shippingFormatted = formatEGP(shippingFee, true);
         const totalFormatted = formatEGP(finalTotal, true);
         const paymentMethodVal = document.getElementById('custPayment').value;
 
@@ -2997,6 +3095,8 @@
           rawSubtotal,
           promoCode: discount > 0 ? state.appliedPromoCode : '',
           discount,
+          shippingFee,
+          shippingCarrier,
           total: finalTotal,
           createdAt: Date.now()
         };
@@ -3024,6 +3124,8 @@
                 full_address: fullDeliveryAddress,
                 payment_method: paymentMethodVal,
                 items_summary: itemsSummaryText,
+                shipping_fee: shippingFormatted,
+                shipping_carrier: shippingCarrier || 'Standard',
                 discount: discountFormatted,
                 total: totalFormatted,
                 notes: notesVal,
@@ -3048,7 +3150,7 @@
                     price: Number(it.priceEGP * it.qty).toLocaleString('en-US'),
                   })),
                   cost: {
-                    shipping: '0',
+                    shipping: String(shippingFee),
                     tax: '0',
                     total: Number(finalTotal).toLocaleString('en-US'),
                   },
@@ -3066,6 +3168,8 @@
             customerEmail: rawCustomerEmail,
             fullDeliveryAddress,
             paymentMethod: paymentMethodVal,
+            shippingFee,
+            shippingCarrier,
             items,
             discount,
             total: finalTotal,
@@ -3158,6 +3262,22 @@
             applyLanguage();
           }
         }
+      );
+
+      onSnapshot(
+        shippingDocRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data() || {};
+            state.shippingConfig = {
+              defaultFee: Number(data.defaultFee ?? 60),
+              defaultCarrier: data.defaultCarrier || '',
+              zones: Array.isArray(data.zones) ? data.zones : []
+            };
+            renderBagDrawer();
+          }
+        },
+        () => {}
       );
 
       applyLanguage();
