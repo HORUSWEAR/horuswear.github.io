@@ -467,7 +467,7 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="bg-paper border border-hairline p-5">
             <span class="text-xs text-muted block">إجمالي المبيعات</span>
             <strong id="kpiRevenue" class="font-serif text-2xl text-obsidian mt-1 block tabular-nums">0 EGP</strong>
@@ -484,6 +484,11 @@
             <span class="text-xs text-muted block">متوسط قيمة الطلب</span>
             <strong id="kpiAov" class="font-serif text-2xl text-goldDark mt-1 block tabular-nums">0 EGP</strong>
           </div>
+          <div class="bg-paper border border-red-200 p-5">
+            <span class="text-xs text-red-800 block">معدل الإلغاء</span>
+            <strong id="kpiCancelRate" class="font-serif text-2xl text-red-700 mt-1 block tabular-nums">0%</strong>
+            <span id="kpiCancelCount" class="text-[11px] text-muted mt-0.5 block tabular-nums">0 من 0 طلب</span>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -499,6 +504,15 @@
               <canvas id="statusChartCanvas"></canvas>
             </div>
           </div>
+        </div>
+
+        <!-- Top Selling Products -->
+        <div class="bg-paper border border-hairline p-5 sm:p-6 space-y-4">
+          <div class="pb-3 border-b border-hairline flex items-center justify-between gap-2">
+            <h3 class="font-serif text-2xl text-obsidian">المنتجات الأكثر مبيعاً</h3>
+            <span class="text-[11px] uppercase tracking-wideLabel text-goldDark">الطلبات الفعالة</span>
+          </div>
+          <div id="topSellingList" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -1128,7 +1142,53 @@
       });
     }
 
+    function renderTopSelling(validOrders) {
+      const box = document.getElementById("topSellingList");
+      if (!box) return;
+
+      const salesMap = new Map();
+      validOrders.forEach((o) => {
+        (o.items || []).forEach((it) => {
+          const qty = Math.max(1, Number(it.qty || 1));
+          const key = it.productId || it.title || "item";
+          const prod = state.products.find((p) => p.id === it.productId);
+          const name = (prod?.title?.[state.lang]) || prod?.title?.en || it.title || key;
+          const unitPrice = it.priceEGP !== undefined ? Number(it.priceEGP) : Number(prod?.priceEGP || 0);
+          const cur = salesMap.get(key) || { name, qty: 0, revenue: 0 };
+          cur.qty += qty;
+          cur.revenue += unitPrice * qty;
+          salesMap.set(key, cur);
+        });
+      });
+
+      const ranked = Array.from(salesMap.values()).sort((a, b) => b.qty - a.qty || b.revenue - a.revenue).slice(0, 6);
+      if (!ranked.length) {
+        box.innerHTML = `<p class="text-xs text-muted">لا توجد مبيعات مسجلة بعد.</p>`;
+        return;
+      }
+
+      box.innerHTML = ranked.map((item, idx) => `
+        <div class="p-3 bg-offwhite border border-hairline flex items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-full bg-obsidian text-goldLight font-bold flex items-center justify-center text-[11px] shrink-0">${idx + 1}</span>
+            <span class="font-semibold text-obsidian truncate">${escapeHtml(item.name)}</span>
+          </div>
+          <div class="flex items-center gap-4 shrink-0 tabular-nums">
+            <span class="text-obsidian font-semibold">${item.qty} قطعة</span>
+            <span class="text-goldDark font-semibold">${formatEGP(item.revenue)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function renderReports() {
+      const totalOrdersCount = state.orders.length;
+      const cancelledCount = state.orders.filter((o) => (o.status || "Pending") === "Cancelled").length;
+      const cancelRate = totalOrdersCount ? ((cancelledCount / totalOrdersCount) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("kpiCancelRate").textContent = `${cancelRate}%`;
+      document.getElementById("kpiCancelCount").textContent = `${cancelledCount} من ${totalOrdersCount} طلب`;
+
       const valid = state.orders.filter((o) => !["Cancelled", "Returned"].includes(o.status || "Pending"));
       let revenue = 0;
       let cogs = 0;
@@ -1159,6 +1219,8 @@
       document.getElementById("kpiProfit").textContent = formatEGP(profit);
       document.getElementById("kpiOrders").textContent = String(count);
       document.getElementById("kpiAov").textContent = formatEGP(aov);
+
+      renderTopSelling(valid);
 
       if (typeof Chart === "undefined") return;
       const dates = Array.from(mapByDate.keys()).sort();
@@ -1346,6 +1408,7 @@
         document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
         document.getElementById("langToggleLabel").textContent = state.lang === "ar" ? "English" : "العربية";
         renderProducts();
+        renderReports();
       });
 
       document.getElementById("loginForm").addEventListener("submit", async (e) => {
