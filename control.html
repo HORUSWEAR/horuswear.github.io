@@ -184,7 +184,7 @@
     <span>HORUS WEAR ATELIER • CONTROL CENTER &amp; OPERATIONS</span>
   </div>
 
-  <!-- Sticky Editorial Header (Matches Storefront Header) -->
+  <!-- Sticky Editorial Header -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-3 shrink-0 group focus:outline-none">
@@ -226,7 +226,7 @@
 
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12">
 
-    <!-- LOGIN VIEW (Firebase Authentication) -->
+    <!-- LOGIN VIEW -->
     <section id="loginSection" class="max-w-md mx-auto bg-paper border border-gold/40 shadow-xl p-6 sm:p-8">
       <div class="flex flex-col items-center text-center pb-5 border-b border-hairline">
         <div class="w-16 h-16 rounded-full overflow-hidden bg-obsidian border-2 border-gold shadow-md mb-3">
@@ -272,9 +272,8 @@
       </form>
     </section>
 
-    <!-- DASHBOARD VIEW (After Authentication) -->
+    <!-- DASHBOARD VIEW -->
     <section id="dashboardSection" class="hidden space-y-8">
-      <!-- Editorial Header & Navigation Tabs -->
       <div class="bg-paper border border-hairline p-5 sm:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <span class="text-[11px] uppercase tracking-editorial text-goldDark font-semibold block">
@@ -358,46 +357,97 @@
 
       <!-- TAB 3: MARKETING & COUPONS -->
       <div id="panelMarketing" class="hidden space-y-6">
-        <form id="bannerForm" class="bg-paper border border-hairline p-6 space-y-4">
+        <form id="bannerForm" class="bg-paper border border-hairline p-6 space-y-6">
           <div class="pb-3 border-b border-hairline flex items-center justify-between">
-            <h2 class="font-serif text-2xl text-obsidian">إدارة البانر العلوي والهيرو</h2>
+            <h2 class="font-serif text-2xl text-obsidian">إدارة البانرات (العلوي، الرئيسي، والسفلي)</h2>
             <span class="text-[11px] uppercase tracking-wideLabel text-goldDark">storefrontSettings/main</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-muted mb-1">شريط الإعلانات العلوي (EN)</label>
-              <input id="mktAnnEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+          <!-- Top Bar & Hero Banner -->
+          <div class="space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wideLabel text-obsidian">١. الشريط العلوي والبانر الرئيسي (Top &amp; Hero)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-muted mb-1">شريط الإعلانات العلوي (EN)</label>
+                <input id="mktAnnEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">شريط الإعلانات العلوي (AR)</label>
+                <input id="mktAnnAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان البانر الرئيسي (EN)</label>
+                <input id="mktHeroTitleEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان البانر الرئيسي (AR)</label>
+                <input id="mktHeroTitleAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">وصف البانر الرئيسي (EN)</label>
+                <input id="mktHeroSubEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">وصف البانر الرئيسي (AR)</label>
+                <input id="mktHeroSubAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
             </div>
-            <div>
-              <label class="block text-xs text-muted mb-1">شريط الإعلانات العلوي (AR)</label>
-              <input id="mktAnnAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+          </div>
+
+          <!-- Bottom Banner Section -->
+          <div class="pt-5 border-t border-hairline space-y-4 bg-offwhite/60 p-4 border">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wideLabel text-goldDark">٢. البانر السفلي (Bottom Editorial Banner)</h3>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-obsidian cursor-pointer">
+                <input id="mktBottomEnabled" type="checkbox" checked class="w-4 h-4 accent-obsidian" />
+                <span>إظهار البانر السفلي</span>
+              </label>
             </div>
-            <div>
-              <label class="block text-xs text-muted mb-1">عنوان البانر الرئيسي (EN)</label>
-              <input id="mktHeroTitleEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-            </div>
-            <div>
-              <label class="block text-xs text-muted mb-1">عنوان البانر الرئيسي (AR)</label>
-              <input id="mktHeroTitleAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-            </div>
-            <div>
-              <label class="block text-xs text-muted mb-1">وصف البانر الرئيسي (EN)</label>
-              <input id="mktHeroSubEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-            </div>
-            <div>
-              <label class="block text-xs text-muted mb-1">وصف البانر الرئيسي (AR)</label>
-              <input id="mktHeroSubAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان صغير أعلى البانر السفلي (Kicker EN)</label>
+                <input id="mktBottomKickerEn" type="text" placeholder="THE HORUS STANDARD" class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان صغير أعلى البانر السفلي (Kicker AR)</label>
+                <input id="mktBottomKickerAr" type="text" placeholder="معيار حورس للجودة" class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان البانر السفلي (EN)</label>
+                <input id="mktBottomTitleEn" type="text" placeholder="Built for presence. Tailored for motion." class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان البانر السفلي (AR)</label>
+                <input id="mktBottomTitleAr" type="text" placeholder="مصممة للحضور. مفصلة للحركة." class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">وصف البانر السفلي (EN)</label>
+                <input id="mktBottomSubEn" type="text" placeholder="Every silhouette is cut from high-density cotton..." class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">وصف البانر السفلي (AR)</label>
+                <input id="mktBottomSubAr" type="text" placeholder="كل قطعة مقصوصة من أقمشة قطنية عالية الكثافة..." class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">نص زر البانر السفلي (CTA EN)</label>
+                <input id="mktBottomCtaEn" type="text" placeholder="Explore Full Archive" class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">نص زر البانر السفلي (CTA AR)</label>
+                <input id="mktBottomCtaAr" type="text" placeholder="استكشف المجموعة الكاملة" class="w-full px-3 py-2 text-xs border border-hairline bg-paper" />
+              </div>
             </div>
           </div>
 
           <div class="flex justify-end pt-2">
             <button type="submit" class="px-6 py-2.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 text-xs uppercase tracking-editorial font-semibold cursor-pointer">
-              حفظ إعدادات البانر
+              حفظ جميع إعدادات البانرات
             </button>
           </div>
         </form>
 
+        <!-- Coupons -->
         <div class="bg-paper border border-hairline p-6 space-y-4">
           <div class="pb-3 border-b border-hairline flex items-center justify-between">
             <h2 class="font-serif text-2xl text-obsidian">كوبونات الخصم (Coupons)</h2>
@@ -779,7 +829,16 @@
         heroTitleEn: "",
         heroTitleAr: "",
         heroSubtitleEn: "",
-        heroSubtitleAr: ""
+        heroSubtitleAr: "",
+        bottomBannerEnabled: true,
+        bottomKickerEn: "",
+        bottomKickerAr: "",
+        bottomTitleEn: "",
+        bottomTitleAr: "",
+        bottomSubtitleEn: "",
+        bottomSubtitleAr: "",
+        bottomCtaEn: "",
+        bottomCtaAr: ""
       },
       charts: {
         revenue: null,
@@ -1032,12 +1091,23 @@
     }
 
     function renderMarketing() {
-      document.getElementById("mktAnnEn").value = state.bannerSettings.announcementEn || "";
-      document.getElementById("mktAnnAr").value = state.bannerSettings.announcementAr || "";
-      document.getElementById("mktHeroTitleEn").value = state.bannerSettings.heroTitleEn || "";
-      document.getElementById("mktHeroTitleAr").value = state.bannerSettings.heroTitleAr || "";
-      document.getElementById("mktHeroSubEn").value = state.bannerSettings.heroSubtitleEn || "";
-      document.getElementById("mktHeroSubAr").value = state.bannerSettings.heroSubtitleAr || "";
+      const s = state.bannerSettings;
+      document.getElementById("mktAnnEn").value = s.announcementEn || "";
+      document.getElementById("mktAnnAr").value = s.announcementAr || "";
+      document.getElementById("mktHeroTitleEn").value = s.heroTitleEn || "";
+      document.getElementById("mktHeroTitleAr").value = s.heroTitleAr || "";
+      document.getElementById("mktHeroSubEn").value = s.heroSubtitleEn || "";
+      document.getElementById("mktHeroSubAr").value = s.heroSubtitleAr || "";
+
+      document.getElementById("mktBottomEnabled").checked = s.bottomBannerEnabled !== false;
+      document.getElementById("mktBottomKickerEn").value = s.bottomKickerEn || "";
+      document.getElementById("mktBottomKickerAr").value = s.bottomKickerAr || "";
+      document.getElementById("mktBottomTitleEn").value = s.bottomTitleEn || "";
+      document.getElementById("mktBottomTitleAr").value = s.bottomTitleAr || "";
+      document.getElementById("mktBottomSubEn").value = s.bottomSubtitleEn || "";
+      document.getElementById("mktBottomSubAr").value = s.bottomSubtitleAr || "";
+      document.getElementById("mktBottomCtaEn").value = s.bottomCtaEn || "";
+      document.getElementById("mktBottomCtaAr").value = s.bottomCtaAr || "";
 
       const cpnBox = document.getElementById("couponsContainer");
       if (!state.coupons.length) {
@@ -1356,10 +1426,19 @@
           heroTitleAr: document.getElementById("mktHeroTitleAr").value.trim(),
           heroSubtitleEn: document.getElementById("mktHeroSubEn").value.trim(),
           heroSubtitleAr: document.getElementById("mktHeroSubAr").value.trim(),
+          bottomBannerEnabled: document.getElementById("mktBottomEnabled").checked,
+          bottomKickerEn: document.getElementById("mktBottomKickerEn").value.trim(),
+          bottomKickerAr: document.getElementById("mktBottomKickerAr").value.trim(),
+          bottomTitleEn: document.getElementById("mktBottomTitleEn").value.trim(),
+          bottomTitleAr: document.getElementById("mktBottomTitleAr").value.trim(),
+          bottomSubtitleEn: document.getElementById("mktBottomSubEn").value.trim(),
+          bottomSubtitleAr: document.getElementById("mktBottomSubAr").value.trim(),
+          bottomCtaEn: document.getElementById("mktBottomCtaEn").value.trim(),
+          bottomCtaAr: document.getElementById("mktBottomCtaAr").value.trim(),
           updatedAt: Date.now()
         };
         await setDoc(settingsDocRef, payload, { merge: true }).catch(() => {});
-        showToast("تم حفظ إعدادات البانر");
+        showToast("تم حفظ إعدادات البانرات");
       });
 
       document.getElementById("couponForm").addEventListener("submit", async (e) => {
