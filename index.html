@@ -440,20 +440,11 @@
         </button>
 
         <button
-          id="addProductBtn"
+          id="openControlCenterBtn"
           type="button"
-          class="hidden px-3 py-1.5 rounded-full bg-gold text-obsidian hover:bg-goldLight text-[11px] font-semibold tracking-wideLabel uppercase transition-all cursor-pointer"
+          class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-obsidian text-goldLight hover:bg-charcoal border border-gold/60 text-[11px] font-semibold tracking-wideLabel uppercase transition-all cursor-pointer"
         >
-          <span id="addProductBtnLabel">+ Add</span>
-        </button>
-
-        <button
-          id="openOrdersBtn"
-          type="button"
-          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full border border-obsidian text-[11px] font-medium tracking-wideLabel uppercase text-obsidian hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
-        >
-          <span id="ordersBtnLabel">Orders</span>
-          <span id="ordersCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-obsidian text-goldLight text-[10px] font-semibold">0</span>
+          <span id="controlCenterBtnLabel">Control Center</span>
         </button>
 
         <button
@@ -733,12 +724,10 @@
           />
           <span id="qvTag" class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial"></span>
 
-          <!-- Angle Badge (e.g. Front 1/3) -->
           <span id="qvAngleBadge" class="absolute bottom-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/85 text-offwhite text-[10px] tracking-wideLabel">
             Front • 1/1
           </span>
 
-          <!-- Prev / Next Angle Buttons -->
           <button
             id="qvPrevAngleBtn"
             type="button"
@@ -757,16 +746,18 @@
           </button>
         </div>
 
-        <!-- Angle Thumbnails Row -->
         <div id="qvThumbnailsRow" class="p-2.5 bg-paper border-t border-hairline flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
       </div>
 
-      <!-- Right Column: Details, Color Switcher & Sizes -->
+      <!-- Right Column: Details, Stock Info, Color Switcher & Sizes -->
       <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <p id="qvCategory" class="text-[11px] uppercase tracking-editorial text-goldDark font-medium"></p>
           <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl text-obsidian mt-1"></h3>
-          <p id="qvPrice" class="text-base font-medium text-obsidian mt-2 tabular-nums"></p>
+          <div class="flex items-center justify-between gap-2 mt-2">
+            <p id="qvPrice" class="text-base font-medium text-obsidian tabular-nums"></p>
+            <span id="qvStockBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-offwhite border border-hairline text-obsidian tabular-nums"></span>
+          </div>
 
           <p id="qvDescription" class="text-xs sm:text-sm text-muted mt-4 leading-relaxed"></p>
 
@@ -1083,7 +1074,94 @@
     </div>
   </aside>
 
-  <!-- ADMIN PRODUCT STUDIO MODAL (MULTI-ANGLE IMAGES PER COLOR) -->
+  <!-- HORUS WEAR CONTROL CENTER MODAL (PRODUCTS + INVENTORY + ORDERS) -->
+  <div
+    id="controlCenterModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/80 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl flex flex-col">
+      <!-- Top Bar -->
+      <div class="px-6 py-4 bg-obsidian text-offwhite border-b border-gold/30 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+        <div>
+          <span class="text-[10px] uppercase tracking-editorial text-goldLight block">HORUS WEAR • COMMAND</span>
+          <h3 id="ccModalTitle" class="font-serif text-2xl text-paper">Store Control Center</h3>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="ccTabProductsBtn"
+            type="button"
+            class="px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer"
+          >
+            Products &amp; Stock
+          </button>
+          <button
+            id="ccTabOrdersBtn"
+            type="button"
+            class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
+          >
+            Orders (<span id="ccOrdersCount">0</span>)
+          </button>
+          <button
+            id="closeControlCenterBtn"
+            type="button"
+            class="w-9 h-9 rounded-full border border-gold/40 text-goldLight hover:bg-gold hover:text-obsidian flex items-center justify-center cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PRODUCTS & INVENTORY -->
+      <div id="ccProductsTab" class="p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="px-3 py-1.5 rounded bg-offwhite border border-hairline">
+              Total Products: <strong id="ccTotalProductsCount">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded bg-offwhite border border-hairline">
+              Total Units in Stock: <strong id="ccTotalStockCount">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded bg-amber-50 border border-amber-300 text-amber-900">
+              Low Stock (≤5): <strong id="ccLowStockCount">0</strong>
+            </span>
+          </div>
+
+          <button
+            id="ccNewProductBtn"
+            type="button"
+            class="px-4 py-2 bg-obsidian text-goldLight hover:bg-charcoal text-xs uppercase tracking-editorial font-semibold rounded cursor-pointer"
+          >
+            + Add New Product
+          </button>
+        </div>
+
+        <div id="ccProductsList" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: ORDERS MANAGEMENT -->
+      <div id="ccOrdersTab" class="hidden p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button data-order-filter="all" class="order-filter-btn px-3 py-1.5 rounded bg-obsidian text-goldLight font-medium cursor-pointer">All</button>
+            <button data-order-filter="Pending" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Pending</button>
+            <button data-order-filter="Confirmed" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Confirmed</button>
+            <button data-order-filter="Shipped" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Shipped</button>
+            <button data-order-filter="Delivered" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Delivered</button>
+            <button data-order-filter="Cancelled" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Cancelled</button>
+            <button data-order-filter="Returned" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Returned</button>
+          </div>
+          <span class="text-[11px] text-muted">Thermal Label Ready • 80mm × 60mm</span>
+        </div>
+
+        <div id="ordersListContainer" class="space-y-5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PRODUCT STUDIO MODAL (MULTI-ANGLE IMAGES + STOCK + COST) -->
   <div
     id="productEditorModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
@@ -1116,8 +1194,18 @@
         </div>
 
         <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Price (EGP)</label>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Selling Price (EGP)</label>
           <input id="editPriceEGP" type="number" min="1" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Unit Cost / COGS (EGP)</label>
+          <input id="editCostEGP" type="number" min="0" value="0" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Stock Quantity (Units)</label>
+          <input id="editStockQty" type="number" min="0" value="25" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
         </div>
 
         <div>
@@ -1184,25 +1272,6 @@
     </div>
   </div>
 
-  <!-- ADMIN ORDERS & SHIPPING WAYBILLS MODAL -->
-  <div
-    id="ordersModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-8">
-      <div class="flex items-center justify-between pb-4 border-b border-hairline">
-        <div>
-          <h3 id="ordersModalTitle" class="font-serif text-2xl text-obsidian">Orders &amp; Shipping Waybills</h3>
-          <p class="text-[11px] text-muted mt-0.5">Thermal Label Ready • 80mm × 60mm</p>
-        </div>
-        <button id="closeOrdersBtn" type="button" class="w-8 h-8 rounded-full border border-hairline text-obsidian hover:bg-obsidian hover:text-goldLight flex items-center justify-center cursor-pointer">✕</button>
-      </div>
-      <div id="ordersListContainer" class="mt-4 space-y-5"></div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div
     id="toastNotification"
@@ -1219,6 +1288,7 @@
       collection,
       doc,
       setDoc,
+      updateDoc,
       deleteDoc,
       addDoc,
       onSnapshot,
@@ -1227,6 +1297,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const ADMIN_PIN = "2026";
+    const ORDER_STATUSES = ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Returned"];
 
     const GOVERNORATES_AREAS = {
       "Alexandria": ["Sidi Beshr", "Smouha", "Stanley", "Sporting", "Gleem", "Miami", "Mandara", "Louran", "Kafr Abdo", "Mahatet El Raml"],
@@ -1657,14 +1728,14 @@
         removeBtn: 'Remove',
         adminLogin: 'Admin',
         adminLogout: 'Logout',
-        addProduct: '+ Add',
-        ordersLabel: 'Orders',
+        controlCenterBtn: 'Control Center',
         editProduct: 'Edit Product (Admin)',
         invalidPromo: 'Invalid promo code',
         minSubtotalPromo: 'Requires minimum subtotal of 2,000 EGP',
         bagRequiredMsg: 'Please add at least one item to your bag first.',
         phoneRequiredMsg: 'Please enter a valid phone number.',
         deliveryRequiredMsg: 'Please complete all required delivery fields.',
+        outOfStockMsg: 'This item is currently out of stock.',
       },
       ar: {
         langToggle: 'English',
@@ -1752,14 +1823,14 @@
         removeBtn: 'حذف',
         adminLogin: 'الإدارة',
         adminLogout: 'خروج',
-        addProduct: '+ إضافة',
-        ordersLabel: 'الطلبات',
+        controlCenterBtn: 'مركز التحكم',
         editProduct: 'تعديل المنتج (إدارة)',
         invalidPromo: 'كود الخصم غير صحيح',
         minSubtotalPromo: 'الحد الأدنى للطلب ٢٠٠٠ ج.م',
         bagRequiredMsg: 'يرجى إضافة منتج واحد على الأقل إلى الحقيبة أولاً.',
         phoneRequiredMsg: 'يرجى إدخال رقم هاتف صحيح.',
         deliveryRequiredMsg: 'يرجى استكمال بيانات التوصيل المطلوبة.',
+        outOfStockMsg: 'هذا المنتج غير متوفر في المخزون حالياً.',
       },
     };
 
@@ -1768,6 +1839,8 @@
         id: 'horus-heavy-tee',
         categories: ['essentials', 'menswear', 'new'],
         priceEGP: 1850,
+        costEGP: 850,
+        stock: 30,
         tag: { en: 'Multi-Angle', ar: 'متعدد الزوايا' },
         title: { en: 'Horus Emblem Heavyweight Tee', ar: 'تيشيرت شعار حورس قطن ثقيل' },
         categoryLabel: { en: 'Essentials • Jersey', ar: 'أساسيات • جيرسي' },
@@ -1809,6 +1882,8 @@
         id: 'solar-peak-coat',
         categories: ['new', 'menswear', 'editorial'],
         priceEGP: 6850,
+        costEGP: 3600,
+        stock: 14,
         tag: { en: 'New Drop', ar: 'إصدار جديد' },
         title: { en: 'Solar Peak Structured Overcoat', ar: 'معطف سولار بيك المهيكل' },
         categoryLabel: { en: 'Menswear • Outerwear', ar: 'رجالي • معاطف' },
@@ -1847,6 +1922,8 @@
         id: 'gilded-column-blazer',
         categories: ['new', 'menswear', 'editorial'],
         priceEGP: 5900,
+        costEGP: 3100,
+        stock: 18,
         tag: { en: 'Editorial', ar: 'إديتوريال' },
         title: { en: 'Gilded Column Tailored Blazer', ar: 'بليزر كولومن مفصل بلمسة ذهبية' },
         categoryLabel: { en: 'Menswear • Tailoring', ar: 'رجالي • تفصيل راقٍ' },
@@ -1870,6 +1947,8 @@
         id: 'nile-pleated-trouser',
         categories: ['essentials', 'menswear'],
         priceEGP: 3450,
+        costEGP: 1650,
+        stock: 22,
         tag: { en: 'Core Cut', ar: 'قصة أساسية' },
         title: { en: 'Nile Double-Pleat Wide Trouser', ar: 'بنطلون نايل واسع بثنيات مزدوجة' },
         categoryLabel: { en: 'Menswear • Trousers', ar: 'رجالي • بناطيل' },
@@ -1893,6 +1972,8 @@
         id: 'cartouche-field-jacket',
         categories: ['menswear', 'editorial', 'new'],
         priceEGP: 5200,
+        costEGP: 2750,
+        stock: 12,
         tag: { en: 'Limited', ar: 'إصدار محدود' },
         title: { en: 'Cartouche Structured Field Jacket', ar: 'جاكيت كارتوش منظم بإصدار محدود' },
         categoryLabel: { en: 'Menswear • Outerwear', ar: 'رجالي • معاطف خفيفة' },
@@ -1916,6 +1997,8 @@
         id: 'sanctuary-overshirt',
         categories: ['essentials', 'menswear'],
         priceEGP: 3800,
+        costEGP: 1900,
+        stock: 20,
         tag: { en: 'Essential', ar: 'أساسي' },
         title: { en: 'Sanctuary Twill Utility Overshirt', ar: 'قميص خارجي سانكتشواري تويل' },
         categoryLabel: { en: 'Essentials • Outerwear', ar: 'أساسيات • معاطف خفيفة' },
@@ -1939,6 +2022,8 @@
         id: 'scarab-sculpt-top',
         categories: ['womenswear', 'essentials'],
         priceEGP: 2450,
+        costEGP: 1150,
+        stock: 16,
         tag: { en: 'Womenswear', ar: 'نسائي' },
         title: { en: 'Asymmetric Sculpted Bodysuit Top', ar: 'توب منحوت غير متماثل' },
         categoryLabel: { en: 'Womenswear • Tops', ar: 'نسائي • بلوزات' },
@@ -1962,6 +2047,8 @@
         id: 'monolith-leather-tote',
         categories: ['editorial', 'essentials', 'menswear', 'womenswear'],
         priceEGP: 4650,
+        costEGP: 2400,
+        stock: 10,
         tag: { en: 'Signature', ar: 'توقيع الدار' },
         title: { en: 'Monolith Structured Leather Tote', ar: 'حقيبة مونوليث جلدية منظمة' },
         categoryLabel: { en: 'Editorial • Accessories', ar: 'إديتوريال • إكسسوارات' },
@@ -1989,6 +2076,7 @@
       isAdmin: sessionStorage.getItem('horus_admin_2026') === '1',
       products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
       orders: [],
+      orderFilter: 'all',
       bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
       appliedPromoCode: sessionStorage.getItem('horus_promo_code') || '',
       checkoutStep: 1,
@@ -2012,6 +2100,11 @@
       } catch (_) {}
     }
 
+    function getProductStock(product) {
+      if (!product || product.stock === undefined || product.stock === null) return 20;
+      return Math.max(0, Number(product.stock));
+    }
+
     function formatEGP(amount, withDecimals = false) {
       const val = Number(amount || 0);
       const formattedNumber = withDecimals
@@ -2030,7 +2123,7 @@
 
     function formatOrderDate(ts) {
       const d = ts ? new Date(ts) : new Date();
-      if (Number.isNaN(d.getTime())) return '2026-12-11';
+      if (Number.isNaN(d.getTime())) return '2026-12-13';
       const yyyy = d.getFullYear();
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const dd = String(d.getDate()).padStart(2, '0');
@@ -2038,7 +2131,7 @@
     }
 
     function buildWaybillTableHTML(ord, fallbackIndex) {
-      const trackingCode = escapeHtml(ord.orderNumber || `ORD-${1001 + fallbackIndex}`);
+      const trackingCode = escapeHtml(ord.trackingNumber || ord.orderNumber || `ORD-${1001 + fallbackIndex}`);
       const dateStr = escapeHtml(formatOrderDate(ord.createdAt));
       const custName = escapeHtml(ord.customerName || 'عميل');
       const rawPhone = String(ord.customerPhone || '').replace(/^\+20\s*/, '').trim();
@@ -2110,13 +2203,72 @@
       `;
     }
 
-    window.printThermalWaybill = function(orderIndex) {
-      const ord = state.orders[orderIndex];
+    window.printThermalWaybill = function(orderDocId) {
+      const idx = state.orders.findIndex((o) => o.id === orderDocId);
+      const ord = idx >= 0 ? state.orders[idx] : null;
       if (!ord) return;
-      const fallbackIdx = Math.max(0, state.orders.length - 1 - orderIndex);
+      const fallbackIdx = Math.max(0, state.orders.length - 1 - idx);
       const printArea = document.getElementById('thermalPrintArea');
       printArea.innerHTML = buildWaybillTableHTML(ord, fallbackIdx);
       window.print();
+    };
+
+    window.updateOrderStatus = async function(orderDocId, newStatus) {
+      if (!state.isAdmin || !orderDocId) return;
+      const ord = state.orders.find((o) => o.id === orderDocId);
+      if (!ord) return;
+
+      const prevStatus = ord.status || 'Pending';
+      const wasRestocked = Boolean(ord.stockRestored);
+      let nextStockRestored = wasRestocked;
+
+      if ((newStatus === 'Cancelled' || newStatus === 'Returned') && !wasRestocked) {
+        for (const item of (ord.items || [])) {
+          const prod = state.products.find((p) => p.id === item.productId);
+          if (prod) {
+            const restoredStock = getProductStock(prod) + Number(item.qty || 0);
+            await updateDoc(doc(db, 'products', prod.id), { stock: restoredStock, updatedAt: Date.now() }).catch(() => {});
+          }
+        }
+        nextStockRestored = true;
+      } else if (prevStatus !== 'Cancelled' && prevStatus !== 'Returned' && (newStatus === 'Cancelled' || newStatus === 'Returned')) {
+        nextStockRestored = true;
+      }
+
+      await updateDoc(doc(db, 'orders', orderDocId), {
+        status: newStatus,
+        stockRestored: nextStockRestored,
+        updatedAt: Date.now()
+      }).catch(() => {});
+      showToast(state.lang === 'ar' ? `تم تحديث حالة الطلب إلى ${newStatus}` : `Order status: ${newStatus}`);
+    };
+
+    window.saveOrderTracking = async function(orderDocId) {
+      if (!state.isAdmin || !orderDocId) return;
+      const input = document.getElementById(`tracking-input-${orderDocId}`);
+      if (!input) return;
+      const trackingNumber = input.value.trim();
+      await updateDoc(doc(db, 'orders', orderDocId), {
+        trackingNumber,
+        updatedAt: Date.now()
+      }).catch(() => {});
+      showToast(state.lang === 'ar' ? 'تم حفظ رقم الشحنة' : 'Tracking number saved');
+    };
+
+    window.adjustProductStock = async function(productId, delta) {
+      if (!state.isAdmin || !productId) return;
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      const nextStock = Math.max(0, getProductStock(prod) + Number(delta));
+      await updateDoc(doc(db, 'products', productId), {
+        stock: nextStock,
+        updatedAt: Date.now()
+      }).catch(() => {});
+      showToast(state.lang === 'ar' ? `المخزون الآن: ${nextStock}` : `Stock updated: ${nextStock}`);
+    };
+
+    window.editProductFromControlCenter = function(productId) {
+      openProductEditor(productId);
     };
 
     function calculateBagTotals() {
@@ -2261,12 +2413,11 @@
     function updateAdminButtons() {
       const t = I18N[state.lang];
       document.getElementById('adminBtnLabel').textContent = state.isAdmin ? t.adminLogout : t.adminLogin;
-      document.getElementById('addProductBtn').classList.toggle('hidden', !state.isAdmin);
-      document.getElementById('addProductBtnLabel').textContent = t.addProduct;
-      document.getElementById('openOrdersBtn').classList.toggle('hidden', !state.isAdmin);
-      document.getElementById('openOrdersBtn').classList.toggle('flex', state.isAdmin);
-      document.getElementById('ordersBtnLabel').textContent = t.ordersLabel;
-      document.getElementById('ordersCountBadge').textContent = String(state.orders.length);
+      const ccBtn = document.getElementById('openControlCenterBtn');
+      ccBtn.classList.toggle('hidden', !state.isAdmin);
+      ccBtn.classList.toggle('flex', state.isAdmin);
+      document.getElementById('controlCenterBtnLabel').textContent = t.controlCenterBtn;
+      document.getElementById('ccOrdersCount').textContent = String(state.orders.length);
 
       const editQvBtn = document.getElementById('qvEditProductBtn');
       editQvBtn.classList.toggle('hidden', !state.isAdmin);
@@ -2366,6 +2517,7 @@
       updateAdminButtons();
       renderCatalog();
       renderBagDrawer();
+      renderControlCenterProducts();
       renderOrders();
       if (state.quickViewProductId) {
         renderQuickView(state.quickViewProductId);
@@ -2429,6 +2581,7 @@
         const primaryGallery = getColorGallery(colors[0], product.image || fallbackImg);
         const coverImg = primaryGallery[0]?.url || fallbackImg;
         const secondAngleImg = primaryGallery[1]?.url || '';
+        const stockCount = getProductStock(product);
 
         const totalAnglesCount = colors.reduce((acc, c) => acc + getColorGallery(c, product.image || fallbackImg).length, 0);
 
@@ -2441,7 +2594,9 @@
           )
           .join('');
 
-        const tagText = (product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS';
+        const tagText = stockCount <= 0
+          ? (state.lang === 'ar' ? 'نفد المخزون' : 'Sold Out')
+          : ((product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS');
         const catText = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
         const titleText = product.title[state.lang] || product.title.en;
 
@@ -2461,7 +2616,7 @@
                 class="editorial-img editorial-img-hover absolute inset-0 w-full h-full object-cover object-center opacity-0 pointer-events-none"
               />
             ` : ''}
-            <span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial">
+            <span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 ${stockCount <= 0 ? 'bg-red-900 text-paper' : 'bg-obsidian/90 text-goldLight'} text-[10px] uppercase tracking-editorial">
               ${tagText}
             </span>
             ${totalAnglesCount > 1 ? `
@@ -2536,6 +2691,7 @@
       const activeColor = colors[state.qvSelectedColorIndex] || colors[0];
       const fallbackImg = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
       const gallery = getColorGallery(activeColor, product.image || fallbackImg);
+      const stockCount = getProductStock(product);
 
       if (state.qvSelectedImageIndex >= gallery.length || state.qvSelectedImageIndex < 0) {
         state.qvSelectedImageIndex = 0;
@@ -2555,6 +2711,18 @@
 
       const angleBadge = document.getElementById('qvAngleBadge');
       angleBadge.textContent = `${angleName ? angleName + ' • ' : ''}${state.qvSelectedImageIndex + 1}/${gallery.length}`;
+
+      const stockBadge = document.getElementById('qvStockBadge');
+      if (stockCount <= 0) {
+        stockBadge.textContent = state.lang === 'ar' ? 'نفد المخزون' : 'Out of stock';
+        stockBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded bg-red-50 border border-red-300 text-red-800';
+      } else if (stockCount <= 5) {
+        stockBadge.textContent = state.lang === 'ar' ? `متبقي ${stockCount} فقط` : `Only ${stockCount} left`;
+        stockBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-900 tabular-nums';
+      } else {
+        stockBadge.textContent = state.lang === 'ar' ? `متوفر (${stockCount})` : `In stock (${stockCount})`;
+        stockBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded bg-offwhite border border-hairline text-obsidian tabular-nums';
+      }
 
       const prevBtn = document.getElementById('qvPrevAngleBtn');
       const nextBtn = document.getElementById('qvNextAngleBtn');
@@ -2652,7 +2820,12 @@
         sizeContainer.appendChild(btn);
       });
 
-      document.getElementById('qvAddToBagBtn').textContent = t.addToBagBtn;
+      const addBtn = document.getElementById('qvAddToBagBtn');
+      addBtn.textContent = stockCount <= 0 ? (state.lang === 'ar' ? 'نفد المخزون' : 'Out of Stock') : t.addToBagBtn;
+      addBtn.disabled = stockCount <= 0;
+      addBtn.classList.toggle('opacity-50', stockCount <= 0);
+      addBtn.classList.toggle('cursor-not-allowed', stockCount <= 0);
+
       const editBtn = document.getElementById('qvEditProductBtn');
       editBtn.classList.toggle('hidden', !state.isAdmin);
       editBtn.textContent = t.editProduct;
@@ -2707,9 +2880,18 @@
     }
 
     function addToBag(productId, colorIndex, size) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      const stockCount = getProductStock(prod);
       const existing = state.bag.find(
         (item) => item.productId === productId && item.colorIndex === colorIndex && item.size === size
       );
+      const currentQty = existing ? existing.qty : 0;
+      if (stockCount <= 0 || currentQty + 1 > stockCount) {
+        showToast(I18N[state.lang].outOfStockMsg);
+        return;
+      }
+
       if (existing) {
         existing.qty += 1;
       } else {
@@ -2723,6 +2905,12 @@
     function updateBagQty(index, delta) {
       const item = state.bag[index];
       if (!item) return;
+      const prod = state.products.find((p) => p.id === item.productId);
+      const maxStock = prod ? getProductStock(prod) : 99;
+      if (delta > 0 && item.qty + delta > maxStock) {
+        showToast(I18N[state.lang].outOfStockMsg);
+        return;
+      }
       item.qty += delta;
       if (item.qty <= 0) {
         state.bag.splice(index, 1);
@@ -2937,11 +3125,13 @@
       if (productId) {
         const p = state.products.find((item) => item.id === productId);
         if (!p) return;
-        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'تعديل المنتج وزوايا الصور' : 'Edit Product & Angle Views';
+        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'تعديل المنتج والمخزون والصور' : 'Edit Product, Stock & Angles';
         document.getElementById('editProdId').value = p.id;
         document.getElementById('editTitleEn').value = p.title.en || '';
         document.getElementById('editTitleAr').value = p.title.ar || '';
         document.getElementById('editPriceEGP').value = p.priceEGP || 0;
+        document.getElementById('editCostEGP').value = p.costEGP || 0;
+        document.getElementById('editStockQty').value = getProductStock(p);
         document.getElementById('editSizes').value = (p.sizes || ['M']).join(', ');
         document.getElementById('editDescEn').value = p.description.en || '';
         document.getElementById('editDescAr').value = p.description.ar || '';
@@ -2960,6 +3150,8 @@
       } else {
         document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'إضافة منتج جديد' : 'Add Product';
         document.getElementById('editProdId').value = '';
+        document.getElementById('editCostEGP').value = 0;
+        document.getElementById('editStockQty').value = 25;
         document.getElementById('deleteProductBtn').classList.add('hidden');
         addVariantRow('Obsidian Black', 'أسود أوبسيديان', '#0B0B0C', [
           { url: '', label: { en: 'Front', ar: 'أمام' } },
@@ -2982,32 +3174,147 @@
       modal.classList.remove('flex');
     }
 
+    function renderControlCenterProducts() {
+      const listEl = document.getElementById('ccProductsList');
+      if (!listEl) return;
+
+      const totalStock = state.products.reduce((sum, p) => sum + getProductStock(p), 0);
+      const lowStockCount = state.products.filter((p) => getProductStock(p) <= 5).length;
+
+      document.getElementById('ccTotalProductsCount').textContent = String(state.products.length);
+      document.getElementById('ccTotalStockCount').textContent = String(totalStock);
+      document.getElementById('ccLowStockCount').textContent = String(lowStockCount);
+
+      listEl.innerHTML = state.products.map((p) => {
+        const stock = getProductStock(p);
+        const title = p.title?.[state.lang] || p.title?.en || p.id;
+        const fallbackImg = createFallbackEditorialDataUrl(p.title?.en || 'HORUS', '#151518', '#C8A24A');
+        const thumb = getColorGallery(p.colors?.[0], p.image || fallbackImg)[0]?.url || fallbackImg;
+        const stockStatusClass = stock <= 0
+          ? 'bg-red-100 text-red-900 border-red-300'
+          : (stock <= 5 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-paper text-obsidian border-hairline');
+
+        return `
+          <div class="p-3.5 bg-offwhite border border-hairline rounded flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-[200px]">
+              <img src="${thumb}" alt="${escapeHtml(title)}" class="w-12 h-14 object-cover border border-hairline shrink-0" />
+              <div>
+                <p class="font-serif text-base text-obsidian leading-tight">${escapeHtml(title)}</p>
+                <p class="text-[11px] text-muted mt-0.5 tabular-nums">
+                  ${formatEGP(p.priceEGP)} • ${(p.sizes || ['M']).join(', ')}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded border text-xs font-semibold tabular-nums ${stockStatusClass}">
+                Stock: ${stock}
+              </span>
+              <button
+                type="button"
+                onclick="window.adjustProductStock('${p.id}', -1)"
+                class="w-7 h-7 rounded border border-hairline bg-paper hover:bg-obsidian hover:text-goldLight text-xs font-bold cursor-pointer"
+              >−</button>
+              <button
+                type="button"
+                onclick="window.adjustProductStock('${p.id}', 1)"
+                class="w-7 h-7 rounded border border-hairline bg-paper hover:bg-obsidian hover:text-goldLight text-xs font-bold cursor-pointer"
+              >+</button>
+              <button
+                type="button"
+                onclick="window.editProductFromControlCenter('${p.id}')"
+                class="px-3 py-1.5 rounded bg-obsidian text-goldLight hover:bg-charcoal text-[11px] font-medium cursor-pointer"
+              >
+                ${state.lang === 'ar' ? 'تعديل' : 'Edit'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderOrders() {
-      document.getElementById('ordersCountBadge').textContent = String(state.orders.length);
+      document.getElementById('ccOrdersCount').textContent = String(state.orders.length);
       const container = document.getElementById('ordersListContainer');
-      if (!state.orders.length) {
-        container.innerHTML = `<p class="text-xs text-muted">${state.lang === 'ar' ? 'لا توجد طلبات مسجلة حتى الآن.' : 'No orders recorded yet.'}</p>`;
+      if (!container) return;
+
+      const filteredOrders = state.orderFilter === 'all'
+        ? state.orders
+        : state.orders.filter((o) => (o.status || 'Pending') === state.orderFilter);
+
+      if (!filteredOrders.length) {
+        container.innerHTML = `<p class="text-xs text-muted">${state.lang === 'ar' ? 'لا توجد طلبات مطابقة للفلتر الحالي.' : 'No orders match the selected filter.'}</p>`;
         return;
       }
 
-      container.innerHTML = state.orders.map((ord, idx) => {
-        const fallbackIdx = Math.max(0, state.orders.length - 1 - idx);
+      container.innerHTML = filteredOrders.map((ord) => {
+        const originalIdx = state.orders.findIndex((o) => o.id === ord.id);
+        const fallbackIdx = Math.max(0, state.orders.length - 1 - originalIdx);
         const orderNum = escapeHtml(ord.orderNumber || `ORD-${1001 + fallbackIdx}`);
+        const currentStatus = ord.status || 'Pending';
+
+        const statusOptionsHtml = ORDER_STATUSES.map(
+          (st) => `<option value="${st}" ${currentStatus === st ? 'selected' : ''}>${st}</option>`
+        ).join('');
+
         return `
-          <div class="p-3.5 bg-offwhite border border-hairline rounded space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-xs font-semibold text-obsidian">${orderNum} • ${escapeHtml(ord.customerName || '')}</span>
+          <div class="p-4 bg-offwhite border border-hairline rounded space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-hairline/70">
+              <div>
+                <span class="text-xs font-bold text-obsidian">${orderNum}</span>
+                <span class="text-xs text-ink ms-2">${escapeHtml(ord.customerName || '')}</span>
+                <span class="text-[11px] text-muted ms-2" dir="ltr">${escapeHtml(ord.customerPhone || '')}</span>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <select
+                  onchange="window.updateOrderStatus('${ord.id}', this.value)"
+                  class="px-2.5 py-1.5 text-xs border border-hairline rounded bg-paper text-obsidian font-medium cursor-pointer"
+                >
+                  ${statusOptionsHtml}
+                </select>
+                <button
+                  type="button"
+                  onclick="window.updateOrderStatus('${ord.id}', 'Confirmed')"
+                  class="px-2.5 py-1.5 rounded bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-medium cursor-pointer"
+                >
+                  ${state.lang === 'ar' ? 'قبول' : 'Accept'}
+                </button>
+                <button
+                  type="button"
+                  onclick="window.updateOrderStatus('${ord.id}', 'Cancelled')"
+                  class="px-2.5 py-1.5 rounded bg-red-800 hover:bg-red-900 text-white text-[11px] font-medium cursor-pointer"
+                >
+                  ${state.lang === 'ar' ? 'رفض' : 'Reject'}
+                </button>
+                <button
+                  type="button"
+                  onclick="window.printThermalWaybill('${ord.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 rounded text-xs font-medium cursor-pointer"
+                >
+                  <span>${state.lang === 'ar' ? 'طباعة بوليصة (80×60)' : 'Print Waybill'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-[11px] font-medium text-ink">${state.lang === 'ar' ? 'رقم الشحنة / التتبع:' : 'Tracking #:'}</label>
+              <input
+                id="tracking-input-${ord.id}"
+                type="text"
+                value="${escapeHtml(ord.trackingNumber || '')}"
+                placeholder="${state.lang === 'ar' ? 'أدخل رقم البوليصة أو الشحنة...' : 'Enter carrier tracking code...'}"
+                class="px-2.5 py-1 text-xs border border-hairline rounded bg-paper text-ink flex-1 min-w-[180px]"
+              />
               <button
                 type="button"
-                onclick="window.printThermalWaybill(${idx})"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 rounded text-xs font-medium cursor-pointer"
+                onclick="window.saveOrderTracking('${ord.id}')"
+                class="px-3 py-1 rounded bg-obsidian text-goldLight text-[11px] font-medium cursor-pointer"
               >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
-                </svg>
-                <span>طباعة بوليصة (80×60 مم)</span>
+                ${state.lang === 'ar' ? 'حفظ الرقم' : 'Save'}
               </button>
             </div>
+
             ${buildWaybillTableHTML(ord, fallbackIdx)}
           </div>
         `;
@@ -3255,15 +3562,26 @@
           return;
         }
 
+        for (const item of state.bag) {
+          const prod = state.products.find((p) => p.id === item.productId);
+          const avail = prod ? getProductStock(prod) : 0;
+          if (!prod || avail < item.qty) {
+            showToast(t.outOfStockMsg);
+            return;
+          }
+        }
+
         const items = state.bag.map((item) => {
           const prod = state.products.find((p) => p.id === item.productId);
           const col = prod?.colors?.[item.colorIndex] || prod?.colors?.[0];
           return {
+            productId: item.productId,
             title: prod?.title?.ar || prod?.title?.en || item.productId,
             color: col?.name?.ar || col?.name?.en || 'Obsidian',
             size: item.size,
             qty: item.qty,
-            priceEGP: Number(prod?.priceEGP || 0)
+            priceEGP: Number(prod?.priceEGP || 0),
+            costEGP: Number(prod?.costEGP || 0)
           };
         });
 
@@ -3273,6 +3591,9 @@
 
         const orderDoc = {
           orderNumber: nextOrderNumber,
+          trackingNumber: '',
+          status: 'Pending',
+          stockRestored: false,
           customerPhone: `+20 ${phone}`,
           customerName: name,
           customerEmail: document.getElementById('custEmail').value.trim(),
@@ -3295,6 +3616,15 @@
 
         try {
           await addDoc(ordersColRef, orderDoc);
+
+          for (const item of state.bag) {
+            const prod = state.products.find((p) => p.id === item.productId);
+            if (prod) {
+              const nextStock = Math.max(0, getProductStock(prod) - item.qty);
+              await updateDoc(doc(db, 'products', prod.id), { stock: nextStock, updatedAt: Date.now() }).catch(() => {});
+            }
+          }
+
           state.bag = [];
           state.appliedPromoCode = '';
           state.checkoutStep = 1;
@@ -3347,7 +3677,53 @@
         }
       });
 
-      document.getElementById('addProductBtn').addEventListener('click', () => openProductEditor(null));
+      const ccModal = document.getElementById('controlCenterModal');
+      const switchCcTab = (tabName) => {
+        const isProd = tabName === 'products';
+        document.getElementById('ccProductsTab').classList.toggle('hidden', !isProd);
+        document.getElementById('ccOrdersTab').classList.toggle('hidden', isProd);
+
+        const pBtn = document.getElementById('ccTabProductsBtn');
+        const oBtn = document.getElementById('ccTabOrdersBtn');
+        pBtn.className = isProd
+          ? 'px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer'
+          : 'px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer';
+        oBtn.className = !isProd
+          ? 'px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer'
+          : 'px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer';
+      };
+
+      document.getElementById('openControlCenterBtn').addEventListener('click', () => {
+        if (!state.isAdmin) return;
+        renderControlCenterProducts();
+        renderOrders();
+        switchCcTab('products');
+        ccModal.classList.remove('hidden');
+        ccModal.classList.add('flex');
+      });
+
+      document.getElementById('closeControlCenterBtn').addEventListener('click', () => {
+        ccModal.classList.add('hidden');
+        ccModal.classList.remove('flex');
+      });
+
+      document.getElementById('ccTabProductsBtn').addEventListener('click', () => switchCcTab('products'));
+      document.getElementById('ccTabOrdersBtn').addEventListener('click', () => switchCcTab('orders'));
+      document.getElementById('ccNewProductBtn').addEventListener('click', () => openProductEditor(null));
+
+      document.querySelectorAll('.order-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.orderFilter = btn.getAttribute('data-order-filter') || 'all';
+          document.querySelectorAll('.order-filter-btn').forEach((b) => {
+            const active = b.getAttribute('data-order-filter') === state.orderFilter;
+            b.className = active
+              ? 'order-filter-btn px-3 py-1.5 rounded bg-obsidian text-goldLight font-medium cursor-pointer'
+              : 'order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer';
+          });
+          renderOrders();
+        });
+      });
+
       document.getElementById('addVariantRowBtn').addEventListener('click', () => addVariantRow('', '', '#0B0B0C', []));
       document.getElementById('closeProductEditorBtn').addEventListener('click', closeProductEditor);
       document.getElementById('cancelProductEditorBtn').addEventListener('click', closeProductEditor);
@@ -3369,6 +3745,8 @@
         const titleEn = document.getElementById('editTitleEn').value.trim();
         const titleAr = document.getElementById('editTitleAr').value.trim();
         const priceEGP = Number(document.getElementById('editPriceEGP').value);
+        const costEGP = Number(document.getElementById('editCostEGP').value || 0);
+        const stock = Math.max(0, Number(document.getElementById('editStockQty').value || 0));
         const sizes = document.getElementById('editSizes').value.split(',').map((s) => s.trim()).filter(Boolean);
         const categories = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map((cb) => cb.value);
 
@@ -3399,6 +3777,8 @@
           id,
           categories: categories.length ? categories : ['new'],
           priceEGP,
+          costEGP,
+          stock,
           tag: { en: 'Collection', ar: 'المجموعة' },
           title: { en: titleEn, ar: titleAr },
           categoryLabel: { en: (categories[0] || 'Collection').toUpperCase(), ar: (categories[0] || 'المجموعة') },
@@ -3418,26 +3798,18 @@
 
         await setDoc(doc(db, 'products', id), payload).catch(() => {});
         closeProductEditor();
-        showToast(state.lang === 'ar' ? 'تم حفظ المنتج وزوايا الصور' : 'Product & angles saved');
-      });
-
-      document.getElementById('openOrdersBtn').addEventListener('click', () => {
-        if (!state.isAdmin) return;
-        const m = document.getElementById('ordersModal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      });
-      document.getElementById('closeOrdersBtn').addEventListener('click', () => {
-        const m = document.getElementById('ordersModal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
+        showToast(state.lang === 'ar' ? 'تم حفظ المنتج والمخزون والصور' : 'Product, stock & angles saved');
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (state.quickViewProductId) closeQuickView();
           else if (isBagOpen()) closeBag();
-          else closeProductEditor();
+          else if (!document.getElementById('productEditorModal').classList.contains('hidden')) closeProductEditor();
+          else {
+            ccModal.classList.add('hidden');
+            ccModal.classList.remove('flex');
+          }
         }
       });
 
@@ -3451,6 +3823,8 @@
             persistLocalState();
             renderCatalog();
             renderBagDrawer();
+            renderControlCenterProducts();
+            if (state.quickViewProductId) renderQuickView(state.quickViewProductId);
           } else if (state.isAdmin) {
             DEFAULT_PRODUCTS.forEach((p) => {
               setDoc(doc(db, 'products', p.id), p).catch(() => {});
