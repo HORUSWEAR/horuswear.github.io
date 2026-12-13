@@ -294,6 +294,9 @@
           <button id="tabReturnsBtn" type="button" class="cc-tab-btn px-4 py-2.5 text-xs uppercase tracking-wideLabel font-medium bg-offwhite text-obsidian border border-hairline hover:border-gold cursor-pointer">
             المرتجعات والملغاة (<span id="returnsBadgeCount">0</span>)
           </button>
+          <button id="tabShippingBtn" type="button" class="cc-tab-btn px-4 py-2.5 text-xs uppercase tracking-wideLabel font-medium bg-offwhite text-obsidian border border-hairline hover:border-gold cursor-pointer">
+            إدارة الشحن
+          </button>
           <button id="tabMarketingBtn" type="button" class="cc-tab-btn px-4 py-2.5 text-xs uppercase tracking-wideLabel font-medium bg-offwhite text-obsidian border border-hairline hover:border-gold cursor-pointer">
             البانرات والكوبونات
           </button>
@@ -394,6 +397,71 @@
         </div>
 
         <div id="returnsContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 2C: SHIPPING MANAGEMENT -->
+      <div id="panelShipping" class="hidden space-y-6">
+        <form id="defaultShippingForm" class="bg-paper border border-hairline p-5 sm:p-6 space-y-4">
+          <div class="pb-3 border-b border-hairline flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-2xl text-obsidian">إعدادات الشحن الافتراضية</h2>
+              <p class="text-xs text-muted mt-0.5">يُطبق عند عدم تحديد سعر خاص بالمحافظة أو المنطقة</p>
+            </div>
+            <span class="text-[11px] uppercase tracking-wideLabel text-goldDark">storefrontSettings/shipping</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label class="block text-xs text-muted mb-1">سعر الشحن الافتراضي (EGP)</label>
+              <input id="defaultShippingFeeInput" type="number" min="0" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-1">شركة التوصيل الافتراضية</label>
+              <input id="defaultCarrierInput" type="text" placeholder="مثال: Bosta / Aramex" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+            </div>
+            <div>
+              <button type="submit" class="w-full px-5 py-2.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 text-xs uppercase tracking-editorial font-semibold cursor-pointer">
+                حفظ الإعداد الافتراضي
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="bg-paper border border-hairline p-5 sm:p-6 space-y-4">
+          <div class="pb-3 border-b border-hairline flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif text-2xl text-obsidian">أسعار الشحن حسب المحافظة والمنطقة</h3>
+              <p class="text-xs text-muted mt-0.5">اترك المنطقة فارغة لتطبيق السعر على المحافظة بالكامل، أو اكتب منطقة محددة</p>
+            </div>
+            <span id="shippingZonesCountBadge" class="text-xs font-semibold text-obsidian bg-offwhite border border-hairline px-3 py-1 tabular-nums">0 منطقة</span>
+          </div>
+
+          <form id="shippingZoneForm" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-xs text-muted mb-1">المحافظة</label>
+              <input id="shipGovInput" type="text" required placeholder="مثال: القاهرة / الإسكندرية" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-1">المنطقة (اختياري)</label>
+              <input id="shipAreaInput" type="text" placeholder="مثال: سيدي بشر / التجمع" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-1">تكلفة الشحن (EGP)</label>
+              <input id="shipFeeInput" type="number" min="0" required placeholder="65" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-1">شركة التوصيل</label>
+              <input id="shipCarrierInput" type="text" placeholder="مثال: Bosta" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+            </div>
+            <div>
+              <button type="submit" class="w-full px-4 py-2 bg-gold hover:bg-goldLight text-obsidian text-xs font-semibold cursor-pointer">
+                + إضافة سعر
+              </button>
+            </div>
+          </form>
+
+          <div id="shippingZonesContainer" class="space-y-2.5 pt-2"></div>
+        </div>
       </div>
 
       <!-- TAB 3: MARKETING & COUPONS -->
@@ -707,6 +775,7 @@
     const ordersColRef = collection(db, "orders");
     const couponsColRef = collection(db, "coupons");
     const settingsDocRef = doc(db, "storefrontSettings", "main");
+    const shippingDocRef = doc(db, "storefrontSettings", "shipping");
 
     function createHorusEmblemDataUrl() {
       const c = document.createElement("canvas");
@@ -829,6 +898,11 @@
       coupons: [],
       orderFilter: "all",
       returnFilter: "all",
+      shipping: {
+        defaultFee: 60,
+        defaultCarrier: "",
+        zones: []
+      },
       bannerSettings: {
         announcementEn: "",
         announcementAr: "",
@@ -1024,6 +1098,7 @@
 
     function buildWaybillTableHTML(ord, fallbackIndex) {
       const trackingCode = escapeHtml(ord.trackingNumber || ord.orderNumber || `ORD-${1001 + fallbackIndex}`);
+      const carrierName = escapeHtml(ord.shippingCarrier || state.shipping.defaultCarrier || "—");
       const dateStr = escapeHtml(formatOrderDate(ord.createdAt));
       const custName = escapeHtml(ord.customerName || "عميل");
       const rawPhone = String(ord.customerPhone || "").replace(/^\+20\s*/, "").trim();
@@ -1043,6 +1118,7 @@
           </thead>
           <tbody>
             <tr><td class="wb-label">رقم الأوردر / التتبع:</td><td class="wb-value font-bold">${trackingCode}</td></tr>
+            <tr><td class="wb-label">شركة التوصيل:</td><td class="wb-value font-bold">${carrierName}</td></tr>
             <tr><td class="wb-label">التاريخ:</td><td class="wb-value">${dateStr}</td></tr>
             <tr><td class="wb-label">اسم العميل:</td><td class="wb-value font-bold">${custName}</td></tr>
             <tr><td class="wb-label">رقم الموبايل:</td><td class="wb-value font-bold" dir="ltr">${displayPhone}</td></tr>
@@ -1102,10 +1178,12 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="text-xs text-muted">رقم الشحنة:</label>
-              <input id="trk-${ord.id}" type="text" value="${escapeHtml(ord.trackingNumber || "")}" placeholder="رقم التتبع..." class="px-3 py-1.5 text-xs border border-hairline bg-offwhite flex-1 min-w-[180px]" />
-              <button type="button" data-save-trk="${ord.id}" class="px-3.5 py-1.5 bg-obsidian text-goldLight text-xs font-medium cursor-pointer">حفظ الرقم</button>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <label class="text-xs text-muted sm:col-span-2">شركة التوصيل:</label>
+              <input id="car-${ord.id}" type="text" value="${escapeHtml(ord.shippingCarrier || state.shipping.defaultCarrier || "")}" placeholder="مثال: Bosta / Aramex..." class="px-3 py-1.5 text-xs border border-hairline bg-offwhite sm:col-span-3" />
+              <label class="text-xs text-muted sm:col-span-2">رقم الشحنة:</label>
+              <input id="trk-${ord.id}" type="text" value="${escapeHtml(ord.trackingNumber || "")}" placeholder="رقم التتبع..." class="px-3 py-1.5 text-xs border border-hairline bg-offwhite sm:col-span-3" />
+              <button type="button" data-save-trk="${ord.id}" class="px-3.5 py-1.5 bg-obsidian text-goldLight text-xs font-medium cursor-pointer sm:col-span-2">حفظ الشحن</button>
             </div>
 
             ${buildWaybillTableHTML(ord, fallbackIdx)}
@@ -1124,9 +1202,10 @@
       container.querySelectorAll("[data-save-trk]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.getAttribute("data-save-trk");
-          const val = (document.getElementById(`trk-${id}`)?.value || "").trim();
-          await updateDoc(doc(db, "orders", id), { trackingNumber: val, updatedAt: Date.now() }).catch(() => {});
-          showToast("تم حفظ رقم الشحنة");
+          const trackingNumber = (document.getElementById(`trk-${id}`)?.value || "").trim();
+          const shippingCarrier = (document.getElementById(`car-${id}`)?.value || "").trim();
+          await updateDoc(doc(db, "orders", id), { trackingNumber, shippingCarrier, updatedAt: Date.now() }).catch(() => {});
+          showToast("تم حفظ بيانات الشحن");
         });
       });
 
@@ -1206,6 +1285,43 @@
 
       container.querySelectorAll("[data-ret-print]").forEach((btn) => {
         btn.addEventListener("click", () => triggerThermalPrint(btn.getAttribute("data-ret-print")));
+      });
+    }
+
+    function renderShipping() {
+      document.getElementById("defaultShippingFeeInput").value = Number(state.shipping.defaultFee ?? 60);
+      document.getElementById("defaultCarrierInput").value = state.shipping.defaultCarrier || "";
+
+      const zones = Array.isArray(state.shipping.zones) ? state.shipping.zones : [];
+      document.getElementById("shippingZonesCountBadge").textContent = `${zones.length} ${zones.length === 1 ? "منطقة" : "مناطق"}`;
+
+      const box = document.getElementById("shippingZonesContainer");
+      if (!zones.length) {
+        box.innerHTML = `<p class="text-xs text-muted">لم تتم إضافة محافظات أو مناطق مخصصة بعد.</p>`;
+        return;
+      }
+
+      box.innerHTML = zones.map((z, idx) => `
+        <div class="p-3.5 bg-offwhite border border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <strong class="text-obsidian">${escapeHtml(z.governorate || "")}</strong>
+            <span class="text-muted">${z.area ? `• ${escapeHtml(z.area)}` : "• كل المحافظة"}</span>
+            ${z.carrier ? `<span class="px-2 py-0.5 bg-paper border border-hairline text-obsidian font-medium">${escapeHtml(z.carrier)}</span>` : ""}
+          </div>
+          <div class="flex items-center gap-3 tabular-nums">
+            <span class="text-goldDark font-bold">${formatEGP(z.fee)}</span>
+            <button type="button" data-del-ship="${idx}" class="px-3 py-1 border border-red-200 text-red-700 hover:bg-red-50 text-[11px] cursor-pointer">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-del-ship]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-del-ship"));
+          const nextZones = (state.shipping.zones || []).filter((_, i) => i !== idx);
+          await setDoc(shippingDocRef, { ...state.shipping, zones: nextZones, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+          showToast("تم حذف سعر الشحن");
+        });
       });
     }
 
@@ -1491,6 +1607,20 @@
       );
 
       state.unsubs.push(
+        onSnapshot(shippingDocRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            state.shipping = {
+              defaultFee: Number(data.defaultFee ?? 60),
+              defaultCarrier: data.defaultCarrier || "",
+              zones: Array.isArray(data.zones) ? data.zones : []
+            };
+          }
+          renderShipping();
+        })
+      );
+
+      state.unsubs.push(
         onSnapshot(couponsColRef, (snap) => {
           state.coupons = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           renderMarketing();
@@ -1514,6 +1644,7 @@
         document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
         document.getElementById("langToggleLabel").textContent = state.lang === "ar" ? "English" : "العربية";
         renderProducts();
+        renderShipping();
         renderReports();
       });
 
@@ -1541,6 +1672,7 @@
         { btn: "tabProductsBtn", panel: "panelProducts" },
         { btn: "tabOrdersBtn", panel: "panelOrders" },
         { btn: "tabReturnsBtn", panel: "panelReturns" },
+        { btn: "tabShippingBtn", panel: "panelShipping" },
         { btn: "tabMarketingBtn", panel: "panelMarketing" },
         { btn: "tabReportsBtn", panel: "panelReports" }
       ];
@@ -1555,8 +1687,31 @@
               : "cc-tab-btn px-4 py-2.5 text-xs uppercase tracking-wideLabel font-medium bg-offwhite text-obsidian border border-hairline hover:border-gold cursor-pointer";
           });
           if (panel === "panelReturns") renderReturns();
+          if (panel === "panelShipping") renderShipping();
           if (panel === "panelReports") renderReports();
         });
+      });
+
+      document.getElementById("defaultShippingForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const defaultFee = Math.max(0, Number(document.getElementById("defaultShippingFeeInput").value || 0));
+        const defaultCarrier = document.getElementById("defaultCarrierInput").value.trim();
+        await setDoc(shippingDocRef, { ...state.shipping, defaultFee, defaultCarrier, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+        showToast("تم حفظ إعدادات الشحن الافتراضية");
+      });
+
+      document.getElementById("shippingZoneForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const governorate = document.getElementById("shipGovInput").value.trim();
+        const area = document.getElementById("shipAreaInput").value.trim();
+        const fee = Math.max(0, Number(document.getElementById("shipFeeInput").value || 0));
+        const carrier = document.getElementById("shipCarrierInput").value.trim();
+        if (!governorate) return;
+
+        const nextZones = [...(state.shipping.zones || []), { governorate, area, fee, carrier }];
+        await setDoc(shippingDocRef, { ...state.shipping, zones: nextZones, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+        e.target.reset();
+        showToast("تمت إضافة سعر الشحن");
       });
 
       document.getElementById("productSearchInput").addEventListener("input", renderProducts);
@@ -1683,11 +1838,13 @@
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
-        const headers = ["Order Number", "Date", "Status", "Customer", "Phone", "Total (EGP)"];
+        const headers = ["Order Number", "Date", "Status", "Carrier", "Tracking", "Customer", "Phone", "Total (EGP)"];
         const rows = state.orders.map((o, i) => [
           o.orderNumber || `ORD-${1001 + i}`,
           formatOrderDate(o.createdAt),
           o.status || "Pending",
+          `"${String(o.shippingCarrier || "").replace(/"/g, '""')}"`,
+          `"${String(o.trackingNumber || "").replace(/"/g, '""')}"`,
           `"${String(o.customerName || "").replace(/"/g, '""')}"`,
           `"${String(o.customerPhone || "").replace(/"/g, '""')}"`,
           Number(o.total || 0)
