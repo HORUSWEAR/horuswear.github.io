@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HORUS WEAR — Editorial Fashion Storefront</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -244,120 +243,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* Waybill table styling (screen preview) */
-    .waybill-table {
-      width: 100%;
-      border-collapse: collapse;
-      direction: rtl;
-      font-family: "IBM Plex Sans Arabic", sans-serif;
-      background: #FFFFFF;
-      color: #000000;
-      border: 1.5px solid #151E27;
-    }
-    .waybill-table th.waybill-header {
-      background-color: #151E27 !important;
-      color: #FFFFFF !important;
-      text-align: center;
-      font-weight: 700;
-      padding: 6px 8px;
-      font-size: 13px;
-      border: 1px solid #151E27;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .waybill-table td {
-      border: 1px solid #BFC5CC;
-      padding: 5px 8px;
-      font-size: 11.5px;
-      line-height: 1.35;
-      vertical-align: middle;
-    }
-    .waybill-table td.wb-label {
-      width: 34%;
-      background-color: #F4F6F8 !important;
-      color: #1F2937;
-      font-weight: 600;
-      text-align: right;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .waybill-table td.wb-value {
-      width: 66%;
-      color: #000000;
-      text-align: left;
-      font-weight: 500;
-    }
-    .waybill-table td.wb-footer {
-      text-align: center;
-      font-size: 10px;
-      color: #374151;
-      background-color: #F9FAFB !important;
-      border-top: 1.5px solid #151E27;
-      padding: 4px 6px;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    /* Thermal Printer 80mm x 60mm Print Rules */
-    #thermalPrintArea {
-      display: none;
-    }
-
-    @media print {
-      @page {
-        size: 80mm 60mm;
-        margin: 0;
-      }
-      html, body {
-        width: 80mm !important;
-        height: 60mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #FFFFFF !important;
-        overflow: hidden !important;
-      }
-      body > *:not(#thermalPrintArea) {
-        display: none !important;
-      }
-      #thermalPrintArea {
-        display: block !important;
-        width: 80mm !important;
-        height: 60mm !important;
-        padding: 1.5mm 2mm !important;
-        box-sizing: border-box !important;
-        background: #FFFFFF !important;
-      }
-      #thermalPrintArea .waybill-table {
-        width: 100% !important;
-        height: 57mm !important;
-        border: 1px solid #000000 !important;
-      }
-      #thermalPrintArea .waybill-table th.waybill-header {
-        padding: 1.2mm 2mm !important;
-        font-size: 8.5pt !important;
-        background-color: #151E27 !important;
-        color: #FFFFFF !important;
-      }
-      #thermalPrintArea .waybill-table td {
-        padding: 0.7mm 1.5mm !important;
-        font-size: 6.8pt !important;
-        line-height: 1.15 !important;
-        border: 0.6pt solid #4B5563 !important;
-      }
-      #thermalPrintArea .waybill-table td.wb-label {
-        width: 33% !important;
-        font-weight: 700 !important;
-      }
-      #thermalPrintArea .waybill-table td.wb-value {
-        width: 67% !important;
-      }
-      #thermalPrintArea .waybill-table td.wb-footer {
-        padding: 0.8mm 1mm !important;
-        font-size: 5.8pt !important;
-        border-top: 1pt solid #000000 !important;
-      }
-    }
   </style>
 </head>
 <body class="bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
@@ -391,9 +276,6 @@
       Skip
     </button>
   </div>
-
-  <!-- Hidden Dedicated Thermal Waybill Print Container (80mm x 60mm) -->
-  <div id="thermalPrintArea" aria-hidden="true"></div>
 
   <!-- Top Announcement / Editorial Bar -->
   <div class="bg-obsidian text-offwhite text-[11px] tracking-wideLabel uppercase py-2 px-4 text-center border-b border-gold/25">
@@ -430,24 +312,8 @@
         <button data-nav-cat="editorial" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-editorial">Editorial</button>
       </nav>
 
-      <!-- Right: Admin Controls + Language Toggle + Shopping Bag Trigger -->
+      <!-- Right: Language Toggle + Shopping Bag Trigger -->
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap justify-end">
-        <button
-          id="adminToggleBtn"
-          type="button"
-          class="hidden px-3 py-1.5 rounded-full border border-hairline hover:border-gold text-[11px] font-medium tracking-wideLabel uppercase text-obsidian bg-offwhite hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
-        >
-          <span id="adminBtnLabel">Admin</span>
-        </button>
-
-        <button
-          id="openControlCenterBtn"
-          type="button"
-          class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-obsidian text-goldLight hover:bg-charcoal border border-gold/60 text-[11px] font-semibold tracking-wideLabel uppercase transition-all cursor-pointer"
-        >
-          <span id="controlCenterBtnLabel">Control Center</span>
-        </button>
-
         <button
           id="langToggleBtn"
           type="button"
@@ -617,12 +483,12 @@
       <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12"></div>
     </section>
 
-    <!-- BOTTOM BANNER: EDITABLE SECONDARY EDITORIAL BANNER -->
-    <section aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
+    <!-- BOTTOM BANNER: SYNCED LIVE FROM CONTROL CENTER -->
+    <section id="bottomBannerSection" aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
       <img
         id="secondaryBannerImg"
         src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=85"
-        alt="Secondary Editorial Banner"
+        alt="Man face wearing hoodie holding hood"
         class="w-full h-full object-cover object-top opacity-80"
         onerror="this.onerror=null; this.src=createHoodiePortraitDataUrl();"
       />
@@ -791,13 +657,6 @@
             class="w-full py-3.5 px-5 bg-obsidian hover:bg-charcoal text-offwhite hover:text-goldLight border border-obsidian hover:border-gold text-xs uppercase tracking-editorial font-semibold transition-all cursor-pointer"
           >
             Add to Shopping Bag
-          </button>
-          <button
-            id="qvEditProductBtn"
-            type="button"
-            class="hidden w-full py-2.5 px-4 border border-obsidian text-obsidian hover:bg-offwhite text-[11px] uppercase tracking-editorial font-semibold transition-all cursor-pointer"
-          >
-            Edit Product (Admin)
           </button>
         </div>
       </div>
@@ -1075,414 +934,6 @@
     </div>
   </aside>
 
-  <!-- HORUS WEAR CONTROL CENTER MODAL (PRODUCTS + ORDERS + MARKETING + REPORTS) -->
-  <div
-    id="controlCenterModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/80 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl flex flex-col">
-      <!-- Top Bar -->
-      <div class="px-6 py-4 bg-obsidian text-offwhite border-b border-gold/30 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
-        <div>
-          <span class="text-[10px] uppercase tracking-editorial text-goldLight block">HORUS WEAR • COMMAND</span>
-          <h3 id="ccModalTitle" class="font-serif text-2xl text-paper">Store Control Center</h3>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <button
-            id="ccTabProductsBtn"
-            type="button"
-            class="px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer"
-          >
-            Products &amp; Stock
-          </button>
-          <button
-            id="ccTabOrdersBtn"
-            type="button"
-            class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
-          >
-            Orders (<span id="ccOrdersCount">0</span>)
-          </button>
-          <button
-            id="ccTabMarketingBtn"
-            type="button"
-            class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
-          >
-            Marketing &amp; Banners
-          </button>
-          <button
-            id="ccTabReportsBtn"
-            type="button"
-            class="px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer"
-          >
-            Reports &amp; Analytics
-          </button>
-          <button
-            id="closeControlCenterBtn"
-            type="button"
-            class="w-9 h-9 rounded-full border border-gold/40 text-goldLight hover:bg-gold hover:text-obsidian flex items-center justify-center cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- TAB 1: PRODUCTS & INVENTORY -->
-      <div id="ccProductsTab" class="p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
-          <div class="flex flex-wrap items-center gap-3 text-xs">
-            <span class="px-3 py-1.5 rounded bg-offwhite border border-hairline">
-              Total Products: <strong id="ccTotalProductsCount">0</strong>
-            </span>
-            <span class="px-3 py-1.5 rounded bg-offwhite border border-hairline">
-              Total Units in Stock: <strong id="ccTotalStockCount">0</strong>
-            </span>
-            <span class="px-3 py-1.5 rounded bg-amber-50 border border-amber-300 text-amber-900">
-              Low Stock (≤5): <strong id="ccLowStockCount">0</strong>
-            </span>
-          </div>
-
-          <button
-            id="ccNewProductBtn"
-            type="button"
-            class="px-4 py-2 bg-obsidian text-goldLight hover:bg-charcoal text-xs uppercase tracking-editorial font-semibold rounded cursor-pointer"
-          >
-            + Add New Product
-          </button>
-        </div>
-
-        <div id="ccProductsList" class="space-y-3"></div>
-      </div>
-
-      <!-- TAB 2: ORDERS MANAGEMENT -->
-      <div id="ccOrdersTab" class="hidden p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <button data-order-filter="all" class="order-filter-btn px-3 py-1.5 rounded bg-obsidian text-goldLight font-medium cursor-pointer">All</button>
-            <button data-order-filter="Pending" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Pending</button>
-            <button data-order-filter="Confirmed" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Confirmed</button>
-            <button data-order-filter="Shipped" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Shipped</button>
-            <button data-order-filter="Delivered" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Delivered</button>
-            <button data-order-filter="Cancelled" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Cancelled</button>
-            <button data-order-filter="Returned" class="order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer">Returned</button>
-          </div>
-          <span class="text-[11px] text-muted">Thermal Label Ready • 80mm × 60mm</span>
-        </div>
-
-        <div id="ordersListContainer" class="space-y-5"></div>
-      </div>
-
-      <!-- TAB 3: MARKETING, COUPONS & BANNERS -->
-      <div id="ccMarketingTab" class="hidden p-6 space-y-6">
-        <form id="bannerSettingsForm" class="p-4 bg-offwhite border border-hairline rounded space-y-5">
-          <div class="flex items-center justify-between border-b border-hairline pb-2">
-            <h4 class="text-sm font-semibold text-obsidian">إدارة البانر العلوي والهيرو (Top &amp; Hero Banners)</h4>
-            <span class="text-[11px] text-muted">تظهر فوراً للعملاء</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] text-muted mb-1">شريط الإعلانات العلوي (EN)</label>
-              <input id="mktAnnEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-muted mb-1">شريط الإعلانات العلوي (AR)</label>
-              <input id="mktAnnAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-muted mb-1">عنوان البانر الرئيسي (EN)</label>
-              <input id="mktHeroTitleEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-muted mb-1">عنوان البانر الرئيسي (AR)</label>
-              <input id="mktHeroTitleAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-muted mb-1">وصف البانر الرئيسي (EN)</label>
-              <input id="mktHeroSubEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-muted mb-1">وصف البانر الرئيسي (AR)</label>
-              <input id="mktHeroSubAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-          </div>
-
-          <!-- BOTTOM BANNER CONTROLS -->
-          <div class="pt-4 border-t border-hairline space-y-3">
-            <div class="flex items-center justify-between">
-              <h5 class="text-xs font-bold text-obsidian">التحكم في البانر السفلي (Bottom Editorial Banner)</h5>
-              <span class="text-[10px] text-goldDark font-medium">صورة + نصوص + زر</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] text-muted mb-1">شارة البانر السفلي (EN)</label>
-                <input id="mktSecEyebrowEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-muted mb-1">شارة البانر السفلي (AR)</label>
-                <input id="mktSecEyebrowAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-muted mb-1">عنوان البانر السفلي (EN)</label>
-                <input id="mktSecTitleEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-muted mb-1">عنوان البانر السفلي (AR)</label>
-                <input id="mktSecTitleAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-muted mb-1">وصف البانر السفلي (EN)</label>
-                <input id="mktSecCopyEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-muted mb-1">وصف البانر السفلي (AR)</label>
-                <input id="mktSecCopyAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-muted mb-1">نص زر البانر السفلي (EN)</label>
-                <input id="mktSecCtaEn" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-muted mb-1">نص زر البانر السفلي (AR)</label>
-                <input id="mktSecCtaAr" type="text" class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end pt-1">
-              <div class="sm:col-span-9">
-                <label class="block text-[11px] text-muted mb-1">رابط صورة البانر السفلي أو رفع صورة</label>
-                <input id="mktSecImgUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 text-xs border border-hairline bg-paper rounded" />
-              </div>
-              <div class="sm:col-span-3 flex items-center gap-2">
-                <label class="flex-1 px-3 py-2 bg-obsidian text-goldLight hover:bg-charcoal text-xs font-medium text-center rounded cursor-pointer">
-                  رفع صورة
-                  <input id="mktSecImgFile" type="file" accept="image/*" class="hidden" />
-                </label>
-                <button id="mktSecImgResetBtn" type="button" class="px-2.5 py-2 border border-hairline bg-paper hover:bg-offwhite text-[11px] rounded cursor-pointer" title="استعادة الافتراضي">
-                  ↺
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex justify-end">
-            <button type="submit" class="px-5 py-2 bg-obsidian text-goldLight hover:bg-charcoal text-xs uppercase tracking-editorial font-semibold rounded cursor-pointer">
-              Save Banner Settings
-            </button>
-          </div>
-        </form>
-
-        <div class="p-4 bg-offwhite border border-hairline rounded space-y-4">
-          <div class="flex items-center justify-between border-b border-hairline pb-2">
-            <h4 class="text-sm font-semibold text-obsidian">إنشاء وإدارة كوبونات الخصم (Coupons)</h4>
-            <span class="text-[11px] text-muted">مدة الخصم + الحد الأدنى للشراء</span>
-          </div>
-
-          <form id="createCouponForm" class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 items-end">
-            <div class="sm:col-span-1">
-              <label class="block text-[11px] text-muted mb-1">الكود</label>
-              <input id="cpnCode" type="text" required placeholder="EID20" class="w-full px-2.5 py-2 text-xs uppercase border border-hairline bg-paper rounded" />
-            </div>
-            <div class="sm:col-span-1">
-              <label class="block text-[11px] text-muted mb-1">النوع</label>
-              <select id="cpnType" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded">
-                <option value="percent">% نسبة</option>
-                <option value="fixed">EGP ثابت</option>
-              </select>
-            </div>
-            <div class="sm:col-span-1">
-              <label class="block text-[11px] text-muted mb-1">القيمة</label>
-              <input id="cpnValue" type="number" min="1" required placeholder="20" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div class="sm:col-span-1">
-              <label class="block text-[11px] text-muted mb-1">الحد الأدنى (EGP)</label>
-              <input id="cpnMinSubtotal" type="number" min="0" value="0" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div class="sm:col-span-1">
-              <label class="block text-[11px] text-muted mb-1">تاريخ الانتهاء</label>
-              <input id="cpnExpiresAt" type="date" class="w-full px-2.5 py-2 text-xs border border-hairline bg-paper rounded" />
-            </div>
-            <div class="sm:col-span-1">
-              <button type="submit" class="w-full px-3 py-2 bg-gold text-obsidian hover:bg-goldLight text-xs font-semibold rounded cursor-pointer">
-                + إضافة
-              </button>
-            </div>
-          </form>
-
-          <div id="couponsListContainer" class="space-y-2 pt-2"></div>
-        </div>
-      </div>
-
-      <!-- TAB 4: REPORTS & ANALYTICS -->
-      <div id="ccReportsTab" class="hidden p-6 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-hairline">
-          <div>
-            <h4 class="text-sm font-semibold text-obsidian">تقارير المبيعات والأرباح والتحليلات (Reports &amp; Analytics)</h4>
-            <p class="text-[11px] text-muted">تُحسب تلقائياً من الطلبات المسجلة (باستثناء الملغاة والمرتجعة)</p>
-          </div>
-          <button
-            id="exportOrdersCsvBtn"
-            type="button"
-            class="px-4 py-2 rounded bg-obsidian text-goldLight hover:bg-charcoal text-xs font-semibold cursor-pointer"
-          >
-            Export CSV Report
-          </button>
-        </div>
-
-        <!-- KPI Summary Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="p-4 bg-offwhite border border-hairline rounded">
-            <span class="text-[11px] text-muted block">إجمالي المبيعات (Revenue)</span>
-            <strong id="kpiTotalRevenue" class="text-lg font-bold text-obsidian tabular-nums mt-1 block">0 EGP</strong>
-          </div>
-          <div class="p-4 bg-offwhite border border-hairline rounded">
-            <span class="text-[11px] text-muted block">صافي الربح التقديري (Net Profit)</span>
-            <strong id="kpiNetProfit" class="text-lg font-bold text-emerald-800 tabular-nums mt-1 block">0 EGP</strong>
-          </div>
-          <div class="p-4 bg-offwhite border border-hairline rounded">
-            <span class="text-[11px] text-muted block">الطلبات الفعالة (Active Orders)</span>
-            <strong id="kpiActiveOrders" class="text-lg font-bold text-obsidian tabular-nums mt-1 block">0</strong>
-          </div>
-          <div class="p-4 bg-offwhite border border-hairline rounded">
-            <span class="text-[11px] text-muted block">متوسط قيمة الطلب (AOV)</span>
-            <strong id="kpiAvgOrderValue" class="text-lg font-bold text-goldDark tabular-nums mt-1 block">0 EGP</strong>
-          </div>
-        </div>
-
-        <!-- Charts Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 p-4 bg-offwhite border border-hairline rounded">
-            <h5 class="text-xs font-semibold text-obsidian mb-3">المبيعات والأرباح حسب التاريخ (Revenue &amp; Profit)</h5>
-            <div class="h-64 relative">
-              <canvas id="revenueLineChart"></canvas>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 p-4 bg-offwhite border border-hairline rounded">
-            <h5 class="text-xs font-semibold text-obsidian mb-3">توزيع الطلبات حسب الحالة (Order Statuses)</h5>
-            <div class="h-64 relative">
-              <canvas id="statusDoughnutChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN PRODUCT STUDIO MODAL (MULTI-ANGLE IMAGES + STOCK + COST) -->
-  <div
-    id="productEditorModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-8">
-      <div class="flex items-center justify-between pb-4 border-b border-hairline">
-        <h3 id="productEditorTitle" class="font-serif text-2xl text-obsidian">Add Product</h3>
-        <button
-          id="closeProductEditorBtn"
-          type="button"
-          class="w-8 h-8 rounded-full border border-hairline text-obsidian hover:bg-obsidian hover:text-goldLight flex items-center justify-center cursor-pointer"
-        >
-          ✕
-        </button>
-      </div>
-
-      <form id="productEditorForm" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="hidden" id="editProdId" />
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Title (English)</label>
-          <input id="editTitleEn" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">الاسم (عربي)</label>
-          <input id="editTitleAr" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Selling Price (EGP)</label>
-          <input id="editPriceEGP" type="number" min="1" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Unit Cost / COGS (EGP)</label>
-          <input id="editCostEGP" type="number" min="0" value="0" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Stock Quantity (Units)</label>
-          <input id="editStockQty" type="number" min="0" value="25" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Sizes (comma separated)</label>
-          <input id="editSizes" type="text" value="S, M, L, XL" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div class="sm:col-span-2">
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1.5">Categories</label>
-          <div class="flex flex-wrap gap-3 text-xs">
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="new" checked /> New</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="menswear" checked /> Menswear</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="womenswear" /> Womenswear</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="essentials" /> Essentials</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="editorial" /> Editorial</label>
-          </div>
-        </div>
-
-        <div class="sm:col-span-2 bg-offwhite p-4 border border-hairline">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wideLabel text-obsidian block">Colors &amp; Multi-Angle Photos</span>
-              <span class="text-[11px] text-muted">أضف أكثر من زاوية (أمام / خلف / جنب) لكل لون أو شكل</span>
-            </div>
-            <button id="addVariantRowBtn" type="button" class="px-3 py-1.5 bg-obsidian text-goldLight text-[11px] uppercase tracking-wideLabel cursor-pointer">+ Add Color</button>
-          </div>
-          <div id="variantRowsContainer" class="space-y-3"></div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Description (EN)</label>
-          <textarea id="editDescEn" rows="2" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">الوصف (عربي)</label>
-          <textarea id="editDescAr" rows="2" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Styling Note (EN)</label>
-          <input id="editStylingEn" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">تنسيق الإطلالة (عربي)</label>
-          <input id="editStylingAr" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div class="sm:col-span-2 pt-3 border-t border-hairline flex items-center justify-between gap-3">
-          <button
-            id="deleteProductBtn"
-            type="button"
-            class="hidden px-4 py-2.5 border border-red-700 text-red-700 hover:bg-red-50 text-xs uppercase tracking-wideLabel cursor-pointer"
-          >
-            Delete
-          </button>
-          <div class="flex items-center gap-2.5 ms-auto">
-            <button type="button" id="cancelProductEditorBtn" class="px-4 py-2.5 border border-hairline text-xs uppercase tracking-wideLabel cursor-pointer">Cancel</button>
-            <button type="submit" class="px-6 py-2.5 bg-obsidian text-goldLight hover:bg-charcoal text-xs uppercase tracking-editorial font-semibold cursor-pointer">Save Product</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div
     id="toastNotification"
@@ -1498,18 +949,10 @@
       getFirestore,
       collection,
       doc,
-      setDoc,
       updateDoc,
-      deleteDoc,
       addDoc,
-      onSnapshot,
-      query,
-      orderBy
+      onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const ADMIN_PIN = "2026";
-    const ORDER_STATUSES = ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Returned"];
-    const DEFAULT_SECONDARY_BANNER_IMAGE = "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=85";
 
     const GOVERNORATES_AREAS = {
       "Alexandria": ["Sidi Beshr", "Smouha", "Stanley", "Sporting", "Gleem", "Miami", "Mandara", "Louran", "Kafr Abdo", "Mahatet El Raml"],
@@ -1779,7 +1222,7 @@
       ctx.fillStyle = "#DFC078";
       ctx.font = "600 24px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("HORUS WEAR • EDITORIAL BANNER", 600, 725);
+      ctx.fillText("HORUS WEAR • HOODIE EDITORIAL", 600, 725);
 
       return c.toDataURL("image/jpeg", 0.85);
     };
@@ -1804,26 +1247,6 @@
 
       return c.toDataURL("image/jpeg", 0.82);
     };
-
-    function compressImageFile(file, maxWidth = 960, quality = 0.72) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
 
     function getColorGallery(colorObj, fallbackImage) {
       if (!colorObj) {
@@ -1940,10 +1363,6 @@
         confirmOrderBtn: 'Confirm Order',
         orderSavedMsg: 'Order confirmed and saved to Firebase!',
         removeBtn: 'Remove',
-        adminLogin: 'Admin',
-        adminLogout: 'Logout',
-        controlCenterBtn: 'Control Center',
-        editProduct: 'Edit Product (Admin)',
         invalidPromo: 'Invalid or inactive promo code',
         expiredPromo: 'This promo code has expired',
         minSubtotalPromo: 'Minimum subtotal not met for this coupon',
@@ -2036,10 +1455,6 @@
         confirmOrderBtn: 'تأكيد الطلب',
         orderSavedMsg: 'تم تأكيد الطلب وحفظه في السحابة بنجاح!',
         removeBtn: 'حذف',
-        adminLogin: 'الإدارة',
-        adminLogout: 'خروج',
-        controlCenterBtn: 'مركز التحكم',
-        editProduct: 'تعديل المنتج (إدارة)',
         invalidPromo: 'كود الخصم غير صحيح أو غير مفعل',
         expiredPromo: 'انتهت صلاحية كود الخصم',
         minSubtotalPromo: 'قيمة الطلب أقل من الحد الأدنى لهذا الكوبون',
@@ -2289,10 +1704,8 @@
     const state = {
       lang: 'en',
       activeCategory: 'all',
-      isAdmin: sessionStorage.getItem('horus_admin_2026') === '1',
       products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
-      orders: [],
-      orderFilter: 'all',
+      ordersCount: 0,
       coupons: Object.values(DEFAULT_PROMO_CODES),
       bannerSettings: {
         announcementEn: I18N.en.announcement,
@@ -2301,15 +1714,13 @@
         heroTitleAr: I18N.ar.heroTitle,
         heroSubtitleEn: I18N.en.heroSubtitle,
         heroSubtitleAr: I18N.ar.heroSubtitle,
-        secondaryEyebrowEn: I18N.en.secondaryEyebrow,
-        secondaryEyebrowAr: I18N.ar.secondaryEyebrow,
-        secondaryTitleEn: I18N.en.secondaryTitle,
-        secondaryTitleAr: I18N.ar.secondaryTitle,
-        secondaryCopyEn: I18N.en.secondaryCopy,
-        secondaryCopyAr: I18N.ar.secondaryCopy,
-        secondaryCtaEn: I18N.en.secondaryCtaBtn,
-        secondaryCtaAr: I18N.ar.secondaryCtaBtn,
-        secondaryImage: DEFAULT_SECONDARY_BANNER_IMAGE,
+        bottomEyebrowEn: I18N.en.secondaryEyebrow,
+        bottomEyebrowAr: I18N.ar.secondaryEyebrow,
+        bottomTitleEn: I18N.en.secondaryTitle,
+        bottomTitleAr: I18N.ar.secondaryTitle,
+        bottomCopyEn: I18N.en.secondaryCopy,
+        bottomCopyAr: I18N.ar.secondaryCopy,
+        bottomImageUrl: '',
       },
       bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
       appliedPromoCode: sessionStorage.getItem('horus_promo_code') || '',
@@ -2320,10 +1731,6 @@
       qvSelectedColorIndex: 0,
       qvSelectedImageIndex: 0,
       qvSelectedSize: null,
-      charts: {
-        revenueLine: null,
-        statusDoughnut: null,
-      },
     };
 
     function persistLocalState() {
@@ -2351,23 +1758,6 @@
       return state.lang === 'ar' ? `${formattedNumber} ج.م` : `${formattedNumber} EGP`;
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatOrderDate(ts) {
-      const d = ts ? new Date(ts) : new Date();
-      if (Number.isNaN(d.getTime())) return '2026-12-13';
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
     function findCouponByCode(codeStr) {
       const clean = String(codeStr || '').trim().toUpperCase();
       if (!clean) return null;
@@ -2379,299 +1769,6 @@
       const endOfDay = new Date(`${coupon.expiresAt}T23:59:59`).getTime();
       return !Number.isNaN(endOfDay) && Date.now() > endOfDay;
     }
-
-    function computeAnalyticsMetrics() {
-      const validOrders = state.orders.filter(
-        (o) => !['Cancelled', 'Returned'].includes(o.status || 'Pending')
-      );
-
-      let totalRevenue = 0;
-      let totalCogs = 0;
-      const byDate = new Map();
-
-      validOrders.forEach((ord) => {
-        const rev = Number(ord.total || 0);
-        totalRevenue += rev;
-
-        let orderCogs = 0;
-        (ord.items || []).forEach((it) => {
-          const prod = state.products.find((p) => p.id === it.productId);
-          const unitCost = it.costEGP !== undefined ? Number(it.costEGP) : Number(prod?.costEGP || 0);
-          orderCogs += unitCost * Number(it.qty || 1);
-        });
-        totalCogs += orderCogs;
-
-        const dayKey = formatOrderDate(ord.createdAt);
-        const entry = byDate.get(dayKey) || { revenue: 0, profit: 0 };
-        entry.revenue += rev;
-        entry.profit += (rev - orderCogs);
-        byDate.set(dayKey, entry);
-      });
-
-      const netProfit = totalRevenue - totalCogs;
-      const activeOrdersCount = validOrders.length;
-      const avgOrderValue = activeOrdersCount > 0 ? Math.round(totalRevenue / activeOrdersCount) : 0;
-
-      const sortedDates = Array.from(byDate.keys()).sort();
-      return {
-        totalRevenue,
-        netProfit,
-        activeOrdersCount,
-        avgOrderValue,
-        sortedDates,
-        revenueSeries: sortedDates.map((d) => byDate.get(d).revenue),
-        profitSeries: sortedDates.map((d) => byDate.get(d).profit),
-      };
-    }
-
-    function renderReportsTab() {
-      const metrics = computeAnalyticsMetrics();
-      document.getElementById('kpiTotalRevenue').textContent = formatEGP(metrics.totalRevenue);
-      document.getElementById('kpiNetProfit').textContent = formatEGP(metrics.netProfit);
-      document.getElementById('kpiActiveOrders').textContent = String(metrics.activeOrdersCount);
-      document.getElementById('kpiAvgOrderValue').textContent = formatEGP(metrics.avgOrderValue);
-
-      if (typeof Chart === 'undefined') return;
-
-      const lineCanvas = document.getElementById('revenueLineChart');
-      if (lineCanvas) {
-        if (state.charts.revenueLine) {
-          state.charts.revenueLine.destroy();
-        }
-        state.charts.revenueLine = new Chart(lineCanvas.getContext('2d'), {
-          type: 'line',
-          data: {
-            labels: metrics.sortedDates.length ? metrics.sortedDates : ['No Data'],
-            datasets: [
-              {
-                label: 'Revenue (EGP)',
-                data: metrics.revenueSeries.length ? metrics.revenueSeries : [0],
-                borderColor: '#0B0B0C',
-                backgroundColor: 'rgba(11, 11, 12, 0.08)',
-                tension: 0.3,
-                fill: true,
-              },
-              {
-                label: 'Net Profit (EGP)',
-                data: metrics.profitSeries.length ? metrics.profitSeries : [0],
-                borderColor: '#C8A24A',
-                backgroundColor: 'rgba(200, 162, 74, 0.15)',
-                tension: 0.3,
-                fill: true,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'top' } },
-          },
-        });
-      }
-
-      const statusCanvas = document.getElementById('statusDoughnutChart');
-      if (statusCanvas) {
-        if (state.charts.statusDoughnut) {
-          state.charts.statusDoughnut.destroy();
-        }
-        const statusCounts = ORDER_STATUSES.map(
-          (st) => state.orders.filter((o) => (o.status || 'Pending') === st).length
-        );
-        state.charts.statusDoughnut = new Chart(statusCanvas.getContext('2d'), {
-          type: 'doughnut',
-          data: {
-            labels: ORDER_STATUSES,
-            datasets: [
-              {
-                data: statusCounts,
-                backgroundColor: ['#C8A24A', '#15803D', '#2563EB', '#0B0B0C', '#059669', '#B91C1C', '#6B7280'],
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } },
-          },
-        });
-      }
-    }
-
-    function exportOrdersCsv() {
-      const headers = ['Order Number', 'Tracking Number', 'Date', 'Status', 'Customer Name', 'Phone', 'Governorate', 'Area', 'Total (EGP)'];
-      const rows = state.orders.map((o, idx) => [
-        o.orderNumber || `ORD-${1001 + idx}`,
-        o.trackingNumber || '',
-        formatOrderDate(o.createdAt),
-        o.status || 'Pending',
-        `"${String(o.customerName || '').replace(/"/g, '""')}"`,
-        `"${String(o.customerPhone || '').replace(/"/g, '""')}"`,
-        `"${String(o.governorate || '').replace(/"/g, '""')}"`,
-        `"${String(o.area || '').replace(/"/g, '""')}"`,
-        Number(o.total || 0),
-      ]);
-      const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `horus-wear-orders-${formatOrderDate(Date.now())}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function buildWaybillTableHTML(ord, fallbackIndex) {
-      const trackingCode = escapeHtml(ord.trackingNumber || ord.orderNumber || `ORD-${1001 + fallbackIndex}`);
-      const dateStr = escapeHtml(formatOrderDate(ord.createdAt));
-      const custName = escapeHtml(ord.customerName || 'عميل');
-      const rawPhone = String(ord.customerPhone || '').replace(/^\+20\s*/, '').trim();
-      const displayPhone = escapeHtml(rawPhone.startsWith('0') ? rawPhone : (rawPhone ? `0${rawPhone}` : '01000000000'));
-      const govArea = escapeHtml([ord.governorate, ord.area].filter(Boolean).join(' - ') || 'غير محدد');
-      const fullAddr = escapeHtml(
-        ord.street
-          ? `${ord.street}${ord.district ? `، ${ord.district}` : ''}${ord.buildingNumber ? `، مبنى ${ord.buildingNumber}` : ''}`
-          : (ord.customerAddress || '—')
-      );
-      const itemsText = (ord.items || [])
-        .map((i) => `${escapeHtml(i.title)} (${escapeHtml(i.size || '')}) ${i.qty}x`)
-        .join(' + ') || '—';
-
-      const totalNum = Number(ord.total || 0).toLocaleString('en-US');
-      const payTag = ord.paymentMethod === 'COD' || !ord.paymentMethod ? '(COD)' : `(${escapeHtml(ord.paymentMethod)})`;
-      const amountLine = `جنيه مصري ${totalNum} ${payTag}`;
-      const notesText = escapeHtml(ord.deliveryNotes || '—');
-
-      return `
-        <table class="waybill-table">
-          <thead>
-            <tr>
-              <th colspan="2" class="waybill-header">بوليصة شحن وتوصيل طلبات</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="wb-label">رقم الأوردر / التتبع:</td>
-              <td class="wb-value font-bold">${trackingCode}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">التاريخ:</td>
-              <td class="wb-value">${dateStr}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">اسم العميل:</td>
-              <td class="wb-value font-bold">${custName}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">رقم الموبايل:</td>
-              <td class="wb-value font-bold" dir="ltr">${displayPhone}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">المحافظة / المنطقة:</td>
-              <td class="wb-value">${govArea}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">العنوان بالتفصيل:</td>
-              <td class="wb-value">${fullAddr}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">محتوى الشحنة:</td>
-              <td class="wb-value">${itemsText}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">المبلغ المطلوب تحصيله:</td>
-              <td class="wb-value font-bold">${amountLine}</td>
-            </tr>
-            <tr>
-              <td class="wb-label">ملاحظات التوصيل:</td>
-              <td class="wb-value">${notesText}</td>
-            </tr>
-            <tr>
-              <td colspan="2" class="wb-footer">شكراً لتعاملكم معنا • يرجى التأكد من سلامة الشحنة عند الاستلام</td>
-            </tr>
-          </tbody>
-        </table>
-      `;
-    }
-
-    window.printThermalWaybill = function(orderDocId) {
-      const idx = state.orders.findIndex((o) => o.id === orderDocId);
-      const ord = idx >= 0 ? state.orders[idx] : null;
-      if (!ord) return;
-      const fallbackIdx = Math.max(0, state.orders.length - 1 - idx);
-      const printArea = document.getElementById('thermalPrintArea');
-      printArea.innerHTML = buildWaybillTableHTML(ord, fallbackIdx);
-      window.print();
-    };
-
-    window.updateOrderStatus = async function(orderDocId, newStatus) {
-      if (!state.isAdmin || !orderDocId) return;
-      const ord = state.orders.find((o) => o.id === orderDocId);
-      if (!ord) return;
-
-      const prevStatus = ord.status || 'Pending';
-      const wasRestocked = Boolean(ord.stockRestored);
-      let nextStockRestored = wasRestocked;
-
-      if ((newStatus === 'Cancelled' || newStatus === 'Returned') && !wasRestocked) {
-        for (const item of (ord.items || [])) {
-          const prod = state.products.find((p) => p.id === item.productId);
-          if (prod) {
-            const restoredStock = getProductStock(prod) + Number(item.qty || 0);
-            await updateDoc(doc(db, 'products', prod.id), { stock: restoredStock, updatedAt: Date.now() }).catch(() => {});
-          }
-        }
-        nextStockRestored = true;
-      } else if (prevStatus !== 'Cancelled' && prevStatus !== 'Returned' && (newStatus === 'Cancelled' || newStatus === 'Returned')) {
-        nextStockRestored = true;
-      }
-
-      await updateDoc(doc(db, 'orders', orderDocId), {
-        status: newStatus,
-        stockRestored: nextStockRestored,
-        updatedAt: Date.now()
-      }).catch(() => {});
-      showToast(state.lang === 'ar' ? `تم تحديث حالة الطلب إلى ${newStatus}` : `Order status: ${newStatus}`);
-    };
-
-    window.saveOrderTracking = async function(orderDocId) {
-      if (!state.isAdmin || !orderDocId) return;
-      const input = document.getElementById(`tracking-input-${orderDocId}`);
-      if (!input) return;
-      const trackingNumber = input.value.trim();
-      await updateDoc(doc(db, 'orders', orderDocId), {
-        trackingNumber,
-        updatedAt: Date.now()
-      }).catch(() => {});
-      showToast(state.lang === 'ar' ? 'تم حفظ رقم الشحنة' : 'Tracking number saved');
-    };
-
-    window.adjustProductStock = async function(productId, delta) {
-      if (!state.isAdmin || !productId) return;
-      const prod = state.products.find((p) => p.id === productId);
-      if (!prod) return;
-      const nextStock = Math.max(0, getProductStock(prod) + Number(delta));
-      await updateDoc(doc(db, 'products', productId), {
-        stock: nextStock,
-        updatedAt: Date.now()
-      }).catch(() => {});
-      showToast(state.lang === 'ar' ? `المخزون الآن: ${nextStock}` : `Stock updated: ${nextStock}`);
-    };
-
-    window.editProductFromControlCenter = function(productId) {
-      openProductEditor(productId);
-    };
-
-    window.toggleCouponActive = async function(couponDocId, currentActive) {
-      if (!state.isAdmin || !couponDocId) return;
-      await updateDoc(doc(db, 'coupons', couponDocId), { active: !currentActive }).catch(() => {});
-      showToast(state.lang === 'ar' ? 'تم تحديث حالة الكوبون' : 'Coupon status updated');
-    };
-
-    window.deleteCouponDoc = async function(couponDocId) {
-      if (!state.isAdmin || !couponDocId) return;
-      await deleteDoc(doc(db, 'coupons', couponDocId)).catch(() => {});
-      showToast(state.lang === 'ar' ? 'تم حذف الكوبون' : 'Coupon deleted');
-    };
 
     function calculateBagTotals() {
       const rawSubtotal = state.bag.reduce((sum, item) => {
@@ -2814,18 +1911,32 @@
       editStep2Btn.textContent = t.editBtn;
     }
 
-    function updateAdminButtons() {
+    function syncBottomBannerFromSettings() {
+      const isAr = state.lang === 'ar';
       const t = I18N[state.lang];
-      document.getElementById('adminBtnLabel').textContent = state.isAdmin ? t.adminLogout : t.adminLogin;
-      const ccBtn = document.getElementById('openControlCenterBtn');
-      ccBtn.classList.toggle('hidden', !state.isAdmin);
-      ccBtn.classList.toggle('flex', state.isAdmin);
-      document.getElementById('controlCenterBtnLabel').textContent = t.controlCenterBtn;
-      document.getElementById('ccOrdersCount').textContent = String(state.orders.length);
+      const s = state.bannerSettings || {};
 
-      const editQvBtn = document.getElementById('qvEditProductBtn');
-      editQvBtn.classList.toggle('hidden', !state.isAdmin);
-      editQvBtn.textContent = t.editProduct;
+      const eyebrow = isAr
+        ? (s.bottomEyebrowAr || s.secondaryEyebrowAr || t.secondaryEyebrow)
+        : (s.bottomEyebrowEn || s.secondaryEyebrowEn || t.secondaryEyebrow);
+
+      const title = isAr
+        ? (s.bottomTitleAr || s.secondaryTitleAr || t.secondaryTitle)
+        : (s.bottomTitleEn || s.secondaryTitleEn || t.secondaryTitle);
+
+      const copy = isAr
+        ? (s.bottomCopyAr || s.secondaryCopyAr || t.secondaryCopy)
+        : (s.bottomCopyEn || s.secondaryCopyEn || t.secondaryCopy);
+
+      document.getElementById('secondaryEyebrow').textContent = eyebrow;
+      document.getElementById('secondaryTitle').textContent = title;
+      document.getElementById('secondaryCopy').textContent = copy;
+
+      const customImg = s.bottomImageUrl || s.secondaryImageUrl || s.bottomBannerUrl || '';
+      const secImgEl = document.getElementById('secondaryBannerImg');
+      if (customImg && secImgEl && secImgEl.src !== customImg) {
+        secImgEl.src = customImg;
+      }
     }
 
     function applyLanguage() {
@@ -2872,25 +1983,8 @@
       document.getElementById('editorialBannerText').textContent = t.editorialBannerText;
       document.getElementById('editorialShopLooksBtn').textContent = t.editorialShopLooksBtn;
 
-      // Bottom Banner dynamic sync
-      document.getElementById('secondaryEyebrow').textContent = isAr
-        ? (state.bannerSettings.secondaryEyebrowAr || t.secondaryEyebrow)
-        : (state.bannerSettings.secondaryEyebrowEn || t.secondaryEyebrow);
-      document.getElementById('secondaryTitle').textContent = isAr
-        ? (state.bannerSettings.secondaryTitleAr || t.secondaryTitle)
-        : (state.bannerSettings.secondaryTitleEn || t.secondaryTitle);
-      document.getElementById('secondaryCopy').textContent = isAr
-        ? (state.bannerSettings.secondaryCopyAr || t.secondaryCopy)
-        : (state.bannerSettings.secondaryCopyEn || t.secondaryCopy);
-      document.getElementById('secondaryCtaBtn').textContent = isAr
-        ? (state.bannerSettings.secondaryCtaAr || t.secondaryCtaBtn)
-        : (state.bannerSettings.secondaryCtaEn || t.secondaryCtaBtn);
-
-      const secImgEl = document.getElementById('secondaryBannerImg');
-      const targetSecImg = state.bannerSettings.secondaryImage || DEFAULT_SECONDARY_BANNER_IMAGE;
-      if (secImgEl && secImgEl.src !== targetSecImg) {
-        secImgEl.src = targetSecImg;
-      }
+      syncBottomBannerFromSettings();
+      document.getElementById('secondaryCtaBtn').textContent = t.secondaryCtaBtn;
 
       document.getElementById('footerDesc').textContent = t.footerDesc;
       document.getElementById('footerCol1Title').textContent = t.footerCol1Title;
@@ -2940,13 +2034,8 @@
 
       populateGovernorateOptions();
       renderCheckoutSteps();
-      updateAdminButtons();
       renderCatalog();
       renderBagDrawer();
-      renderControlCenterProducts();
-      renderOrders();
-      renderMarketingTab();
-      renderReportsTab();
       if (state.quickViewProductId) {
         renderQuickView(state.quickViewProductId);
       }
@@ -3253,15 +2342,6 @@
       addBtn.disabled = stockCount <= 0;
       addBtn.classList.toggle('opacity-50', stockCount <= 0);
       addBtn.classList.toggle('cursor-not-allowed', stockCount <= 0);
-
-      const editBtn = document.getElementById('qvEditProductBtn');
-      editBtn.classList.toggle('hidden', !state.isAdmin);
-      editBtn.textContent = t.editProduct;
-      editBtn.onclick = () => {
-        const targetId = state.quickViewProductId;
-        closeQuickView();
-        openProductEditor(targetId);
-      };
     }
 
     function closeQuickView() {
@@ -3461,367 +2541,6 @@
       });
     }
 
-    function addAngleImageRow(anglesListEl, url = '', labelEn = 'Front', labelAr = 'أمام') {
-      const angleRow = document.createElement('div');
-      angleRow.className = 'angle-row grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-offwhite p-2 border border-hairline/80';
-
-      angleRow.innerHTML = `
-        <input type="text" value="${escapeHtml(labelEn)}" placeholder="Angle EN (e.g. Front)" class="ang-label-en px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-2" />
-        <input type="text" value="${escapeHtml(labelAr)}" placeholder="الزاوية (أمام/خلف)" class="ang-label-ar px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-2" />
-        <input type="text" value="${escapeHtml(url)}" placeholder="Image URL or upload" class="ang-img-url px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-5" />
-        <label class="px-2 py-1.5 bg-paper border border-hairline hover:border-obsidian text-[11px] text-center cursor-pointer sm:col-span-2">
-          Upload
-          <input type="file" accept="image/*" class="ang-file hidden" />
-        </label>
-        <button type="button" class="ang-remove px-1.5 py-1.5 text-[11px] text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer sm:col-span-1">✕</button>
-      `;
-
-      const fileInput = angleRow.querySelector('.ang-file');
-      const urlInput = angleRow.querySelector('.ang-img-url');
-      fileInput.addEventListener('change', async () => {
-        if (fileInput.files && fileInput.files[0]) {
-          urlInput.value = await compressImageFile(fileInput.files[0], 720, 0.68);
-          showToast(state.lang === 'ar' ? 'تم رفع وضغط الصورة' : 'Angle image compressed');
-        }
-      });
-
-      angleRow.querySelector('.ang-remove').addEventListener('click', () => {
-        if (anglesListEl.children.length > 1) {
-          angleRow.remove();
-        }
-      });
-
-      anglesListEl.appendChild(angleRow);
-    }
-
-    function addVariantRow(nameEn = '', nameAr = '', swatch = '#0B0B0C', imagesList = []) {
-      const container = document.getElementById('variantRowsContainer');
-      const card = document.createElement('div');
-      card.className = 'variant-card bg-paper p-3 border border-hairline space-y-2.5';
-
-      card.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2">
-          <input type="color" value="${swatch || '#0B0B0C'}" class="var-swatch w-9 h-8 border border-hairline cursor-pointer shrink-0" />
-          <input type="text" value="${escapeHtml(nameEn)}" placeholder="Color EN (e.g. Obsidian Black)" class="var-name-en flex-1 min-w-[120px] px-2.5 py-1.5 text-xs border border-hairline bg-offwhite" />
-          <input type="text" value="${escapeHtml(nameAr)}" placeholder="اسم اللون/الشكل عربي" class="var-name-ar flex-1 min-w-[120px] px-2.5 py-1.5 text-xs border border-hairline bg-offwhite" />
-          <button type="button" class="add-angle-btn px-2.5 py-1.5 bg-obsidian text-goldLight text-[10px] uppercase tracking-wideLabel cursor-pointer">+ زاوية / صورة</button>
-          <button type="button" class="var-remove px-2.5 py-1.5 text-xs text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer">حذف اللون</button>
-        </div>
-        <div class="angles-list space-y-1.5 ps-2 border-s-2 border-gold/60"></div>
-      `;
-
-      const anglesListEl = card.querySelector('.angles-list');
-      const normalizedImages = Array.isArray(imagesList) && imagesList.length
-        ? imagesList
-        : [
-            { url: '', label: { en: 'Front', ar: 'أمام' } },
-            { url: '', label: { en: 'Back', ar: 'خلف' } },
-            { url: '', label: { en: 'Side', ar: 'جنب' } }
-          ];
-
-      normalizedImages.forEach((imgObj, idx) => {
-        if (typeof imgObj === 'string') {
-          addAngleImageRow(anglesListEl, imgObj, `View ${idx + 1}`, `زاوية ${idx + 1}`);
-        } else {
-          addAngleImageRow(
-            anglesListEl,
-            imgObj.url || '',
-            imgObj.label?.en || `View ${idx + 1}`,
-            imgObj.label?.ar || `زاوية ${idx + 1}`
-          );
-        }
-      });
-
-      card.querySelector('.add-angle-btn').addEventListener('click', () => {
-        const nextNum = anglesListEl.children.length + 1;
-        addAngleImageRow(anglesListEl, '', `View ${nextNum}`, `زاوية ${nextNum}`);
-      });
-
-      card.querySelector('.var-remove').addEventListener('click', () => {
-        if (container.children.length > 1) card.remove();
-      });
-
-      container.appendChild(card);
-    }
-
-    function openProductEditor(productId = null) {
-      if (!state.isAdmin) return;
-      const modal = document.getElementById('productEditorModal');
-      const form = document.getElementById('productEditorForm');
-      form.reset();
-
-      const variantsBox = document.getElementById('variantRowsContainer');
-      variantsBox.innerHTML = '';
-
-      if (productId) {
-        const p = state.products.find((item) => item.id === productId);
-        if (!p) return;
-        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'تعديل المنتج والمخزون والصور' : 'Edit Product, Stock & Angles';
-        document.getElementById('editProdId').value = p.id;
-        document.getElementById('editTitleEn').value = p.title.en || '';
-        document.getElementById('editTitleAr').value = p.title.ar || '';
-        document.getElementById('editPriceEGP').value = p.priceEGP || 0;
-        document.getElementById('editCostEGP').value = p.costEGP || 0;
-        document.getElementById('editStockQty').value = getProductStock(p);
-        document.getElementById('editSizes').value = (p.sizes || ['M']).join(', ');
-        document.getElementById('editDescEn').value = p.description.en || '';
-        document.getElementById('editDescAr').value = p.description.ar || '';
-        document.getElementById('editStylingEn').value = p.styling.en || '';
-        document.getElementById('editStylingAr').value = p.styling.ar || '';
-        document.getElementById('deleteProductBtn').classList.remove('hidden');
-
-        document.querySelectorAll('.edit-cat-cb').forEach((cb) => {
-          cb.checked = (p.categories || []).includes(cb.value);
-        });
-
-        (p.colors || []).forEach((c) => {
-          const gal = getColorGallery(c, p.image || '');
-          addVariantRow(c.name?.en || 'Obsidian', c.name?.ar || 'أوبسيديان', c.swatch || '#0B0B0C', gal);
-        });
-      } else {
-        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'إضافة منتج جديد' : 'Add Product';
-        document.getElementById('editProdId').value = '';
-        document.getElementById('editCostEGP').value = 0;
-        document.getElementById('editStockQty').value = 25;
-        document.getElementById('deleteProductBtn').classList.add('hidden');
-        addVariantRow('Obsidian Black', 'أسود أوبسيديان', '#0B0B0C', [
-          { url: '', label: { en: 'Front', ar: 'أمام' } },
-          { url: '', label: { en: 'Back', ar: 'خلف' } },
-          { url: '', label: { en: 'Side', ar: 'جنب' } }
-        ]);
-        addVariantRow('Ivory & Gold', 'أبيض وذهبي', '#DFC078', [
-          { url: '', label: { en: 'Front', ar: 'أمام' } },
-          { url: '', label: { en: 'Back', ar: 'خلف' } }
-        ]);
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProductEditor() {
-      const modal = document.getElementById('productEditorModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderControlCenterProducts() {
-      const listEl = document.getElementById('ccProductsList');
-      if (!listEl) return;
-
-      const totalStock = state.products.reduce((sum, p) => sum + getProductStock(p), 0);
-      const lowStockCount = state.products.filter((p) => getProductStock(p) <= 5).length;
-
-      document.getElementById('ccTotalProductsCount').textContent = String(state.products.length);
-      document.getElementById('ccTotalStockCount').textContent = String(totalStock);
-      document.getElementById('ccLowStockCount').textContent = String(lowStockCount);
-
-      listEl.innerHTML = state.products.map((p) => {
-        const stock = getProductStock(p);
-        const title = p.title?.[state.lang] || p.title?.en || p.id;
-        const fallbackImg = createFallbackEditorialDataUrl(p.title?.en || 'HORUS', '#151518', '#C8A24A');
-        const thumb = getColorGallery(p.colors?.[0], p.image || fallbackImg)[0]?.url || fallbackImg;
-        const stockStatusClass = stock <= 0
-          ? 'bg-red-100 text-red-900 border-red-300'
-          : (stock <= 5 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-paper text-obsidian border-hairline');
-
-        return `
-          <div class="p-3.5 bg-offwhite border border-hairline rounded flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-[200px]">
-              <img src="${thumb}" alt="${escapeHtml(title)}" class="w-12 h-14 object-cover border border-hairline shrink-0" />
-              <div>
-                <p class="font-serif text-base text-obsidian leading-tight">${escapeHtml(title)}</p>
-                <p class="text-[11px] text-muted mt-0.5 tabular-nums">
-                  ${formatEGP(p.priceEGP)} • ${(p.sizes || ['M']).join(', ')}
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-1 rounded border text-xs font-semibold tabular-nums ${stockStatusClass}">
-                Stock: ${stock}
-              </span>
-              <button
-                type="button"
-                onclick="window.adjustProductStock('${p.id}', -1)"
-                class="w-7 h-7 rounded border border-hairline bg-paper hover:bg-obsidian hover:text-goldLight text-xs font-bold cursor-pointer"
-              >−</button>
-              <button
-                type="button"
-                onclick="window.adjustProductStock('${p.id}', 1)"
-                class="w-7 h-7 rounded border border-hairline bg-paper hover:bg-obsidian hover:text-goldLight text-xs font-bold cursor-pointer"
-              >+</button>
-              <button
-                type="button"
-                onclick="window.editProductFromControlCenter('${p.id}')"
-                class="px-3 py-1.5 rounded bg-obsidian text-goldLight hover:bg-charcoal text-[11px] font-medium cursor-pointer"
-              >
-                ${state.lang === 'ar' ? 'تعديل' : 'Edit'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderOrders() {
-      document.getElementById('ccOrdersCount').textContent = String(state.orders.length);
-      const container = document.getElementById('ordersListContainer');
-      if (!container) return;
-
-      const filteredOrders = state.orderFilter === 'all'
-        ? state.orders
-        : state.orders.filter((o) => (o.status || 'Pending') === state.orderFilter);
-
-      if (!filteredOrders.length) {
-        container.innerHTML = `<p class="text-xs text-muted">${state.lang === 'ar' ? 'لا توجد طلبات مطابقة للفلتر الحالي.' : 'No orders match the selected filter.'}</p>`;
-        return;
-      }
-
-      container.innerHTML = filteredOrders.map((ord) => {
-        const originalIdx = state.orders.findIndex((o) => o.id === ord.id);
-        const fallbackIdx = Math.max(0, state.orders.length - 1 - originalIdx);
-        const orderNum = escapeHtml(ord.orderNumber || `ORD-${1001 + fallbackIdx}`);
-        const currentStatus = ord.status || 'Pending';
-
-        const statusOptionsHtml = ORDER_STATUSES.map(
-          (st) => `<option value="${st}" ${currentStatus === st ? 'selected' : ''}>${st}</option>`
-        ).join('');
-
-        return `
-          <div class="p-4 bg-offwhite border border-hairline rounded space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-hairline/70">
-              <div>
-                <span class="text-xs font-bold text-obsidian">${orderNum}</span>
-                <span class="text-xs text-ink ms-2">${escapeHtml(ord.customerName || '')}</span>
-                <span class="text-[11px] text-muted ms-2" dir="ltr">${escapeHtml(ord.customerPhone || '')}</span>
-              </div>
-
-              <div class="flex items-center gap-2 flex-wrap">
-                <select
-                  onchange="window.updateOrderStatus('${ord.id}', this.value)"
-                  class="px-2.5 py-1.5 text-xs border border-hairline rounded bg-paper text-obsidian font-medium cursor-pointer"
-                >
-                  ${statusOptionsHtml}
-                </select>
-                <button
-                  type="button"
-                  onclick="window.updateOrderStatus('${ord.id}', 'Confirmed')"
-                  class="px-2.5 py-1.5 rounded bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-medium cursor-pointer"
-                >
-                  ${state.lang === 'ar' ? 'قبول' : 'Accept'}
-                </button>
-                <button
-                  type="button"
-                  onclick="window.updateOrderStatus('${ord.id}', 'Cancelled')"
-                  class="px-2.5 py-1.5 rounded bg-red-800 hover:bg-red-900 text-white text-[11px] font-medium cursor-pointer"
-                >
-                  ${state.lang === 'ar' ? 'رفض' : 'Reject'}
-                </button>
-                <button
-                  type="button"
-                  onclick="window.printThermalWaybill('${ord.id}')"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 rounded text-xs font-medium cursor-pointer"
-                >
-                  <span>${state.lang === 'ar' ? 'طباعة بوليصة (80×60)' : 'Print Waybill'}</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="text-[11px] font-medium text-ink">${state.lang === 'ar' ? 'رقم الشحنة / التتبع:' : 'Tracking #:'}</label>
-              <input
-                id="tracking-input-${ord.id}"
-                type="text"
-                value="${escapeHtml(ord.trackingNumber || '')}"
-                placeholder="${state.lang === 'ar' ? 'أدخل رقم البوليصة أو الشحنة...' : 'Enter carrier tracking code...'}"
-                class="px-2.5 py-1 text-xs border border-hairline rounded bg-paper text-ink flex-1 min-w-[180px]"
-              />
-              <button
-                type="button"
-                onclick="window.saveOrderTracking('${ord.id}')"
-                class="px-3 py-1 rounded bg-obsidian text-goldLight text-[11px] font-medium cursor-pointer"
-              >
-                ${state.lang === 'ar' ? 'حفظ الرقم' : 'Save'}
-              </button>
-            </div>
-
-            ${buildWaybillTableHTML(ord, fallbackIdx)}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderMarketingTab() {
-      document.getElementById('mktAnnEn').value = state.bannerSettings.announcementEn || '';
-      document.getElementById('mktAnnAr').value = state.bannerSettings.announcementAr || '';
-      document.getElementById('mktHeroTitleEn').value = state.bannerSettings.heroTitleEn || '';
-      document.getElementById('mktHeroTitleAr').value = state.bannerSettings.heroTitleAr || '';
-      document.getElementById('mktHeroSubEn').value = state.bannerSettings.heroSubtitleEn || '';
-      document.getElementById('mktHeroSubAr').value = state.bannerSettings.heroSubtitleAr || '';
-
-      document.getElementById('mktSecEyebrowEn').value = state.bannerSettings.secondaryEyebrowEn || '';
-      document.getElementById('mktSecEyebrowAr').value = state.bannerSettings.secondaryEyebrowAr || '';
-      document.getElementById('mktSecTitleEn').value = state.bannerSettings.secondaryTitleEn || '';
-      document.getElementById('mktSecTitleAr').value = state.bannerSettings.secondaryTitleAr || '';
-      document.getElementById('mktSecCopyEn').value = state.bannerSettings.secondaryCopyEn || '';
-      document.getElementById('mktSecCopyAr').value = state.bannerSettings.secondaryCopyAr || '';
-      document.getElementById('mktSecCtaEn').value = state.bannerSettings.secondaryCtaEn || '';
-      document.getElementById('mktSecCtaAr').value = state.bannerSettings.secondaryCtaAr || '';
-      document.getElementById('mktSecImgUrl').value = state.bannerSettings.secondaryImage || DEFAULT_SECONDARY_BANNER_IMAGE;
-
-      const listEl = document.getElementById('couponsListContainer');
-      if (!listEl) return;
-
-      if (!state.coupons.length) {
-        listEl.innerHTML = `<p class="text-xs text-muted">لا توجد كوبونات مضافة حالياً.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = state.coupons.map((cpn) => {
-        const expired = isCouponExpired(cpn);
-        const active = cpn.active !== false;
-        const valText = cpn.type === 'percent' ? `${cpn.value}%` : `${Number(cpn.value || 0).toLocaleString('en-US')} EGP`;
-        const minText = Number(cpn.minSubtotal || 0) > 0 ? `Min: ${Number(cpn.minSubtotal).toLocaleString('en-US')} EGP` : 'No min';
-        const expText = cpn.expiresAt ? `Exp: ${cpn.expiresAt}` : 'No expiry';
-        const docId = cpn.id || cpn.code;
-
-        return `
-          <div class="p-3 bg-paper border border-hairline rounded flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <span class="font-bold text-obsidian px-2 py-0.5 bg-offwhite border border-hairline rounded">${escapeHtml(cpn.code)}</span>
-              <span class="font-semibold text-goldDark">${valText}</span>
-              <span class="text-[11px] text-muted">${minText} • ${expText}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-medium ${
-                expired
-                  ? 'bg-red-100 text-red-800'
-                  : (active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700')
-              }">
-                ${expired ? 'Expired' : (active ? 'Active' : 'Disabled')}
-              </span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                onclick="window.toggleCouponActive('${docId}', ${active})"
-                class="px-2.5 py-1 rounded border border-hairline hover:border-obsidian text-[11px] cursor-pointer"
-              >
-                ${active ? 'Disable' : 'Enable'}
-              </button>
-              <button
-                type="button"
-                onclick="window.deleteCouponDoc('${docId}')"
-                class="px-2.5 py-1 rounded border border-red-200 text-red-700 hover:bg-red-50 text-[11px] cursor-pointer"
-              >
-                Delete
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toastNotification');
@@ -3837,63 +2556,6 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
-
-      const adminBtn = document.getElementById('adminToggleBtn');
-      const brandHomeLink = document.getElementById('brandHomeLink');
-      let longPressTimer = null;
-      let longPressTriggered = false;
-      let logoClickCount = 0;
-
-      if (state.isAdmin) {
-        adminBtn.classList.remove('hidden');
-      }
-
-      const revealAdminBtn = () => {
-        adminBtn.classList.remove('hidden');
-        showToast(state.lang === 'ar' ? 'تم إظهار زر الإدارة' : 'Admin button revealed');
-      };
-
-      const hideAdminBtn = () => {
-        adminBtn.classList.add('hidden');
-        showToast(state.lang === 'ar' ? 'تم إخفاء زر الإدارة' : 'Admin button hidden');
-      };
-
-      const startLongPress = () => {
-        longPressTriggered = false;
-        clearTimeout(longPressTimer);
-        longPressTimer = setTimeout(() => {
-          longPressTriggered = true;
-          logoClickCount = 0;
-          revealAdminBtn();
-        }, 5000);
-      };
-
-      const cancelLongPress = () => {
-        clearTimeout(longPressTimer);
-      };
-
-      brandHomeLink.addEventListener('mousedown', startLongPress);
-      brandHomeLink.addEventListener('touchstart', startLongPress, { passive: true });
-      ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((evt) => {
-        brandHomeLink.addEventListener(evt, cancelLongPress);
-      });
-
-      brandHomeLink.addEventListener('click', (e) => {
-        if (longPressTriggered) {
-          e.preventDefault();
-          longPressTriggered = false;
-          return;
-        }
-        logoClickCount++;
-        if (logoClickCount >= 5) {
-          logoClickCount = 0;
-          if (adminBtn.classList.contains('hidden')) {
-            revealAdminBtn();
-          } else {
-            hideAdminBtn();
-          }
-        }
-      });
 
       document.getElementById('toggleOrderSummaryBtn').addEventListener('click', () => {
         state.summaryExpanded = !state.summaryExpanded;
@@ -4092,7 +2754,7 @@
 
         const { rawSubtotal, discount, finalTotal } = calculateBagTotals();
         const fullAddress = `${street}، ${district}، مبنى ${building}`;
-        const nextOrderNumber = `ORD-${1001 + state.orders.length}`;
+        const nextOrderNumber = `ORD-${1001 + state.ordersCount}`;
 
         const orderDoc = {
           orderNumber: nextOrderNumber,
@@ -4163,237 +2825,10 @@
         }
       });
 
-      adminBtn.addEventListener('click', () => {
-        if (state.isAdmin) {
-          state.isAdmin = false;
-          sessionStorage.removeItem('horus_admin_2026');
-          updateAdminButtons();
-          showToast(state.lang === 'ar' ? 'تم خروج الإدارة' : 'Admin locked');
-          return;
-        }
-        const pin = prompt('PIN:');
-        if (pin === ADMIN_PIN) {
-          state.isAdmin = true;
-          sessionStorage.setItem('horus_admin_2026', '1');
-          updateAdminButtons();
-          showToast(state.lang === 'ar' ? 'تم تفعيل وضع الإدارة' : 'Admin mode unlocked');
-        } else if (pin !== null) {
-          showToast(state.lang === 'ar' ? 'الرقم السري غير صحيح' : 'Invalid PIN');
-        }
-      });
-
-      const ccModal = document.getElementById('controlCenterModal');
-      const switchCcTab = (tabName) => {
-        document.getElementById('ccProductsTab').classList.toggle('hidden', tabName !== 'products');
-        document.getElementById('ccOrdersTab').classList.toggle('hidden', tabName !== 'orders');
-        document.getElementById('ccMarketingTab').classList.toggle('hidden', tabName !== 'marketing');
-        document.getElementById('ccReportsTab').classList.toggle('hidden', tabName !== 'reports');
-
-        const activeCls = 'px-3.5 py-2 rounded text-xs font-medium bg-gold text-obsidian cursor-pointer';
-        const inactiveCls = 'px-3.5 py-2 rounded text-xs font-medium bg-charcoal text-offwhite hover:text-goldLight border border-gold/30 cursor-pointer';
-
-        document.getElementById('ccTabProductsBtn').className = tabName === 'products' ? activeCls : inactiveCls;
-        document.getElementById('ccTabOrdersBtn').className = tabName === 'orders' ? activeCls : inactiveCls;
-        document.getElementById('ccTabMarketingBtn').className = tabName === 'marketing' ? activeCls : inactiveCls;
-        document.getElementById('ccTabReportsBtn').className = tabName === 'reports' ? activeCls : inactiveCls;
-
-        if (tabName === 'marketing') {
-          renderMarketingTab();
-        } else if (tabName === 'reports') {
-          renderReportsTab();
-        }
-      };
-
-      document.getElementById('openControlCenterBtn').addEventListener('click', () => {
-        if (!state.isAdmin) return;
-        renderControlCenterProducts();
-        renderOrders();
-        renderMarketingTab();
-        renderReportsTab();
-        switchCcTab('products');
-        ccModal.classList.remove('hidden');
-        ccModal.classList.add('flex');
-      });
-
-      document.getElementById('closeControlCenterBtn').addEventListener('click', () => {
-        ccModal.classList.add('hidden');
-        ccModal.classList.remove('flex');
-      });
-
-      document.getElementById('ccTabProductsBtn').addEventListener('click', () => switchCcTab('products'));
-      document.getElementById('ccTabOrdersBtn').addEventListener('click', () => switchCcTab('orders'));
-      document.getElementById('ccTabMarketingBtn').addEventListener('click', () => switchCcTab('marketing'));
-      document.getElementById('ccTabReportsBtn').addEventListener('click', () => switchCcTab('reports'));
-      document.getElementById('ccNewProductBtn').addEventListener('click', () => openProductEditor(null));
-      document.getElementById('exportOrdersCsvBtn').addEventListener('click', exportOrdersCsv);
-
-      // Bottom banner image file upload & reset handlers
-      document.getElementById('mktSecImgFile').addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const compressed = await compressImageFile(file, 1080, 0.72);
-        document.getElementById('mktSecImgUrl').value = compressed;
-        showToast(state.lang === 'ar' ? 'تم رفع وضغط صورة البانر السفلي' : 'Bottom banner image compressed');
-      });
-
-      document.getElementById('mktSecImgResetBtn').addEventListener('click', () => {
-        document.getElementById('mktSecImgUrl').value = DEFAULT_SECONDARY_BANNER_IMAGE;
-        showToast(state.lang === 'ar' ? 'تمت استعادة الصورة الافتراضية' : 'Default image restored');
-      });
-
-      document.getElementById('bannerSettingsForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!state.isAdmin) return;
-        const secImgVal = document.getElementById('mktSecImgUrl').value.trim() || DEFAULT_SECONDARY_BANNER_IMAGE;
-        const nextSettings = {
-          announcementEn: document.getElementById('mktAnnEn').value.trim() || I18N.en.announcement,
-          announcementAr: document.getElementById('mktAnnAr').value.trim() || I18N.ar.announcement,
-          heroTitleEn: document.getElementById('mktHeroTitleEn').value.trim() || I18N.en.heroTitle,
-          heroTitleAr: document.getElementById('mktHeroTitleAr').value.trim() || I18N.ar.heroTitle,
-          heroSubtitleEn: document.getElementById('mktHeroSubEn').value.trim() || I18N.en.heroSubtitle,
-          heroSubtitleAr: document.getElementById('mktHeroSubAr').value.trim() || I18N.ar.heroSubtitle,
-          secondaryEyebrowEn: document.getElementById('mktSecEyebrowEn').value.trim() || I18N.en.secondaryEyebrow,
-          secondaryEyebrowAr: document.getElementById('mktSecEyebrowAr').value.trim() || I18N.ar.secondaryEyebrow,
-          secondaryTitleEn: document.getElementById('mktSecTitleEn').value.trim() || I18N.en.secondaryTitle,
-          secondaryTitleAr: document.getElementById('mktSecTitleAr').value.trim() || I18N.ar.secondaryTitle,
-          secondaryCopyEn: document.getElementById('mktSecCopyEn').value.trim() || I18N.en.secondaryCopy,
-          secondaryCopyAr: document.getElementById('mktSecCopyAr').value.trim() || I18N.ar.secondaryCopy,
-          secondaryCtaEn: document.getElementById('mktSecCtaEn').value.trim() || I18N.en.secondaryCtaBtn,
-          secondaryCtaAr: document.getElementById('mktSecCtaAr').value.trim() || I18N.ar.secondaryCtaBtn,
-          secondaryImage: secImgVal,
-          updatedAt: Date.now()
-        };
-        state.bannerSettings = nextSettings;
-        applyLanguage();
-        await setDoc(settingsDocRef, nextSettings, { merge: true }).catch(() => {});
-        showToast(state.lang === 'ar' ? 'تم حفظ إعدادات البانر العلوي والسفلي' : 'Top & bottom banner settings saved');
-      });
-
-      document.getElementById('createCouponForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!state.isAdmin) return;
-        const code = document.getElementById('cpnCode').value.trim().toUpperCase();
-        const type = document.getElementById('cpnType').value;
-        const value = Number(document.getElementById('cpnValue').value || 0);
-        const minSubtotal = Number(document.getElementById('cpnMinSubtotal').value || 0);
-        const expiresAt = document.getElementById('cpnExpiresAt').value || '';
-
-        if (!code || value <= 0) return;
-
-        await setDoc(doc(db, 'coupons', code), {
-          code,
-          type,
-          value,
-          minSubtotal,
-          expiresAt,
-          active: true,
-          createdAt: Date.now()
-        }).catch(() => {});
-
-        e.target.reset();
-        document.getElementById('cpnMinSubtotal').value = '0';
-        showToast(state.lang === 'ar' ? `تم حفظ الكوبون ${code}` : `Coupon ${code} saved`);
-      });
-
-      document.querySelectorAll('.order-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.orderFilter = btn.getAttribute('data-order-filter') || 'all';
-          document.querySelectorAll('.order-filter-btn').forEach((b) => {
-            const active = b.getAttribute('data-order-filter') === state.orderFilter;
-            b.className = active
-              ? 'order-filter-btn px-3 py-1.5 rounded bg-obsidian text-goldLight font-medium cursor-pointer'
-              : 'order-filter-btn px-3 py-1.5 rounded bg-offwhite text-ink border border-hairline cursor-pointer';
-          });
-          renderOrders();
-        });
-      });
-
-      document.getElementById('addVariantRowBtn').addEventListener('click', () => addVariantRow('', '', '#0B0B0C', []));
-      document.getElementById('closeProductEditorBtn').addEventListener('click', closeProductEditor);
-      document.getElementById('cancelProductEditorBtn').addEventListener('click', closeProductEditor);
-
-      document.getElementById('deleteProductBtn').addEventListener('click', async () => {
-        const id = document.getElementById('editProdId').value;
-        if (!id || !state.isAdmin) return;
-        await deleteDoc(doc(db, 'products', id)).catch(() => {});
-        closeProductEditor();
-        showToast(state.lang === 'ar' ? 'تم حذف المنتج' : 'Product deleted');
-      });
-
-      document.getElementById('productEditorForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!state.isAdmin) return;
-
-        const existingId = document.getElementById('editProdId').value;
-        const id = existingId || ('hw-' + Date.now());
-        const titleEn = document.getElementById('editTitleEn').value.trim();
-        const titleAr = document.getElementById('editTitleAr').value.trim();
-        const priceEGP = Number(document.getElementById('editPriceEGP').value);
-        const costEGP = Number(document.getElementById('editCostEGP').value || 0);
-        const stock = Math.max(0, Number(document.getElementById('editStockQty').value || 0));
-        const sizes = document.getElementById('editSizes').value.split(',').map((s) => s.trim()).filter(Boolean);
-        const categories = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map((cb) => cb.value);
-
-        const variantCards = Array.from(document.querySelectorAll('#variantRowsContainer > .variant-card'));
-        const colors = variantCards.map((card) => {
-          const swatch = card.querySelector('.var-swatch').value || '#0B0B0C';
-          const nEn = card.querySelector('.var-name-en').value.trim() || 'Obsidian';
-          const nAr = card.querySelector('.var-name-ar').value.trim() || 'أوبسيديان';
-
-          const angleRows = Array.from(card.querySelectorAll('.angles-list > .angle-row'));
-          const images = angleRows.map((arow, idx) => {
-            const aEn = arow.querySelector('.ang-label-en').value.trim() || `View ${idx + 1}`;
-            const aAr = arow.querySelector('.ang-label-ar').value.trim() || `زاوية ${idx + 1}`;
-            const rawUrl = arow.querySelector('.ang-img-url').value.trim();
-            const finalUrl = rawUrl || createFallbackEditorialDataUrl(`${titleEn} (${aEn})`, swatch, '#C8A24A');
-            return { url: finalUrl, label: { en: aEn, ar: aAr } };
-          });
-
-          return {
-            name: { en: nEn, ar: nAr },
-            swatch,
-            image: images[0]?.url || createFallbackEditorialDataUrl(`${titleEn} ${nEn}`, swatch, '#C8A24A'),
-            images
-          };
-        });
-
-        const payload = {
-          id,
-          categories: categories.length ? categories : ['new'],
-          priceEGP,
-          costEGP,
-          stock,
-          tag: { en: 'Collection', ar: 'المجموعة' },
-          title: { en: titleEn, ar: titleAr },
-          categoryLabel: { en: (categories[0] || 'Collection').toUpperCase(), ar: (categories[0] || 'المجموعة') },
-          description: {
-            en: document.getElementById('editDescEn').value.trim(),
-            ar: document.getElementById('editDescAr').value.trim()
-          },
-          styling: {
-            en: document.getElementById('editStylingEn').value.trim(),
-            ar: document.getElementById('editStylingAr').value.trim()
-          },
-          colors,
-          image: colors[0]?.image || createFallbackEditorialDataUrl(titleEn, '#151518', '#C8A24A'),
-          sizes: sizes.length ? sizes : ['M'],
-          updatedAt: Date.now()
-        };
-
-        await setDoc(doc(db, 'products', id), payload).catch(() => {});
-        closeProductEditor();
-        showToast(state.lang === 'ar' ? 'تم حفظ المنتج والمخزون والصور' : 'Product, stock & angles saved');
-      });
-
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (state.quickViewProductId) closeQuickView();
           else if (isBagOpen()) closeBag();
-          else if (!document.getElementById('productEditorModal').classList.contains('hidden')) closeProductEditor();
-          else {
-            ccModal.classList.add('hidden');
-            ccModal.classList.remove('flex');
-          }
         }
       });
 
@@ -4407,13 +2842,7 @@
             persistLocalState();
             renderCatalog();
             renderBagDrawer();
-            renderControlCenterProducts();
-            renderReportsTab();
             if (state.quickViewProductId) renderQuickView(state.quickViewProductId);
-          } else if (state.isAdmin) {
-            DEFAULT_PRODUCTS.forEach((p) => {
-              setDoc(doc(db, 'products', p.id), p).catch(() => {});
-            });
           }
           document.getElementById('syncBadge').textContent = state.lang === 'ar' ? 'مرتبط بـ Firebase' : 'Firebase Synced';
         },
@@ -4423,19 +2852,11 @@
       );
 
       onSnapshot(
-        query(ordersColRef, orderBy('createdAt', 'desc')),
+        ordersColRef,
         (snap) => {
-          state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderOrders();
-          renderReportsTab();
+          state.ordersCount = snap.size;
         },
-        () => {
-          onSnapshot(ordersColRef, (snap) => {
-            state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderOrders();
-            renderReportsTab();
-          });
-        }
+        () => {}
       );
 
       onSnapshot(
@@ -4445,13 +2866,7 @@
             state.coupons = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           } else {
             state.coupons = Object.values(DEFAULT_PROMO_CODES);
-            if (state.isAdmin) {
-              Object.values(DEFAULT_PROMO_CODES).forEach((cpn) => {
-                setDoc(doc(db, 'coupons', cpn.code), cpn).catch(() => {});
-              });
-            }
           }
-          renderMarketingTab();
           renderBagDrawer();
         }
       );
