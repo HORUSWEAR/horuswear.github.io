@@ -50,6 +50,7 @@
     body {
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     html[dir="rtl"] body {
@@ -58,6 +59,125 @@
 
     html[dir="ltr"] body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    /* ========== LIGHT & DARK BACKGROUND SWITCHER ========== */
+    body.theme-light {
+      background-color: #F8F7F4;
+      color: #111111;
+    }
+
+    body.theme-dark {
+      background-color: #0B0B0C;
+      color: #F8F7F4;
+    }
+
+    body.theme-dark #mainHeader {
+      background-color: rgba(11, 11, 12, 0.96);
+      border-color: #26262B;
+    }
+
+    body.theme-dark #mainHeader .md\:hidden.border-t {
+      background-color: #0B0B0C;
+      border-color: #26262B;
+    }
+
+    body.theme-dark .bg-paper {
+      background-color: #121215 !important;
+    }
+
+    body.theme-dark .bg-offwhite,
+    body.theme-dark .bg-offwhite\/50,
+    body.theme-dark .bg-offwhite\/60,
+    body.theme-dark .bg-offwhite\/80 {
+      background-color: #19191E !important;
+    }
+
+    body.theme-dark .text-ink,
+    body.theme-dark .text-obsidian {
+      color: #F8F7F4 !important;
+    }
+
+    body.theme-dark .text-muted {
+      color: #A4A4AC !important;
+    }
+
+    body.theme-dark .border-hairline,
+    body.theme-dark .border-hairline\/70,
+    body.theme-dark .border-hairline\/80 {
+      border-color: #2A2A30 !important;
+    }
+
+    body.theme-dark .divide-hairline > :not([hidden]) ~ :not([hidden]),
+    body.theme-dark .divide-hairline\/70 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #2A2A30 !important;
+    }
+
+    body.theme-dark input,
+    body.theme-dark select,
+    body.theme-dark textarea {
+      background-color: #18181D !important;
+      color: #F8F7F4 !important;
+      border-color: #32323A !important;
+    }
+
+    body.theme-dark input::placeholder {
+      color: #888892 !important;
+    }
+
+    body.theme-dark #langToggleBtn,
+    body.theme-dark #themeToggleBtn {
+      background-color: #18181D;
+      color: #F8F7F4;
+      border-color: #35353E;
+    }
+
+    body.theme-dark #langToggleBtn:hover,
+    body.theme-dark #themeToggleBtn:hover {
+      background-color: #25252C;
+      border-color: #C8A24A;
+    }
+
+    body.theme-dark #openBagBtn {
+      background-color: #F8F7F4;
+      color: #0B0B0C;
+      border-color: #F8F7F4;
+    }
+
+    body.theme-dark #openBagBtn #bagBtnLabel {
+      color: #0B0B0C;
+    }
+
+    body.theme-dark .nav-tab.border-obsidian {
+      border-color: #DFC078 !important;
+      color: #F8F7F4 !important;
+    }
+
+    body.theme-dark .mobile-nav-tab.bg-obsidian {
+      background-color: #F8F7F4 !important;
+      color: #0B0B0C !important;
+    }
+
+    body.theme-dark #heroShopBtn {
+      background-color: #F8F7F4 !important;
+      color: #0B0B0C !important;
+    }
+
+    body.theme-dark #qvAddToBagBtn {
+      background-color: #F8F7F4 !important;
+      color: #0B0B0C !important;
+      border-color: #F8F7F4 !important;
+    }
+
+    body.theme-dark #step1ContinueBtn {
+      background-color: #F8F7F4 !important;
+      color: #0B0B0C !important;
+      border-color: #F8F7F4 !important;
+    }
+
+    body.theme-dark #closeBagBtn {
+      background-color: #1F1F26 !important;
+      color: #F8F7F4 !important;
     }
 
     /* ========== CINEMATIC HORUS INTRO CURTAIN (FADE OUT) ========== */
@@ -246,7 +366,7 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-<body class="bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
+<body class="theme-light bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
 
   <!-- CINEMATIC INTRO SPLASH SCREEN -->
   <div id="horusIntroCurtain" role="presentation">
@@ -315,8 +435,17 @@
         <button data-nav-cat="editorial" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-editorial">Editorial</button>
       </nav>
 
-      <!-- Right: Language Toggle + Shopping Bag Trigger -->
+      <!-- Right: Light/Dark Theme Switcher + Language Toggle + Shopping Bag Trigger -->
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap justify-end">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full border border-hairline hover:border-gold text-[11px] font-medium tracking-wideLabel uppercase text-obsidian bg-offwhite transition-all cursor-pointer"
+          aria-label="Toggle Light and Dark Background"
+        >
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+
         <button
           id="langToggleBtn"
           type="button"
@@ -1143,6 +1272,8 @@
     const I18N = {
       en: {
         langToggle: 'العربية',
+        themeDark: 'Dark Mode',
+        themeLight: 'Light Mode',
         announcement: 'AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO & ALEXANDRIA DELIVERY OVER 3,500 EGP',
         nav: {
           all: 'All',
@@ -1235,6 +1366,8 @@
       },
       ar: {
         langToggle: 'English',
+        themeDark: 'وضع داكن',
+        themeLight: 'وضع فاتح',
         announcement: 'مجموعة الخريف والشتاء — كبسولة التراث الشمسي • توصيل مجاني في القاهرة والإسكندرية للطلبات فوق ٣,٥٠٠ ج.م',
         nav: {
           all: 'الكل',
@@ -1565,6 +1698,7 @@
 
     const state = {
       lang: 'en',
+      theme: localStorage.getItem('horus_theme_mode') === 'dark' ? 'dark' : 'light',
       activeCategory: 'all',
       products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
       ordersCount: 0,
@@ -1599,12 +1733,27 @@
       try {
         localStorage.setItem('horus_editorial_products_cache', JSON.stringify(state.products));
         localStorage.setItem('horus_editorial_bag_cache', JSON.stringify(state.bag));
+        localStorage.setItem('horus_theme_mode', state.theme);
         if (state.appliedPromoCode) {
           sessionStorage.setItem('horus_promo_code', state.appliedPromoCode);
         } else {
           sessionStorage.removeItem('horus_promo_code');
         }
       } catch (_) {}
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      const t = I18N[state.lang];
+      document.body.classList.toggle('theme-dark', isDark);
+      document.body.classList.toggle('theme-light', !isDark);
+      document.documentElement.style.backgroundColor = isDark ? '#0B0B0C' : '#F8F7F4';
+      document.documentElement.style.color = isDark ? '#F8F7F4' : '#111111';
+      const labelEl = document.getElementById('themeToggleLabel');
+      if (labelEl) {
+        labelEl.textContent = isDark ? t.themeLight : t.themeDark;
+      }
+      persistLocalState();
     }
 
     function getProductStock(product) {
@@ -1810,6 +1959,8 @@
       const t = I18N[state.lang];
 
       document.getElementById('langToggleLabel').textContent = t.langToggle;
+      applyTheme();
+
       const annText = isAr
         ? (state.bannerSettings.announcementAr || t.announcement)
         : (state.bannerSettings.announcementEn || t.announcement);
@@ -2429,6 +2580,11 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+      });
 
       document.getElementById('toggleOrderSummaryBtn').addEventListener('click', () => {
         state.summaryExpanded = !state.summaryExpanded;
