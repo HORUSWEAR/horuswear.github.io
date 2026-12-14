@@ -61,7 +61,6 @@
       font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
 
-    /* ========== LIGHT & DARK BACKGROUND SWITCHER ========== */
     body.theme-light {
       background-color: #F8F7F4;
       color: #111111;
@@ -158,17 +157,8 @@
       color: #0B0B0C !important;
     }
 
-    body.theme-dark #heroShopBtn {
-      background-color: #F8F7F4 !important;
-      color: #0B0B0C !important;
-    }
-
-    body.theme-dark #qvAddToBagBtn {
-      background-color: #F8F7F4 !important;
-      color: #0B0B0C !important;
-      border-color: #F8F7F4 !important;
-    }
-
+    body.theme-dark #heroShopBtn,
+    body.theme-dark #qvAddToBagBtn,
     body.theme-dark #step1ContinueBtn {
       background-color: #F8F7F4 !important;
       color: #0B0B0C !important;
@@ -180,7 +170,6 @@
       color: #F8F7F4 !important;
     }
 
-    /* ========== CINEMATIC HORUS INTRO CURTAIN (FADE OUT) ========== */
     #horusIntroCurtain {
       position: fixed;
       inset: 0;
@@ -332,7 +321,6 @@
         opacity: 1;
       }
     }
-    /* ================================================= */
 
     .editorial-img {
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
@@ -423,7 +411,6 @@
   <header id="mainHeader" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline transition-colors">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
 
-      <!-- Left: Brand Emblem + Wordmark -->
       <a href="#top" id="brandHomeLink" class="flex items-center gap-3 shrink-0 group focus:outline-none select-none">
         <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-obsidian shadow-sm flex items-center justify-center shrink-0">
           <img
@@ -440,7 +427,6 @@
         </div>
       </a>
 
-      <!-- Center: Category Navigation Tabs (Desktop & Tablet) -->
       <nav aria-label="Primary Categories" class="hidden md:flex items-center gap-5 lg:gap-7">
         <button data-nav-cat="all" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-obsidian text-obsidian font-medium transition-colors cursor-pointer" id="nav-all">All</button>
         <button data-nav-cat="new" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-new">New</button>
@@ -450,7 +436,6 @@
         <button data-nav-cat="editorial" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-editorial">Editorial</button>
       </nav>
 
-      <!-- Right: Light/Dark Theme Switcher + Language Toggle + Shopping Bag Trigger -->
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap justify-end">
         <button
           id="themeToggleBtn"
@@ -484,7 +469,6 @@
       </div>
     </div>
 
-    <!-- Mobile Horizontal Category Tabs -->
     <div class="md:hidden border-t border-hairline/70 bg-paper px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
       <button data-nav-cat="all" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-obsidian text-offwhite font-medium" id="mnav-all">All</button>
       <button data-nav-cat="new" class="mobile-nav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wideLabel bg-offwhite text-muted border border-hairline" id="mnav-new">New</button>
@@ -604,7 +588,6 @@
         </div>
       </div>
 
-      <!-- Editorial Feature Callout -->
       <div id="editorialNoteBanner" class="hidden mt-8 bg-obsidian text-offwhite p-6 sm:p-10 border border-gold/40">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-8">
@@ -628,11 +611,10 @@
         </div>
       </div>
 
-      <!-- Product Grid -->
       <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12"></div>
     </section>
 
-    <!-- BOTTOM BANNER: SYNCED LIVE FROM CONTROL CENTER -->
+    <!-- BOTTOM BANNER -->
     <section id="bottomBannerSection" aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
       <img
         id="secondaryBannerImg"
@@ -710,7 +692,7 @@
     </div>
   </footer>
 
-  <!-- INTERACTIVE PRODUCT QUICK-VIEW MODAL WITH MULTI-ANGLE GALLERY PER COLOR -->
+  <!-- QUICK-VIEW MODAL -->
   <div
     id="quickViewModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
@@ -730,7 +712,6 @@
         </svg>
       </button>
 
-      <!-- Left Column: Multi-Angle Main Image + Angle Arrows + Thumbnails Strip -->
       <div class="md:col-span-6 bg-offwhite flex flex-col justify-between border-b md:border-b-0 md:border-e border-hairline">
         <div class="relative flex-1 min-h-[310px] sm:min-h-[410px] overflow-hidden bg-offwhite group">
           <img
@@ -740,11 +721,9 @@
             class="w-full h-full object-cover transition-all duration-300"
           />
           <span id="qvTag" class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial"></span>
-
           <span id="qvAngleBadge" class="absolute bottom-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/85 text-offwhite text-[10px] tracking-wideLabel">
             Front • 1/1
           </span>
-
           <button
             id="qvPrevAngleBtn"
             type="button"
@@ -766,7 +745,6 @@
         <div id="qvThumbnailsRow" class="p-2.5 bg-paper border-t border-hairline flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
       </div>
 
-      <!-- Right Column: Details, Stock Info, Color Switcher & Sizes -->
       <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <p id="qvCategory" class="text-[11px] uppercase tracking-editorial text-goldDark font-medium"></p>
@@ -813,7 +791,7 @@
     </div>
   </div>
 
-  <!-- POST-CHECKOUT ORDER CONFIRMATION RECEIPT MODAL -->
+  <!-- RECEIPT MODAL -->
   <div
     id="receiptModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
@@ -841,9 +819,7 @@
       </div>
 
       <p id="receiptEmailStatus" class="text-xs bg-offwhite border border-hairline rounded px-3 py-2 text-ink leading-relaxed"></p>
-
       <div id="receiptCustomerInfo" class="text-xs space-y-1 text-muted border-b border-hairline pb-4"></div>
-
       <div id="receiptItemsList" class="divide-y divide-hairline border-b border-hairline"></div>
 
       <div class="space-y-1.5 text-xs">
@@ -881,17 +857,13 @@
   </div>
 
   <!-- SLIDE-OVER CHECKOUT DRAWER -->
-  <div
-    id="bagBackdrop"
-    class="fixed inset-0 z-50 hidden bg-obsidian/65 backdrop-blur-xs drawer-backdrop opacity-0"
-  ></div>
+  <div id="bagBackdrop" class="fixed inset-0 z-50 hidden bg-obsidian/65 backdrop-blur-xs drawer-backdrop opacity-0"></div>
 
   <aside
     id="bagDrawer"
     aria-label="Checkout"
     class="fixed top-0 bottom-0 right-0 rtl:right-auto rtl:left-0 z-50 w-full max-w-md bg-paper text-ink border-l rtl:border-l-0 rtl:border-r border-gold/40 shadow-2xl flex flex-col translate-x-full rtl:-translate-x-full drawer-panel-ltr"
   >
-    <!-- Top Brand Header Bar -->
     <div class="px-5 py-2.5 border-b border-hairline/80 flex items-center justify-between bg-paper shrink-0">
       <button
         id="closeBagBtn"
@@ -915,7 +887,6 @@
       </span>
     </div>
 
-    <!-- Collapsible Order Summary Bar -->
     <div class="border-b border-hairline bg-paper shrink-0">
       <button
         id="toggleOrderSummaryBtn"
@@ -935,10 +906,7 @@
       <div id="bagItemsContainer" class="hidden max-h-56 overflow-y-auto px-5 py-3 divide-y divide-hairline bg-offwhite/50 border-t border-hairline/70"></div>
     </div>
 
-    <!-- Scrollable Checkout Stack -->
     <div id="checkoutScrollArea" class="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 bg-offwhite/50">
-
-      <!-- STEP 1: Contact information -->
       <div id="step1Card" class="bg-paper border border-hairline rounded-lg p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
@@ -981,10 +949,7 @@
         </div>
       </div>
 
-      <!-- COMBINED STEP 2 & STEP 3 CARD -->
       <div class="bg-paper border border-hairline rounded-lg divide-y divide-hairline">
-
-        <!-- STEP 2: Delivery -->
         <div id="step2Card" class="p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -1027,7 +992,6 @@
               <p id="areaHelperText" class="text-[11px] text-muted mt-1">Select a governorate to change area</p>
             </div>
 
-            <!-- Live Shipping Fee Box -->
             <div class="p-2.5 rounded bg-offwhite border border-hairline flex items-center justify-between text-xs">
               <div>
                 <span id="shippingBoxLabel" class="text-muted block text-[11px]">Shipping Fee</span>
@@ -1066,7 +1030,6 @@
           </div>
         </div>
 
-        <!-- STEP 3: Payment -->
         <div id="step3Card" class="p-4 space-y-3">
           <div class="flex items-center gap-3">
             <span id="step3Badge" class="w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center">3</span>
@@ -1092,7 +1055,6 @@
         </div>
       </div>
 
-      <!-- DISCOUNTS CARD -->
       <div class="bg-paper border border-hairline rounded-lg p-4 space-y-2.5">
         <h3 id="discountsTitle" class="text-sm font-semibold text-ink">Discounts</h3>
         <label id="couponLabel" for="promoCodeInput" class="block text-xs text-muted">Gift card or coupon code</label>
@@ -1117,7 +1079,6 @@
         </div>
       </div>
 
-      <!-- ADD A NOTE TO THE ORDER TOGGLE -->
       <div class="bg-paper border border-hairline rounded-lg p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <span id="addNoteLabel" class="text-xs font-medium text-ink">Add a note to the order</span>
@@ -1144,7 +1105,6 @@
       <div id="bagStatusBanner" class="hidden p-3 bg-obsidian text-goldLight text-xs leading-relaxed rounded border border-gold/40"></div>
     </div>
 
-    <!-- STICKY BOTTOM TOTAL BAR -->
     <div class="px-5 py-3.5 bg-paper border-t border-hairline shrink-0">
       <div id="bagDiscountRow" class="hidden items-center justify-between text-[11px] text-goldDark font-medium mb-1">
         <span id="bagDiscountLabel">Discount</span>
@@ -1245,9 +1205,7 @@
     function initBrandLogo() {
       ["introLogoImg", "heroImage", "headerLogoImg", "bannerLogoImg", "footerLogoImg", "drawerBrandLogoImg"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) {
-          el.src = BRAND_LOGO_SRC;
-        }
+        if (el) el.src = BRAND_LOGO_SRC;
       });
     }
 
@@ -1264,13 +1222,10 @@
         dismissed = true;
         curtain.classList.add("intro-fade-out");
         document.body.style.overflow = "";
-        setTimeout(() => {
-          curtain.classList.add("intro-hidden");
-        }, 820);
+        setTimeout(() => curtain.classList.add("intro-hidden"), 820);
       };
 
-      const autoTimer = setTimeout(dismissIntro, 2800);
-
+      const autoTimer = setTimeout(dismissIntro, 2400);
       if (skipBtn) {
         skipBtn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -1278,7 +1233,6 @@
           dismissIntro();
         });
       }
-
       curtain.addEventListener("click", () => {
         clearTimeout(autoTimer);
         dismissIntro();
@@ -1290,34 +1244,12 @@
       c.width = 1200;
       c.height = 800;
       const ctx = c.getContext("2d");
-
       ctx.fillStyle = "#151518";
       ctx.fillRect(0, 0, 1200, 800);
-
-      ctx.fillStyle = "#0B0B0C";
-      ctx.beginPath();
-      ctx.ellipse(600, 410, 230, 285, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#C69C72";
-      ctx.beginPath();
-      ctx.ellipse(600, 405, 130, 175, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#B88C62";
-      ctx.beginPath();
-      ctx.ellipse(415, 420, 42, 75, -0.25, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#C8A24A";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(32, 32, 1136, 736);
-
       ctx.fillStyle = "#DFC078";
       ctx.font = "600 24px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("HORUS WEAR • HOODIE EDITORIAL", 600, 725);
-
+      ctx.fillText("HORUS WEAR • EDITORIAL", 600, 410);
       return c.toDataURL("image/jpeg", 0.85);
     };
 
@@ -1326,26 +1258,38 @@
       c.width = 900;
       c.height = 1125;
       const ctx = c.getContext("2d");
-
       ctx.fillStyle = bgHex;
       ctx.fillRect(0, 0, 900, 1125);
-
       ctx.strokeStyle = accentHex;
       ctx.lineWidth = 2;
       ctx.strokeRect(36, 36, 828, 1053);
-
       ctx.fillStyle = accentHex;
       ctx.font = "600 22px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(labelText, 450, 980);
-
       return c.toDataURL("image/jpeg", 0.82);
     };
 
+    function pickField(obj, keys, fallback = '') {
+      if (!obj || typeof obj !== 'object') return fallback;
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
+          return obj[k];
+        }
+      }
+      return fallback;
+    }
+
     function getBilingualText(val, fallback = '') {
-      if (!val) return fallback;
-      if (typeof val === 'string') return val;
-      return val[state.lang] || val.en || val.ar || fallback;
+      if (val === undefined || val === null) return fallback;
+      if (typeof val === 'string' || typeof val === 'number') return String(val);
+      if (typeof val === 'object') {
+        const chosen = val[state.lang] || val.en || val.ar;
+        if (chosen !== undefined && chosen !== null && String(chosen).trim() !== '') {
+          return String(chosen);
+        }
+      }
+      return fallback;
     }
 
     function getColorGallery(colorObj, fallbackImage) {
@@ -1643,18 +1587,11 @@
             name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' },
             swatch: '#0B0B0C',
             image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
-            images: [
-              { url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } },
-              { url: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80', label: { en: 'Side', ar: 'جنب' } }
-            ]
           },
           {
             name: { en: 'Brushed Gold Trim', ar: 'ذهبي مصقول' },
             swatch: '#C8A24A',
             image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
-            images: [
-              { url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } }
-            ]
           },
         ],
         sizes: ['S', 'M', 'L', 'XL'],
@@ -1824,21 +1761,7 @@
         defaultCarrier: '',
         zones: []
       },
-      bannerSettings: {
-        announcementEn: I18N.en.announcement,
-        announcementAr: I18N.ar.announcement,
-        heroTitleEn: I18N.en.heroTitle,
-        heroTitleAr: I18N.ar.heroTitle,
-        heroSubtitleEn: I18N.en.heroSubtitle,
-        heroSubtitleAr: I18N.ar.heroSubtitle,
-        bottomEyebrowEn: I18N.en.secondaryEyebrow,
-        bottomEyebrowAr: I18N.ar.secondaryEyebrow,
-        bottomTitleEn: I18N.en.secondaryTitle,
-        bottomTitleAr: I18N.ar.secondaryTitle,
-        bottomCopyEn: I18N.en.secondaryCopy,
-        bottomCopyAr: I18N.ar.secondaryCopy,
-        bottomImageUrl: '',
-      },
+      bannerSettings: {},
       bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
       appliedPromoCode: sessionStorage.getItem('horus_promo_code') || '',
       checkoutStep: 1,
@@ -2104,28 +2027,43 @@
       editStep2Btn.textContent = t.editBtn;
     }
 
-    function syncBottomBannerFromSettings() {
+    function applyBannerSettingsToDOM() {
       const isAr = state.lang === 'ar';
       const t = I18N[state.lang];
       const s = state.bannerSettings || {};
 
-      const eyebrow = isAr
-        ? (s.bottomEyebrowAr || s.secondaryEyebrowAr || t.secondaryEyebrow)
-        : (s.bottomEyebrowEn || s.secondaryEyebrowEn || t.secondaryEyebrow);
+      const ann = isAr
+        ? pickField(s, ['announcementAr', 'announcement_ar', 'topBarAr', 'announcement'], t.announcement)
+        : pickField(s, ['announcementEn', 'announcement_en', 'topBarEn', 'announcement'], t.announcement);
 
-      const title = isAr
-        ? (s.bottomTitleAr || s.secondaryTitleAr || t.secondaryTitle)
-        : (s.bottomTitleEn || s.secondaryTitleEn || t.secondaryTitle);
+      const heroTitle = isAr
+        ? pickField(s, ['heroTitleAr', 'hero_title_ar', 'heroTitle'], t.heroTitle)
+        : pickField(s, ['heroTitleEn', 'hero_title_en', 'heroTitle'], t.heroTitle);
 
-      const copy = isAr
-        ? (s.bottomCopyAr || s.secondaryCopyAr || t.secondaryCopy)
-        : (s.bottomCopyEn || s.secondaryCopyEn || t.secondaryCopy);
+      const heroSubtitle = isAr
+        ? pickField(s, ['heroSubtitleAr', 'hero_subtitle_ar', 'heroSubtitle'], t.heroSubtitle)
+        : pickField(s, ['heroSubtitleEn', 'hero_subtitle_en', 'heroSubtitle'], t.heroSubtitle);
 
-      document.getElementById('secondaryEyebrow').textContent = eyebrow;
-      document.getElementById('secondaryTitle').textContent = title;
-      document.getElementById('secondaryCopy').textContent = copy;
+      const bottomEyebrow = isAr
+        ? pickField(s, ['bottomEyebrowAr', 'secondaryEyebrowAr', 'bottomEyebrow'], t.secondaryEyebrow)
+        : pickField(s, ['bottomEyebrowEn', 'secondaryEyebrowEn', 'bottomEyebrow'], t.secondaryEyebrow);
 
-      const customImg = s.bottomImageUrl || s.secondaryImageUrl || s.bottomBannerUrl || '';
+      const bottomTitle = isAr
+        ? pickField(s, ['bottomTitleAr', 'secondaryTitleAr', 'bottomTitle'], t.secondaryTitle)
+        : pickField(s, ['bottomTitleEn', 'secondaryTitleEn', 'bottomTitle'], t.secondaryTitle);
+
+      const bottomCopy = isAr
+        ? pickField(s, ['bottomCopyAr', 'secondaryCopyAr', 'bottomCopy'], t.secondaryCopy)
+        : pickField(s, ['bottomCopyEn', 'secondaryCopyEn', 'bottomCopy'], t.secondaryCopy);
+
+      document.getElementById('announcementText').textContent = getBilingualText(ann, t.announcement);
+      document.getElementById('heroTitle').textContent = getBilingualText(heroTitle, t.heroTitle);
+      document.getElementById('heroSubtitle').textContent = getBilingualText(heroSubtitle, t.heroSubtitle);
+      document.getElementById('secondaryEyebrow').textContent = getBilingualText(bottomEyebrow, t.secondaryEyebrow);
+      document.getElementById('secondaryTitle').textContent = getBilingualText(bottomTitle, t.secondaryTitle);
+      document.getElementById('secondaryCopy').textContent = getBilingualText(bottomCopy, t.secondaryCopy);
+
+      const customImg = pickField(s, ['bottomImageUrl', 'secondaryImageUrl', 'bottomBannerUrl', 'bottomImage'], '');
       const secImgEl = document.getElementById('secondaryBannerImg');
       if (customImg && secImgEl && secImgEl.src !== customImg) {
         secImgEl.src = customImg;
@@ -2141,11 +2079,9 @@
       document.getElementById('receiptOrderNumber').textContent = `#${data.orderNumber}`;
 
       const emailStatusEl = document.getElementById('receiptEmailStatus');
-      if (data.customerEmail) {
-        emailStatusEl.textContent = `${t.receiptEmailSent} ${data.customerEmail}`;
-      } else {
-        emailStatusEl.textContent = t.receiptNoEmail;
-      }
+      emailStatusEl.textContent = data.customerEmail
+        ? `${t.receiptEmailSent} ${data.customerEmail}`
+        : t.receiptNoEmail;
 
       document.getElementById('receiptCustomerInfo').innerHTML = `
         <p class="font-medium text-obsidian">${data.customerName} • ${data.customerPhone}</p>
@@ -2153,8 +2089,7 @@
         <p>${data.paymentMethod}${data.shippingCarrier ? ` • ${data.shippingCarrier}` : ''}</p>
       `;
 
-      const listEl = document.getElementById('receiptItemsList');
-      listEl.innerHTML = data.items.map((it) => `
+      document.getElementById('receiptItemsList').innerHTML = data.items.map((it) => `
         <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
           <div>
             <p class="font-medium text-obsidian">${it.title}</p>
@@ -2177,7 +2112,6 @@
 
       document.getElementById('receiptShippingLabel').textContent = t.shippingLabel;
       document.getElementById('receiptShippingVal').textContent = formatEGP(data.shippingFee || 0, true);
-
       document.getElementById('receiptTotalLabel').textContent = t.totalLabel;
       document.getElementById('receiptTotalVal').textContent = formatEGP(data.total, true);
       document.getElementById('copyOrderNumBtn').textContent = t.copyOrderId;
@@ -2211,28 +2145,9 @@
 
       document.getElementById('langToggleLabel').textContent = t.langToggle;
       applyTheme();
-
-      const annText = isAr
-        ? (state.bannerSettings.announcementAr || t.announcement)
-        : (state.bannerSettings.announcementEn || t.announcement);
-      document.getElementById('announcementText').textContent = annText;
-
-      ['all', 'new', 'menswear', 'womenswear', 'essentials', 'editorial'].forEach((cat) => {
-        const dTab = document.getElementById(`nav-${cat}`);
-        const mTab = document.getElementById(`mnav-${cat}`);
-        const fLink = document.getElementById(`fcat-${cat}`);
-        if (dTab) dTab.textContent = t.nav[cat];
-        if (mTab) mTab.textContent = t.nav[cat];
-        if (fLink) fLink.textContent = t.nav[cat];
-      });
+      applyBannerSettingsToDOM();
 
       document.getElementById('heroEyebrow').textContent = t.heroEyebrow;
-      document.getElementById('heroTitle').textContent = isAr
-        ? (state.bannerSettings.heroTitleAr || t.heroTitle)
-        : (state.bannerSettings.heroTitleEn || t.heroTitle);
-      document.getElementById('heroSubtitle').textContent = isAr
-        ? (state.bannerSettings.heroSubtitleAr || t.heroSubtitle)
-        : (state.bannerSettings.heroSubtitleEn || t.heroSubtitle);
       document.getElementById('heroShopBtn').textContent = t.heroShopBtn;
       document.getElementById('heroEditorialBtn').textContent = t.heroEditorialBtn;
 
@@ -2247,13 +2162,21 @@
       document.getElementById('editorialBannerText').textContent = t.editorialBannerText;
       document.getElementById('editorialShopLooksBtn').textContent = t.editorialShopLooksBtn;
 
-      syncBottomBannerFromSettings();
       document.getElementById('secondaryCtaBtn').textContent = t.secondaryCtaBtn;
 
       document.getElementById('footerDesc').textContent = t.footerDesc;
       document.getElementById('footerCol1Title').textContent = t.footerCol1Title;
       document.getElementById('footerCol2Title').textContent = t.footerCol2Title;
       document.getElementById('footerConciergeText').textContent = t.footerConciergeText;
+
+      ['all', 'new', 'menswear', 'womenswear', 'essentials', 'editorial'].forEach((cat) => {
+        const dTab = document.getElementById(`nav-${cat}`);
+        const mTab = document.getElementById(`mnav-${cat}`);
+        const fLink = document.getElementById(`fcat-${cat}`);
+        if (dTab) dTab.textContent = t.nav[cat];
+        if (mTab) mTab.textContent = t.nav[cat];
+        if (fLink) fLink.textContent = t.nav[cat];
+      });
 
       document.getElementById('bagBtnLabel').textContent = t.bagTitle;
       document.getElementById('orderSummaryToggleLabel').textContent = t.orderSummaryToggle;
@@ -2504,8 +2427,7 @@
         this.src = fallbackImg;
       };
 
-      const angleBadge = document.getElementById('qvAngleBadge');
-      angleBadge.textContent = `${angleName ? angleName + ' • ' : ''}${state.qvSelectedImageIndex + 1}/${gallery.length}`;
+      document.getElementById('qvAngleBadge').textContent = `${angleName ? angleName + ' • ' : ''}${state.qvSelectedImageIndex + 1}/${gallery.length}`;
 
       const stockBadge = document.getElementById('qvStockBadge');
       if (stockCount <= 0) {
@@ -2658,9 +2580,7 @@
 
       backdrop.classList.add('opacity-0');
       drawer.classList.add('translate-x-full', 'rtl:-translate-x-full');
-      setTimeout(() => {
-        backdrop.classList.add('hidden');
-      }, 320);
+      setTimeout(() => backdrop.classList.add('hidden'), 320);
 
       if (!state.quickViewProductId && document.getElementById('receiptModal').classList.contains('hidden')) {
         document.body.style.overflow = '';
@@ -2680,11 +2600,9 @@
         return;
       }
 
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        state.bag.push({ productId, colorIndex, size, qty: 1 });
-      }
+      if (existing) existing.qty += 1;
+      else state.bag.push({ productId, colorIndex, size, qty: 1 });
+
       persistLocalState();
       renderBagDrawer();
       showToast(I18N[state.lang].addedToast);
@@ -2700,9 +2618,7 @@
         return;
       }
       item.qty += delta;
-      if (item.qty <= 0) {
-        state.bag.splice(index, 1);
-      }
+      if (item.qty <= 0) state.bag.splice(index, 1);
       persistLocalState();
       renderBagDrawer();
     }
@@ -2751,9 +2667,7 @@
 
         promoFeedbackRow.classList.remove('hidden');
         promoFeedbackRow.classList.add('flex');
-        const label = coupon.type === 'percent'
-          ? `${coupon.value}%`
-          : formatEGP(coupon.value);
+        const label = coupon.type === 'percent' ? `${coupon.value}%` : formatEGP(coupon.value);
         promoFeedbackText.textContent = `${coupon.code} (${label})`;
       } else {
         discountRow.classList.add('hidden');
@@ -2794,17 +2708,9 @@
             <div>
               <div class="flex items-start justify-between gap-2">
                 <h4 class="font-serif text-sm text-obsidian leading-snug truncate">${title}</h4>
-                <button
-                  type="button"
-                  data-remove-idx="${idx}"
-                  class="remove-item-btn text-[10px] text-muted hover:text-obsidian underline shrink-0 cursor-pointer"
-                >
-                  ${t.removeBtn}
-                </button>
+                <button type="button" data-remove-idx="${idx}" class="remove-item-btn text-[10px] text-muted hover:text-obsidian underline shrink-0 cursor-pointer">${t.removeBtn}</button>
               </div>
-              <p class="text-[10px] text-muted mt-0.5">
-                ${colName} • <span class="text-obsidian font-medium">${item.size}</span>
-              </p>
+              <p class="text-[10px] text-muted mt-0.5">${colName} • <span class="text-obsidian font-medium">${item.size}</span></p>
             </div>
             <div class="mt-2 flex items-center justify-between">
               <div class="inline-flex items-center border border-hairline bg-paper">
@@ -2820,7 +2726,6 @@
         row.querySelector('.remove-item-btn').addEventListener('click', () => removeBagItem(idx));
         row.querySelector('.dec-btn').addEventListener('click', () => updateBagQty(idx, -1));
         row.querySelector('.inc-btn').addEventListener('click', () => updateBagQty(idx, 1));
-
         container.appendChild(row);
       });
     }
@@ -2857,15 +2762,8 @@
 
       document.getElementById('step1ContinueBtn').addEventListener('click', () => {
         const t = I18N[state.lang];
-        if (!state.bag.length) {
-          showToast(t.bagRequiredMsg);
-          return;
-        }
-        const phone = document.getElementById('custPhone').value.trim();
-        if (!phone) {
-          showToast(t.phoneRequiredMsg);
-          return;
-        }
+        if (!state.bag.length) return showToast(t.bagRequiredMsg);
+        if (!document.getElementById('custPhone').value.trim()) return showToast(t.phoneRequiredMsg);
         state.checkoutStep = 2;
         renderCheckoutSteps();
       });
@@ -2883,11 +2781,7 @@
         const street = document.getElementById('custStreet').value.trim();
         const district = document.getElementById('custDistrict').value.trim();
         const building = document.getElementById('custBuilding').value.trim();
-
-        if (!name || !gov || !area || !street || !district || !building) {
-          showToast(t.deliveryRequiredMsg);
-          return;
-        }
+        if (!name || !gov || !area || !street || !district || !building) return showToast(t.deliveryRequiredMsg);
         state.checkoutStep = 3;
         renderCheckoutSteps();
       });
@@ -2914,20 +2808,9 @@
         const rawCode = document.getElementById('promoCodeInput').value.trim().toUpperCase();
         const coupon = findCouponByCode(rawCode);
         const { rawSubtotal } = calculateBagTotals();
-
-        if (!coupon || coupon.active === false) {
-          showToast(t.invalidPromo);
-          return;
-        }
-        if (isCouponExpired(coupon)) {
-          showToast(t.expiredPromo);
-          return;
-        }
-        if (rawSubtotal < Number(coupon.minSubtotal || 0)) {
-          showToast(t.minSubtotalPromo);
-          return;
-        }
-
+        if (!coupon || coupon.active === false) return showToast(t.invalidPromo);
+        if (isCouponExpired(coupon)) return showToast(t.expiredPromo);
+        if (rawSubtotal < Number(coupon.minSubtotal || 0)) return showToast(t.minSubtotalPromo);
         state.appliedPromoCode = coupon.code;
         persistLocalState();
         renderBagDrawer();
@@ -2954,21 +2837,17 @@
       });
 
       document.getElementById('resetFilterBtn').addEventListener('click', () => setActiveCategory('all'));
-
       document.getElementById('heroShopBtn').addEventListener('click', () => {
         setActiveCategory('new');
         document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-
       document.getElementById('heroEditorialBtn').addEventListener('click', () => {
         setActiveCategory('editorial');
         document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-
       document.getElementById('editorialShopLooksBtn').addEventListener('click', () => {
         document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-
       document.getElementById('secondaryCtaBtn').addEventListener('click', () => {
         setActiveCategory('essentials');
         document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2978,22 +2857,16 @@
       document.getElementById('quickViewModal').addEventListener('click', (e) => {
         if (e.target.id === 'quickViewModal') closeQuickView();
       });
-
       document.getElementById('closeReceiptBtn').addEventListener('click', closeReceiptModal);
       document.getElementById('receiptModal').addEventListener('click', (e) => {
         if (e.target.id === 'receiptModal') closeReceiptModal();
       });
-
       document.getElementById('copyOrderNumBtn').addEventListener('click', () => {
         if (!state.lastReceiptData?.orderNumber) return;
         navigator.clipboard?.writeText(state.lastReceiptData.orderNumber).catch(() => {});
         showToast(I18N[state.lang].copiedToast);
       });
-
-      document.getElementById('printReceiptBtn').addEventListener('click', () => {
-        window.print();
-      });
-
+      document.getElementById('printReceiptBtn').addEventListener('click', () => window.print());
       document.getElementById('qvAddToBagBtn').addEventListener('click', () => {
         if (!state.quickViewProductId) return;
         addToBag(state.quickViewProductId, state.qvSelectedColorIndex, state.qvSelectedSize);
@@ -3007,11 +2880,7 @@
 
       document.getElementById('confirmOrderBtn').addEventListener('click', async () => {
         const t = I18N[state.lang];
-        if (!state.bag.length) {
-          showToast(t.bagRequiredMsg);
-          return;
-        }
-
+        if (!state.bag.length) return showToast(t.bagRequiredMsg);
         const phone = document.getElementById('custPhone').value.trim();
         const name = document.getElementById('custName').value.trim();
         const gov = document.getElementById('custGovernorate').value;
@@ -3023,24 +2892,18 @@
         if (!phone) {
           state.checkoutStep = 1;
           renderCheckoutSteps();
-          showToast(t.phoneRequiredMsg);
-          return;
+          return showToast(t.phoneRequiredMsg);
         }
-
         if (!name || !gov || !area || !street || !district || !building) {
           state.checkoutStep = 2;
           renderCheckoutSteps();
-          showToast(t.deliveryRequiredMsg);
-          return;
+          return showToast(t.deliveryRequiredMsg);
         }
 
         for (const item of state.bag) {
           const prod = state.products.find((p) => p.id === item.productId);
           const avail = prod ? getProductStock(prod) : 0;
-          if (!prod || avail < item.qty) {
-            showToast(t.outOfStockMsg);
-            return;
-          }
+          if (!prod || avail < item.qty) return showToast(t.outOfStockMsg);
         }
 
         const items = state.bag.map((item) => {
@@ -3060,11 +2923,9 @@
         const { rawSubtotal, discount, shippingFee, shippingCarrier, finalTotal } = calculateBagTotals();
         const fullAddress = `${street}، ${district}، مبنى ${building}`;
         const nextOrderNumber = `ORD-${1001 + state.ordersCount}`;
-
         const itemsSummaryText = items
           .map((it) => `• ${it.title} (${it.color} / ${it.size}) × ${it.qty} — ${formatEGP(it.priceEGP * it.qty)}`)
           .join('\n');
-
         const fullDeliveryAddress = `${gov} - ${area}، ${fullAddress}`;
         const rawCustomerEmail = document.getElementById('custEmail').value.trim();
         const customerEmailVal = rawCustomerEmail || 'Not provided';
@@ -3103,7 +2964,6 @@
 
         try {
           await addDoc(ordersColRef, orderDoc);
-
           for (const item of state.bag) {
             const prod = state.products.find((p) => p.id === item.productId);
             if (prod) {
@@ -3115,7 +2975,6 @@
           if (window.emailjs) {
             try {
               window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
               await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_STORE_TEMPLATE_ID, {
                 order_number: nextOrderNumber,
                 customer_name: name,
@@ -3229,56 +3088,47 @@
           }
           document.getElementById('syncBadge').textContent = state.lang === 'ar' ? 'مرتبط بـ Firebase' : 'Firebase Synced';
         },
-        () => {
+        (err) => {
+          console.warn('Products snapshot warning:', err);
           document.getElementById('syncBadge').textContent = state.lang === 'ar' ? 'وضع محلي' : 'Local Cache';
         }
       );
 
-      onSnapshot(
-        ordersColRef,
-        (snap) => {
-          state.ordersCount = snap.size;
-        },
-        () => {}
-      );
+      onSnapshot(ordersColRef, (snap) => {
+        state.ordersCount = snap.size;
+      }, () => {});
 
-      onSnapshot(
-        couponsColRef,
-        (snap) => {
-          if (!snap.empty) {
-            state.coupons = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          } else {
-            state.coupons = Object.values(DEFAULT_PROMO_CODES);
-          }
+      onSnapshot(couponsColRef, (snap) => {
+        if (!snap.empty) {
+          state.coupons = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        } else {
+          state.coupons = Object.values(DEFAULT_PROMO_CODES);
+        }
+        renderBagDrawer();
+      }, () => {});
+
+      onSnapshot(settingsDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const freshData = docSnap.data() || {};
+          console.log('HORUS settingsDocRef live update:', freshData);
+          state.bannerSettings = freshData;
+          applyBannerSettingsToDOM();
+        }
+      }, (err) => {
+        console.warn('Settings snapshot warning:', err);
+      });
+
+      onSnapshot(shippingDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data() || {};
+          state.shippingConfig = {
+            defaultFee: Number(data.defaultFee ?? 60),
+            defaultCarrier: data.defaultCarrier || '',
+            zones: Array.isArray(data.zones) ? data.zones : []
+          };
           renderBagDrawer();
         }
-      );
-
-      onSnapshot(
-        settingsDocRef,
-        (docSnap) => {
-          if (docSnap.exists()) {
-            state.bannerSettings = { ...state.bannerSettings, ...docSnap.data() };
-            applyLanguage();
-          }
-        }
-      );
-
-      onSnapshot(
-        shippingDocRef,
-        (docSnap) => {
-          if (docSnap.exists()) {
-            const data = docSnap.data() || {};
-            state.shippingConfig = {
-              defaultFee: Number(data.defaultFee ?? 60),
-              defaultCarrier: data.defaultCarrier || '',
-              zones: Array.isArray(data.zones) ? data.zones : []
-            };
-            renderBagDrawer();
-          }
-        },
-        () => {}
-      );
+      }, () => {});
 
       applyLanguage();
     });
