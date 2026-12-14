@@ -2045,16 +2045,36 @@
         : pickField(s, ['heroSubtitleEn', 'hero_subtitle_en', 'heroSubtitle'], t.heroSubtitle);
 
       const bottomEyebrow = isAr
-        ? pickField(s, ['bottomEyebrowAr', 'secondaryEyebrowAr', 'bottomEyebrow'], t.secondaryEyebrow)
-        : pickField(s, ['bottomEyebrowEn', 'secondaryEyebrowEn', 'bottomEyebrow'], t.secondaryEyebrow);
+        ? pickField(s, ['bottomEyebrowAr', 'bottomKickerAr', 'secondaryEyebrowAr', 'bottomEyebrow'], t.secondaryEyebrow)
+        : pickField(s, ['bottomEyebrowEn', 'bottomKickerEn', 'secondaryEyebrowEn', 'bottomEyebrow'], t.secondaryEyebrow);
 
       const bottomTitle = isAr
         ? pickField(s, ['bottomTitleAr', 'secondaryTitleAr', 'bottomTitle'], t.secondaryTitle)
         : pickField(s, ['bottomTitleEn', 'secondaryTitleEn', 'bottomTitle'], t.secondaryTitle);
 
       const bottomCopy = isAr
-        ? pickField(s, ['bottomCopyAr', 'secondaryCopyAr', 'bottomCopy'], t.secondaryCopy)
-        : pickField(s, ['bottomCopyEn', 'secondaryCopyEn', 'bottomCopy'], t.secondaryCopy);
+        ? pickField(s, ['bottomCopyAr', 'bottomSubtitleAr', 'secondaryCopyAr', 'bottomCopy'], t.secondaryCopy)
+        : pickField(s, ['bottomCopyEn', 'bottomSubtitleEn', 'secondaryCopyEn', 'bottomCopy'], t.secondaryCopy);
+
+      const heritageEyebrow = isAr
+        ? pickField(s, ['heritageEyebrowAr', 'heritage_eyebrow_ar'], t.heritageLabel)
+        : pickField(s, ['heritageEyebrowEn', 'heritage_eyebrow_en'], t.heritageLabel);
+
+      const heritageTitle = isAr
+        ? pickField(s, ['heritageTitleAr', 'heritage_title_ar'], t.heritageTitle)
+        : pickField(s, ['heritageTitleEn', 'heritage_title_en'], t.heritageTitle);
+
+      const heritageBody = isAr
+        ? pickField(s, ['heritageBodyAr', 'heritage_body_ar'], t.heritageCopy)
+        : pickField(s, ['heritageBodyEn', 'heritage_body_en'], t.heritageCopy);
+
+      const catalogEyebrow = isAr
+        ? pickField(s, ['catalogEyebrowAr', 'catalog_eyebrow_ar'], t.catalogEyebrow)
+        : pickField(s, ['catalogEyebrowEn', 'catalog_eyebrow_en'], t.catalogEyebrow);
+
+      const catalogTitle = isAr
+        ? pickField(s, ['catalogTitleAr', 'catalog_title_ar'], '')
+        : pickField(s, ['catalogTitleEn', 'catalog_title_en'], '');
 
       document.getElementById('announcementText').textContent = getBilingualText(ann, t.announcement);
       document.getElementById('heroTitle').textContent = getBilingualText(heroTitle, t.heroTitle);
@@ -2062,6 +2082,18 @@
       document.getElementById('secondaryEyebrow').textContent = getBilingualText(bottomEyebrow, t.secondaryEyebrow);
       document.getElementById('secondaryTitle').textContent = getBilingualText(bottomTitle, t.secondaryTitle);
       document.getElementById('secondaryCopy').textContent = getBilingualText(bottomCopy, t.secondaryCopy);
+      document.getElementById('heritageLabel').textContent = getBilingualText(heritageEyebrow, t.heritageLabel);
+      document.getElementById('heritageTitle').textContent = getBilingualText(heritageTitle, t.heritageTitle);
+      document.getElementById('heritageCopy').textContent = getBilingualText(heritageBody, t.heritageCopy);
+      document.getElementById('catalogEyebrow').textContent = getBilingualText(catalogEyebrow, t.catalogEyebrow);
+
+      const catalogHeadingEl = document.getElementById('catalogHeading');
+      if (catalogHeadingEl) {
+        const customCatalogVal = getBilingualText(catalogTitle, '');
+        catalogHeadingEl.textContent = customCatalogVal.trim() !== ''
+          ? customCatalogVal.trim()
+          : (t.catalogHeadings[state.activeCategory] || t.catalogHeadings.all);
+      }
 
       const customImg = pickField(s, ['bottomImageUrl', 'secondaryImageUrl', 'bottomBannerUrl', 'bottomImage'], '');
       const secImgEl = document.getElementById('secondaryBannerImg');
@@ -2151,11 +2183,6 @@
       document.getElementById('heroShopBtn').textContent = t.heroShopBtn;
       document.getElementById('heroEditorialBtn').textContent = t.heroEditorialBtn;
 
-      document.getElementById('heritageLabel').textContent = t.heritageLabel;
-      document.getElementById('heritageTitle').textContent = t.heritageTitle;
-      document.getElementById('heritageCopy').textContent = t.heritageCopy;
-
-      document.getElementById('catalogEyebrow').textContent = t.catalogEyebrow;
       document.getElementById('resetFilterBtn').textContent = t.showAll;
 
       document.getElementById('editorialBannerTitle').textContent = t.editorialBannerTitle;
@@ -2268,7 +2295,13 @@
       const heading = document.getElementById('catalogHeading');
       const countEl = document.getElementById('catalogCount');
 
-      heading.textContent = t.catalogHeadings[state.activeCategory] || t.catalogHeadings.all;
+      const customCatalogTitle = state.lang === 'ar'
+        ? pickField(state.bannerSettings, ['catalogTitleAr', 'catalog_title_ar'], '')
+        : pickField(state.bannerSettings, ['catalogTitleEn', 'catalog_title_en'], '');
+
+      heading.textContent = String(customCatalogTitle).trim() !== ''
+        ? String(customCatalogTitle).trim()
+        : (t.catalogHeadings[state.activeCategory] || t.catalogHeadings.all);
 
       const filtered = state.activeCategory === 'all'
         ? state.products
