@@ -466,9 +466,9 @@
 
       <!-- TAB 3: MARKETING & COUPONS -->
       <div id="panelMarketing" class="hidden space-y-6">
-        <form id="bannerForm" class="bg-paper border border-hairline p-6 space-y-4">
+        <form id="bannerForm" class="bg-paper border border-hairline p-6 space-y-5">
           <div class="pb-3 border-b border-hairline flex items-center justify-between">
-            <h2 class="font-serif text-2xl text-obsidian">إدارة البانر العلوي والهيرو</h2>
+            <h2 class="font-serif text-2xl text-obsidian">إدارة البانر العلوي والهيرو ونصوص الواجهة</h2>
             <span class="text-[11px] uppercase tracking-wideLabel text-goldDark">storefrontSettings/main</span>
           </div>
 
@@ -499,9 +499,83 @@
             </div>
           </div>
 
+          <div class="pt-4 border-t border-hairline space-y-4">
+            <div>
+              <h3 class="text-sm font-bold text-obsidian">نصوص الحملة والأزرار وقسم التراث والكتالوج</h3>
+              <p class="text-[11px] text-muted mt-0.5">أي خانة تتركها فارغة ستحتفظ بالنص الافتراضي في المتجر تلقائياً</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-muted mb-1">شارة الحملة أعلى الهيرو (EN)</label>
+                <input id="mktHeroEyebrowEn" type="text" placeholder="CAMPAIGN 01 • SOLAR GEOMETRY" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">شارة الحملة أعلى الهيرو (AR)</label>
+                <input id="mktHeroEyebrowAr" type="text" placeholder="الحملة ٠١ • الهندسة الشمسية" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">زر الهيرو الأساسي (EN)</label>
+                <input id="mktHeroCtaPrimaryEn" type="text" placeholder="EXPLORE COLLECTION" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">زر الهيرو الأساسي (AR)</label>
+                <input id="mktHeroCtaPrimaryAr" type="text" placeholder="استكشف المجموعة" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">زر الهيرو الثانوي (EN)</label>
+                <input id="mktHeroCtaSecondaryEn" type="text" placeholder="EDITORIAL NOTES" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">زر الهيرو الثانوي (AR)</label>
+                <input id="mktHeroCtaSecondaryAr" type="text" placeholder="ملحوظات الإديتوريال" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">شارة قسم التراث (EN)</label>
+                <input id="mktHeritageEyebrowEn" type="text" placeholder="THE HORUS WEAR ATELIER" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">شارة قسم التراث (AR)</label>
+                <input id="mktHeritageEyebrowAr" type="text" placeholder="أتيليه حورس وير — HORUS WEAR" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان قسم التراث (EN)</label>
+                <input id="mktHeritageTitleEn" type="text" placeholder="Modern minimalism rooted in classical proportion." class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان قسم التراث (AR)</label>
+                <input id="mktHeritageTitleAr" type="text" placeholder="بساطة عصرية متجذرة في التناسب الكلاسيكي" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">وصف قسم التراث (EN)</label>
+                <input id="mktHeritageBodyEn" type="text" placeholder="Each piece is shaped with architectural discipline..." class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">وصف قسم التراث (AR)</label>
+                <input id="mktHeritageBodyAr" type="text" placeholder="كل قطعة مصممة بانضباط معماري يجمع بين الأقمشة السوداء العميقة..." class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">شارة الكتالوج (EN)</label>
+                <input id="mktCatalogEyebrowEn" type="text" placeholder="SEASONAL SELECTION" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">شارة الكتالوج (AR)</label>
+                <input id="mktCatalogEyebrowAr" type="text" placeholder="مختارات الموسم" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان الكتالوج (EN)</label>
+                <input id="mktCatalogTitleEn" type="text" placeholder="All Releases" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">عنوان الكتالوج (AR)</label>
+                <input id="mktCatalogTitleAr" type="text" placeholder="جميع الإصدارات" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
+              </div>
+            </div>
+          </div>
+
           <div class="flex justify-end pt-2">
             <button type="submit" class="px-6 py-2.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 text-xs uppercase tracking-editorial font-semibold cursor-pointer">
-              حفظ إعدادات البانر
+              حفظ إعدادات البانر والنصوص
             </button>
           </div>
         </form>
@@ -906,10 +980,26 @@
       bannerSettings: {
         announcementEn: "",
         announcementAr: "",
+        heroEyebrowEn: "",
+        heroEyebrowAr: "",
         heroTitleEn: "",
         heroTitleAr: "",
         heroSubtitleEn: "",
-        heroSubtitleAr: ""
+        heroSubtitleAr: "",
+        heroCtaPrimaryEn: "",
+        heroCtaPrimaryAr: "",
+        heroCtaSecondaryEn: "",
+        heroCtaSecondaryAr: "",
+        heritageEyebrowEn: "",
+        heritageEyebrowAr: "",
+        heritageTitleEn: "",
+        heritageTitleAr: "",
+        heritageBodyEn: "",
+        heritageBodyAr: "",
+        catalogEyebrowEn: "",
+        catalogEyebrowAr: "",
+        catalogTitleEn: "",
+        catalogTitleAr: ""
       },
       charts: {
         revenue: null,
@@ -1328,10 +1418,26 @@
     function renderMarketing() {
       document.getElementById("mktAnnEn").value = state.bannerSettings.announcementEn || "";
       document.getElementById("mktAnnAr").value = state.bannerSettings.announcementAr || "";
+      document.getElementById("mktHeroEyebrowEn").value = state.bannerSettings.heroEyebrowEn || "";
+      document.getElementById("mktHeroEyebrowAr").value = state.bannerSettings.heroEyebrowAr || "";
       document.getElementById("mktHeroTitleEn").value = state.bannerSettings.heroTitleEn || "";
       document.getElementById("mktHeroTitleAr").value = state.bannerSettings.heroTitleAr || "";
       document.getElementById("mktHeroSubEn").value = state.bannerSettings.heroSubtitleEn || "";
       document.getElementById("mktHeroSubAr").value = state.bannerSettings.heroSubtitleAr || "";
+      document.getElementById("mktHeroCtaPrimaryEn").value = state.bannerSettings.heroCtaPrimaryEn || "";
+      document.getElementById("mktHeroCtaPrimaryAr").value = state.bannerSettings.heroCtaPrimaryAr || "";
+      document.getElementById("mktHeroCtaSecondaryEn").value = state.bannerSettings.heroCtaSecondaryEn || "";
+      document.getElementById("mktHeroCtaSecondaryAr").value = state.bannerSettings.heroCtaSecondaryAr || "";
+      document.getElementById("mktHeritageEyebrowEn").value = state.bannerSettings.heritageEyebrowEn || "";
+      document.getElementById("mktHeritageEyebrowAr").value = state.bannerSettings.heritageEyebrowAr || "";
+      document.getElementById("mktHeritageTitleEn").value = state.bannerSettings.heritageTitleEn || "";
+      document.getElementById("mktHeritageTitleAr").value = state.bannerSettings.heritageTitleAr || "";
+      document.getElementById("mktHeritageBodyEn").value = state.bannerSettings.heritageBodyEn || "";
+      document.getElementById("mktHeritageBodyAr").value = state.bannerSettings.heritageBodyAr || "";
+      document.getElementById("mktCatalogEyebrowEn").value = state.bannerSettings.catalogEyebrowEn || "";
+      document.getElementById("mktCatalogEyebrowAr").value = state.bannerSettings.catalogEyebrowAr || "";
+      document.getElementById("mktCatalogTitleEn").value = state.bannerSettings.catalogTitleEn || "";
+      document.getElementById("mktCatalogTitleAr").value = state.bannerSettings.catalogTitleAr || "";
 
       const cpnBox = document.getElementById("couponsContainer");
       if (!state.coupons.length) {
@@ -1751,14 +1857,30 @@
         const payload = {
           announcementEn: document.getElementById("mktAnnEn").value.trim(),
           announcementAr: document.getElementById("mktAnnAr").value.trim(),
+          heroEyebrowEn: document.getElementById("mktHeroEyebrowEn").value.trim(),
+          heroEyebrowAr: document.getElementById("mktHeroEyebrowAr").value.trim(),
           heroTitleEn: document.getElementById("mktHeroTitleEn").value.trim(),
           heroTitleAr: document.getElementById("mktHeroTitleAr").value.trim(),
           heroSubtitleEn: document.getElementById("mktHeroSubEn").value.trim(),
           heroSubtitleAr: document.getElementById("mktHeroSubAr").value.trim(),
+          heroCtaPrimaryEn: document.getElementById("mktHeroCtaPrimaryEn").value.trim(),
+          heroCtaPrimaryAr: document.getElementById("mktHeroCtaPrimaryAr").value.trim(),
+          heroCtaSecondaryEn: document.getElementById("mktHeroCtaSecondaryEn").value.trim(),
+          heroCtaSecondaryAr: document.getElementById("mktHeroCtaSecondaryAr").value.trim(),
+          heritageEyebrowEn: document.getElementById("mktHeritageEyebrowEn").value.trim(),
+          heritageEyebrowAr: document.getElementById("mktHeritageEyebrowAr").value.trim(),
+          heritageTitleEn: document.getElementById("mktHeritageTitleEn").value.trim(),
+          heritageTitleAr: document.getElementById("mktHeritageTitleAr").value.trim(),
+          heritageBodyEn: document.getElementById("mktHeritageBodyEn").value.trim(),
+          heritageBodyAr: document.getElementById("mktHeritageBodyAr").value.trim(),
+          catalogEyebrowEn: document.getElementById("mktCatalogEyebrowEn").value.trim(),
+          catalogEyebrowAr: document.getElementById("mktCatalogEyebrowAr").value.trim(),
+          catalogTitleEn: document.getElementById("mktCatalogTitleEn").value.trim(),
+          catalogTitleAr: document.getElementById("mktCatalogTitleAr").value.trim(),
           updatedAt: Date.now()
         };
         await setDoc(settingsDocRef, payload, { merge: true }).catch(() => {});
-        showToast("تم حفظ إعدادات البانر");
+        showToast("تم حفظ إعدادات البانر والنصوص");
       });
 
       document.getElementById("couponForm").addEventListener("submit", async (e) => {
